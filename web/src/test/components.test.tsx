@@ -21,7 +21,17 @@ import { FlowDiagramComponent, FlowDiagramProps, layoutGraphWithElk } from '@/co
 import { EChartsComponent, EChartsProps } from '@/components/echarts/ECharts'
 import { MapComponent, MapProps } from '@/components/map/Map'
 import { SfcMonitorComponent, SfcMonitorProps } from '@/components/sfc-monitor/SfcMonitor'
-import { DataGridComponent, DataGridProps, exportRowsToCsv } from '@/components/data-grid/DataGrid'
+import {
+  DataGridComponent,
+  DataGridProps,
+  exportRowsToCsv,
+  exportRowsToPdf,
+  exportRowsToXlsx,
+} from '@/components/data-grid/DataGrid'
+import { StatCardComponent, StatCardProps } from '@/components/stat-card/StatCard'
+import { SegmentedComponent, SegmentedProps } from '@/components/segmented/Segmented'
+import { BreadcrumbComponent, BreadcrumbProps } from '@/components/breadcrumb/Breadcrumb'
+import { UserProfileComponent, UserProfileProps } from '@/components/user-profile/UserProfile'
 import { GanttChartComponent, GanttChartProps } from '@/components/gantt/GanttChart'
 import { CommandPaletteComponent, CommandPaletteProps } from '@/components/command-palette/CommandPalette'
 import { ToasterComponent, ToasterProps } from '@/components/toaster/Toaster'
@@ -1079,5 +1089,331 @@ describe('SideNavComponent & ISA-18.2 alarm rollups', () => {
     expect(screen.getByTestId('forge-sidenav-rail')).toBeInTheDocument()
     expect(screen.getByTestId('forge-sidenav-rail-areas')).toBeInTheDocument()
     expect(screen.getByTestId('forge-sidenav-rail-alarm-areas').querySelector('svg')).not.toBeNull()
+  })
+
+  it('supports optional envSwitcher pill and pinned user avatar chip', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SideNavProps>({
+      mode: 'sections',
+      title: 'Forge Ops',
+      siteCode: 'PL01',
+      envSwitcher: {
+        current: 'staging',
+        options: [
+          { id: 'staging', label: 'Staging', tone: 'info' },
+          { id: 'prod', label: 'Production', tone: 'success' },
+        ],
+      },
+      user: { name: 'Alex Rivera', subtitle: 'Shift Lead', status: 'online' },
+      activeItemId: 'overview',
+      activePath: '',
+      autoMatchUrl: false,
+      collapsed: false,
+      collapsible: true,
+      collapseBreakpoint: 0,
+      expandedWidth: '256px',
+      railWidth: '58px',
+      searchable: true,
+      searchPlaceholder: 'Search',
+      searchHotkey: '',
+      showAlarmSummary: false,
+      motion: 'smooth',
+      touchTargetPx: 0,
+      storageKey: '',
+      sections: [
+        {
+          id: 'ops',
+          title: 'Operations',
+          items: [{ id: 'overview', label: 'Overview', icon: 'dashboard' }],
+        },
+      ],
+      hierarchy: {},
+      alarms: {},
+      footerItems: [],
+    })
+
+    render(<SideNavComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-sidenav-env-trigger'))
+    fireEvent.click(screen.getByTestId('forge-sidenav-env-opt-prod'))
+    expect(events.some((e) => e.name === 'onEnvChange')).toBe(true)
+
+    fireEvent.click(screen.getByTestId('forge-sidenav-user'))
+    expect(events.some((e) => e.name === 'onUserClick')).toBe(true)
+    expect(screen.getByText('AR')).toBeInTheDocument()
+  })
+})
+
+describe('DataGrid v2, StatCard, Segmented & Breadcrumb (v0.6)', () => {
+  it('supports DataGrid v2 auto-inferred columns, Excel-style column filter popover, quick filter, row actions, detail expansion, footer totals & XLSX/PDF exports', () => {
+    const rows = [
+      { id: 'LOT-101', sku: 'SKU-1042', status: 'Available', qty: 350, supplier: 'Northstar', lot: 'L-01' },
+      { id: 'LOT-102', sku: 'SKU-2088', status: 'Defective', qty: 45, supplier: 'Summit', lot: 'L-02' },
+      { id: 'LOT-103', sku: 'SKU-3015', status: 'Hold', qty: 120, supplier: 'Northstar', lot: 'L-03' },
+    ]
+    const columns = [
+      { id: 'sku', header: 'Item', accessorKey: 'sku', pinned: 'left' as const },
+      { id: 'status', header: 'Status', accessorKey: 'status', type: 'status' as const },
+      { id: 'qty', header: 'Available', accessorKey: 'qty', type: 'number' as const, summary: 'sum' as const },
+    ]
+
+    // Binary Excel (.xlsx) & PDF (.pdf) exporters produce valid headers
+    const xlsx = exportRowsToXlsx(columns, rows, 'Inventory')
+    expect(xlsx[0]).toBe(0x50) // 'P'
+    expect(xlsx[1]).toBe(0x4b) // 'K'
+    expect(new TextDecoder().decode(xlsx)).toContain('xl/worksheets/sheet1.xml')
+
+    const pdf = exportRowsToPdf(columns, rows, 'Inventory Report')
+    const pdfText = new TextDecoder().decode(pdf)
+    expect(pdfText.startsWith('%PDF-1.4')).toBe(true)
+    expect(pdfText).toContain('Inventory Report')
+
+    const { componentProps, events } = createMockPerspectiveProps<DataGridProps>({
+      columns,
+      rows,
+      rowIdKey: 'id',
+      searchable: true,
+      selectable: true,
+      multiSelect: true,
+      striped: true,
+      dense: false,
+      showColumnToggle: true,
+      showExportCsv: true,
+      showExportExcel: true,
+      showExportPdf: true,
+      filterable: true,
+      responsiveCollapse: false,
+      detailFields: ['supplier', 'lot'],
+      quickFilter: { columnId: 'status', options: ['Available', 'Defective', 'Hold'], showAll: true },
+      rowActions: [{ id: 'issue', label: 'Issue', requireSelection: true }],
+      expandableViewPath: '',
+      rowHeight: 38,
+    })
+
+    render(<DataGridComponent {...componentProps} />)
+    expect(screen.getByTestId('forge-grid-export-excel')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-grid-export-pdf')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-grid-summary-footer')).toHaveTextContent('515')
+
+    // Row action disabled until a row is selected
+    const issueBtn = screen.getByTestId('forge-grid-row-action-issue')
+    expect(issueBtn).toBeDisabled()
+    fireEvent.click(screen.getByLabelText('Select row LOT-101'))
+    expect(issueBtn).toBeEnabled()
+    fireEvent.click(issueBtn)
+    expect(events.some((e) => e.name === 'onActionClick')).toBe(true)
+
+    // Auto-generated key/value detail row renders detailFields
+    fireEvent.click(screen.getByTestId('forge-grid-expand-LOT-101'))
+    expect(screen.getByTestId('forge-grid-detail-LOT-101')).toHaveTextContent('Northstar')
+
+    // Excel-style column filter popover on Status with live counts -> filter to Defective only
+    fireEvent.click(screen.getByTestId('forge-grid-filter-btn-status'))
+    expect(screen.getByTestId('forge-grid-filter-popover-status')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-grid-filter-select-all'))
+    fireEvent.click(screen.getByTestId('forge-grid-filter-opt-Defective').querySelector('input')!)
+    fireEvent.click(screen.getByTestId('forge-grid-filter-apply'))
+    expect(screen.getByText('SKU-2088')).toBeInTheDocument()
+    expect(screen.queryByText('SKU-1042')).toBeNull()
+
+    // Clear filters restores all rows
+    fireEvent.click(screen.getByTestId('forge-grid-clear-filters'))
+    expect(screen.getByText('SKU-1042')).toBeInTheDocument()
+  })
+
+  it('renders StatCard with sparkline, tone, delta, and click event', () => {
+    const { componentProps, events } = createMockPerspectiveProps<StatCardProps>({
+      label: 'Quantity Available',
+      value: 168845,
+      unit: 'kg',
+      caption: 'in Available lots',
+      delta: '+4.2%',
+      deltaTone: 'positive',
+      tone: 'success',
+      icon: 'package',
+      sparkline: [120, 140, 138, 165, 168],
+      clickable: true,
+      loading: false,
+    })
+
+    render(<StatCardComponent {...componentProps} />)
+    expect(screen.getByTestId('forge-stat-value')).toHaveTextContent('168,845')
+    expect(screen.getByTestId('forge-stat-sparkline')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-stat-card'))
+    expect(events.some((e) => e.name === 'onClick')).toBe(true)
+  })
+
+  it('renders Segmented control with counts and keyboard/click selection', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SegmentedProps>({
+      options: [
+        { value: 'all', label: 'All', count: 12 },
+        { value: 'available', label: 'Available', count: 8 },
+        { value: 'hold', label: 'Hold', count: 4 },
+      ],
+      value: 'all',
+      size: 'md',
+      fullWidth: false,
+      disabled: false,
+    })
+
+    render(<SegmentedComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-seg-hold'))
+    expect(events.some((e) => e.name === 'onChange')).toBe(true)
+    expect(screen.getByTestId('forge-seg-hold')).toHaveAttribute('aria-selected', 'true')
+  })
+
+  it('renders Breadcrumb with ISA-18.2 alarm marks and sibling switcher dropdown', () => {
+    const { componentProps, events } = createMockPerspectiveProps<BreadcrumbProps>({
+      items: [
+        { id: 'site', label: 'Plant 01', kind: 'Plant', path: 'SITE01' },
+        {
+          id: 'tk101',
+          label: 'TK-101',
+          kind: 'Unit',
+          path: 'SITE01/AREA1/TK_101',
+          alarm: { priority: 'p1', count: 2, unack: true },
+          siblings: [
+            { id: 'tk101', label: 'TK-101', path: 'SITE01/AREA1/TK_101', alarm: { priority: 'p1', count: 2, unack: true } },
+            { id: 'tk102', label: 'TK-102', path: 'SITE01/AREA1/TK_102' },
+          ],
+        },
+      ],
+      touchTargetPx: 0,
+      showHomeIcon: true,
+    })
+
+    render(<BreadcrumbComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-bc-sep-0'))
+    expect(screen.getByTestId('forge-bc-sibling-menu')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-bc-sibling-tk102'))
+    expect(events.some((e) => e.name === 'onNavigate')).toBe(true)
+  })
+
+  it('renders Ignition UserProfile chip + popover with roles, security levels, theme switcher, session diagnostics, and auth actions', () => {
+    const { componentProps, events } = createMockPerspectiveProps<UserProfileProps>({
+      variant: 'chip',
+      paneMode: 'popover',
+      user: {
+        userName: 'arivera',
+        name: 'Alex Rivera',
+        email: 'alex.rivera@example.com',
+        title: 'Operations Lead',
+        authenticated: true,
+        status: 'online',
+        badgeId: 'OP-4418',
+        shift: 'Day Shift',
+        station: 'HMI-PACK-02',
+        assignedArea: 'Plant North / Area A',
+        idpName: 'Okta-OIDC',
+        roles: ['OperationsLead', 'BatchApprover'],
+        securityLevels: ['Authenticated/Roles/OperationsLead', 'Authenticated/Areas/Materials'],
+      },
+      sessionInfo: {
+        gatewayName: 'PLANT01-GW01',
+        projectName: 'operations-hmi',
+        sessionId: '8f1c9a2b-4d0e-4a7f-9b63-112233445566',
+        clientIp: '10.24.8.14',
+        deviceType: 'workstation',
+        timezone: 'America/New_York',
+      },
+      currentTheme: 'light',
+      themes: [
+        { id: 'light', label: 'Light' },
+        { id: 'dark', label: 'Dark' },
+      ],
+      actions: [{ id: 'prefs', label: 'Operator Preferences', icon: 'settings' }],
+    })
+
+    render(<UserProfileComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-user-profile-trigger'))
+    expect(screen.getByTestId('forge-user-profile-popover')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-user-auth-status')).toHaveTextContent('Authenticated')
+    expect(screen.getByTestId('forge-user-roles')).toHaveTextContent('OperationsLead')
+
+    // Expand Security Levels & Session Diagnostics
+    fireEvent.click(screen.getByTestId('forge-user-security-levels-toggle'))
+    expect(screen.getByTestId('forge-user-security-levels')).toHaveTextContent(
+      'Authenticated/Areas/Materials',
+    )
+    fireEvent.click(screen.getByTestId('forge-user-session-toggle'))
+    expect(screen.getByTestId('forge-user-session-diag')).toHaveTextContent('PLANT01-GW01')
+    expect(screen.getByTestId('forge-user-session-diag')).toHaveTextContent('10.24.8.14')
+
+    // Theme switcher & Sign Out events
+    fireEvent.click(screen.getByTestId('forge-user-theme-dark'))
+    expect(events.some((e) => e.name === 'onThemeChange')).toBe(true)
+
+    fireEvent.click(screen.getByTestId('forge-user-signout-btn'))
+    expect(events.some((e) => e.name === 'onSignOut')).toBe(true)
+  })
+
+  it('renders Ignition UserProfile inline card (anonymous Sign In) and drawer mode', () => {
+    const { componentProps, events } = createMockPerspectiveProps<UserProfileProps>({
+      variant: 'card',
+      user: {
+        authenticated: false,
+      },
+      showThemeSwitcher: false,
+    })
+
+    const { unmount } = render(<UserProfileComponent {...componentProps} />)
+    expect(screen.getByTestId('forge-user-auth-status')).toHaveTextContent('Anonymous')
+    fireEvent.click(screen.getByTestId('forge-user-signin-btn'))
+    expect(events.some((e) => e.name === 'onSignIn')).toBe(true)
+    unmount()
+
+    const drawerProps = createMockPerspectiveProps<UserProfileProps>({
+      variant: 'avatar',
+      paneMode: 'drawer',
+      user: { userName: 'jpatel', firstName: 'J.', lastName: 'Patel', roles: ['QAInspector'] },
+    })
+    render(<UserProfileComponent {...drawerProps.componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-user-profile-trigger'))
+    expect(screen.getByTestId('forge-user-profile-drawer')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-user-switch-btn'))
+    expect(drawerProps.events.some((e) => e.name === 'onSwitchUser')).toBe(true)
+  })
+
+  it('opens Ignition User Profile pane directly from SideNav footer user chip', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SideNavProps>({
+      mode: 'sections',
+      title: 'Forge Ops',
+      siteCode: 'PL01',
+      activeItemId: 'lots',
+      activePath: '',
+      autoMatchUrl: false,
+      collapsed: false,
+      collapsible: true,
+      collapseBreakpoint: 0,
+      expandedWidth: '252px',
+      railWidth: '58px',
+      searchable: false,
+      searchPlaceholder: 'Search',
+      searchHotkey: '',
+      showAlarmSummary: false,
+      motion: 'smooth',
+      touchTargetPx: 0,
+      storageKey: '',
+      sections: [{ id: 'ops', title: 'Ops', items: [{ id: 'lots', label: 'Lots' }] }],
+      hierarchy: {},
+      alarms: {},
+      footerItems: [],
+      user: {
+        userName: 'arivera',
+        name: 'Alex Rivera',
+        subtitle: 'Operations Lead',
+        status: 'online',
+        idpName: 'ActiveDirectory',
+        roles: ['Operator', 'Supervisor'],
+        securityLevels: ['Authenticated/Roles/Supervisor'],
+        currentTheme: 'light',
+      },
+    })
+
+    render(<SideNavComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-sidenav-user'))
+    expect(events.some((e) => e.name === 'onUserClick')).toBe(true)
+    expect(screen.getByTestId('forge-sidenav-user-pane')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-user-roles')).toHaveTextContent('Supervisor')
+    fireEvent.click(screen.getByTestId('forge-user-theme-dark'))
+    expect(events.some((e) => e.name === 'onUserThemeChange')).toBe(true)
   })
 })

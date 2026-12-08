@@ -10,7 +10,7 @@ plugins {
 
 allprojects {
     group = "io.forgeui.perspective"
-    version = providers.gradleProperty("moduleVersion").getOrElse("0.5.0")
+    version = providers.gradleProperty("moduleVersion").getOrElse("0.6.0")
 }
 
 subprojects {
@@ -47,7 +47,8 @@ ignitionModule {
     id.set("io.forgeui.perspective")
     moduleVersion.set(project.version.toString())
     moduleDescription.set(
-        "Open-source 25-component UI suite for Ignition 8.3 Perspective: Side Nav (sticky sections, icon rail, Ctrl+K, ISA-95 drill-down & ISA-18.2 alarm marks), " +
+        "Open-source 29-component UI suite for Ignition 8.3 Perspective: Data Grid v2 (Excel-style column filters, responsive +N auto-collapse, Excel/CSV/PDF exports, totals), " +
+            "User Profile (Ignition auth/roles/security levels/theme/session card & drawer), Stat Card, Segmented Control, Asset Breadcrumb, Side Nav (sticky sections, icon rail, env switcher, ISA-95 drill-down & ISA-18.2 alarm marks), " +
             "SFC Monitor, Data Grid, Gantt, shadcn/Radix Overlays & Menus, CodeMirror 6, File Dropzone, " +
             "Flow Diagram, Zoom & Pan, Calendar, Cascader, DateTime Range Picker, ECharts 6, TipTap, MapLibre GL & zero-preflight fg-* utilities."
     )

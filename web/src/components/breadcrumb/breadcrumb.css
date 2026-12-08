@@ -1,0 +1,152 @@
+.forge-root.forge-breadcrumb,
+.forge-breadcrumb {
+  --bc-row-height: var(--hmi-text-touchTarget, 34px);
+  width: auto;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  font-family: var(--hmi-font-ui, var(--forge-font));
+}
+
+.forge-bc-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.forge-bc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.forge-bc-crumb {
+  min-height: var(--bc-row-height);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--forge-radius-sm);
+  background: transparent;
+  color: var(--hmi-graphic-lineProcess, var(--forge-text-muted));
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.forge-bc-crumb:hover {
+  background: var(--hmi-surface-inset, var(--forge-surface-hover));
+  color: var(--hmi-chrome-fg, var(--forge-text));
+}
+
+.forge-bc-crumb.is-current {
+  background: var(--hmi-surface-inset, var(--forge-surface));
+  border-color: var(--hmi-border-panel, var(--forge-border-subtle));
+  color: var(--hmi-chrome-fg, var(--forge-text));
+  font-weight: 700;
+}
+
+.forge-bc-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hmi-graphic-lineProcess, var(--forge-text-muted));
+}
+
+.forge-bc-kind {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: var(--hmi-chrome-textTransform, none);
+  color: var(--hmi-graphic-lineProcess, var(--forge-text-muted));
+}
+
+.forge-bc-sep {
+  display: inline-flex;
+  align-items: center;
+  color: var(--forge-text-muted);
+  padding: 0 2px;
+}
+
+.forge-bc-sep-btn {
+  min-width: 24px;
+  min-height: var(--bc-row-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--forge-radius-sm);
+  background: transparent;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+  padding: 0 3px;
+}
+
+.forge-bc-sep-btn:hover {
+  background: var(--hmi-surface-inset, var(--forge-surface-hover));
+  color: var(--hmi-chrome-fg, var(--forge-text));
+}
+
+.forge-root.forge-bc-popover,
+.forge-bc-popover {
+  position: fixed;
+  z-index: 1320;
+  width: auto;
+  height: auto;
+  min-width: 204px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: var(--forge-radius);
+  border: 1px solid var(--hmi-border-panel, var(--forge-border));
+  background: var(--hmi-chrome-bg, var(--forge-surface-elevated));
+  box-shadow: var(--hmi-elevation-3, var(--forge-shadow-lg));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.forge-bc-menu-item {
+  min-height: var(--bc-row-height);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--forge-radius-sm);
+  background: transparent;
+  color: var(--hmi-chrome-fg, var(--forge-text));
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.forge-bc-menu-item:hover:not(:disabled) {
+  background: var(--hmi-surface-inset, var(--forge-surface-hover));
+}
+
+.forge-bc-menu-item.is-active {
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
+  font-weight: 700;
+}
+
+.forge-bc-menu-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.forge-bc-menu-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -1,4 +1,5 @@
 import React from 'react'
+import '@/shared/alarm-mark.css'
 import { AlarmPriority } from './alarmUtils'
 
 export interface AlarmMarkProps {

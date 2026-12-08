@@ -15,6 +15,10 @@
     "/sidenav": {
       "title": "Forge UI Kit — Side Nav Showcase (Sticky Sections, Icon Rail & ISA-95 Drilldown)",
       "viewPath": "ShowcaseSideNav"
+    },
+    "/v6": {
+      "title": "Forge UI Kit — v0.6 Operations Workspace (Data Grid v2, Stat Cards, Segmented & Breadcrumb)",
+      "viewPath": "ShowcaseWorkspace"
     }
   },
   "sharedDocks": {

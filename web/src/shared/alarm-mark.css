@@ -1,0 +1,29 @@
+/* Shared ISA-18.2 / ISA-101 Alarm Mark styles */
+.forge-sidenav-alarm-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.forge-sidenav-alarm-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--hmi-chrome-fg, var(--forge-text));
+}
+
+@keyframes forge-alarm-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+.forge-sidenav-alarm-wrap.is-unack .forge-sidenav-alarm-svg {
+  animation: forge-alarm-blink calc(var(--hmi-motion-blinkUnack, 500ms) * 2) step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-sidenav-alarm-wrap.is-unack .forge-sidenav-alarm-svg {
+    animation: none;
+  }
+}

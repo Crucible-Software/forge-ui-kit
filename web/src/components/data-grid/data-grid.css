@@ -10,6 +10,68 @@
   overflow: hidden;
 }
 
+/* Integrated Quick-Filter Strip */
+.forge-grid-quickbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 4px;
+  background: var(--forge-surface-elevated);
+  overflow-x: auto;
+  flex: 0 0 auto;
+}
+
+.forge-grid-quick-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--forge-text-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: var(--forge-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.forge-grid-quick-tab:hover {
+  background: var(--forge-surface-hover);
+  color: var(--forge-text);
+}
+
+.forge-grid-quick-tab.is-active {
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
+  border-color: color-mix(in srgb, var(--forge-accent) 32%, transparent);
+  font-weight: 600;
+}
+
+/* Optional Row Action Bar */
+.forge-grid-actionbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--forge-border-subtle);
+  background: var(--forge-surface-elevated);
+  flex-wrap: wrap;
+}
+
+.forge-grid-actionbar-left,
+.forge-grid-actionbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.forge-grid-selection-hint {
+  font-size: 12px;
+  color: var(--forge-text-muted);
+}
+
 .forge-grid-toolbar {
   display: flex;
   align-items: center;
@@ -18,6 +80,7 @@
   padding: 8px 10px;
   border-bottom: 1px solid var(--forge-border-subtle);
   background: var(--forge-surface);
+  flex-wrap: wrap;
 }
 
 .forge-grid-search {
@@ -29,6 +92,7 @@
   align-items: center;
   gap: 6px;
   position: relative;
+  flex-wrap: wrap;
 }
 
 .forge-grid-col-menu {
@@ -37,6 +101,8 @@
   right: 0;
   z-index: 50;
   min-width: 180px;
+  max-height: 260px;
+  overflow-y: auto;
   padding: 8px;
   border-radius: var(--forge-radius);
   border: 1px solid var(--forge-border);
@@ -82,6 +148,13 @@
   color: var(--forge-text-muted);
   white-space: nowrap;
   user-select: none;
+  background: var(--forge-surface);
+}
+
+.forge-grid-th.is-pinned {
+  position: sticky;
+  z-index: 12;
+  box-shadow: 2px 0 0 var(--forge-border-subtle);
 }
 
 .forge-grid-th.sortable {
@@ -90,6 +163,69 @@
 
 .forge-grid-th.sortable:hover {
   color: var(--forge-text);
+}
+
+.forge-grid-th-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.forge-grid-th-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.forge-grid-th-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.forge-grid-overflow-pill {
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--forge-surface-elevated);
+  border: 1px solid var(--forge-border);
+  color: var(--forge-text-muted);
+  text-transform: none;
+}
+
+.forge-grid-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--forge-text-muted);
+  opacity: 0.55;
+  cursor: pointer;
+  padding: 0;
+}
+
+.forge-grid-th:hover .forge-grid-filter-btn,
+.forge-grid-filter-btn:focus-visible,
+.forge-grid-filter-btn.is-active {
+  opacity: 1;
+}
+
+.forge-grid-filter-btn:hover {
+  background: var(--forge-surface-hover);
+  color: var(--forge-text);
+}
+
+.forge-grid-filter-btn.is-active {
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
 }
 
 .forge-grid-tr {
@@ -115,10 +251,131 @@
   text-overflow: ellipsis;
 }
 
+.forge-grid-td.is-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.forge-grid-td.is-pinned {
+  position: sticky;
+  z-index: 4;
+  background: inherit;
+  box-shadow: 2px 0 0 var(--forge-border-subtle);
+}
+
+/* Status Dot-Pill Badges */
+.forge-grid-status-pill {
+  --sg-pill-color: var(--forge-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sg-pill-color);
+  background: color-mix(in srgb, var(--sg-pill-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sg-pill-color) 28%, transparent);
+}
+
+.forge-grid-status-pill.is-success {
+  --sg-pill-color: var(--forge-success);
+}
+
+.forge-grid-status-pill.is-warning {
+  --sg-pill-color: var(--forge-warning);
+}
+
+.forge-grid-status-pill.is-danger {
+  --sg-pill-color: var(--forge-danger);
+}
+
+.forge-grid-status-pill.is-muted {
+  --sg-pill-color: var(--forge-text-muted);
+}
+
+.forge-grid-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sg-pill-color);
+  flex: 0 0 auto;
+}
+
+/* Progress Cell */
+.forge-grid-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 96px;
+}
+
+.forge-grid-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--forge-surface-hover);
+  overflow: hidden;
+}
+
+.forge-grid-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--forge-accent);
+}
+
+.forge-grid-progress-label {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--forge-text-muted);
+  min-width: 30px;
+  text-align: right;
+}
+
+/* Expanded Row & Auto Responsive Key/Value Detail Grid */
 .forge-grid-expanded {
-  padding: 10px 14px;
+  padding: 12px 16px;
   background: var(--forge-surface);
   border-bottom: 1px solid var(--forge-border-subtle);
+}
+
+.forge-grid-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px 18px;
+}
+
+.forge-grid-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.forge-grid-detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--forge-text-muted);
+}
+
+.forge-grid-detail-value {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--forge-text);
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Footer Aggregation Row */
+.forge-grid-tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--forge-surface);
+  border-top: 2px solid var(--forge-border);
+  font-weight: 700;
+  color: var(--forge-text);
 }
 
 .forge-grid-footer {
@@ -130,4 +387,170 @@
   background: var(--forge-surface);
   font-size: 11px;
   color: var(--forge-text-muted);
+}
+
+.forge-grid input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1.5px solid var(--forge-border);
+  background: var(--forge-bg);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.forge-grid input[type='checkbox']:hover {
+  border-color: var(--forge-accent);
+}
+
+.forge-grid input[type='checkbox']:checked {
+  background: var(--forge-accent);
+  border-color: var(--forge-accent);
+}
+
+.forge-grid input[type='checkbox']:checked::before {
+  content: '';
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(0.5px, -0.5px);
+}
+
+/* Floating Excel-Style Column Filter Popover */
+.forge-root.forge-grid-filter-popover,
+.forge-grid-filter-popover {
+  position: fixed;
+  z-index: 1350;
+  height: auto;
+  padding: 10px;
+  border-radius: var(--forge-radius-lg);
+  border: 1px solid var(--forge-border);
+  background: var(--forge-surface-elevated);
+  box-shadow: var(--forge-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.forge-grid-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.forge-grid-filter-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--forge-text);
+}
+
+.forge-grid-filter-close {
+  border: 0;
+  background: transparent;
+  color: var(--forge-text-muted);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.forge-grid-filter-close:hover {
+  background: var(--forge-surface-hover);
+  color: var(--forge-text);
+}
+
+.forge-grid-filter-select {
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.forge-grid-filter-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-sm);
+  background: var(--forge-bg);
+  color: var(--forge-text-muted);
+}
+
+.forge-grid-filter-search {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--forge-text);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.forge-grid-filter-list {
+  max-height: 196px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--forge-border-subtle);
+  border-radius: var(--forge-radius-sm);
+  padding: 4px;
+}
+
+.forge-grid-filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--forge-text);
+}
+
+.forge-grid-filter-option:hover {
+  background: var(--forge-surface-hover);
+}
+
+.forge-grid-filter-option.is-select-all {
+  border-bottom: 1px solid var(--forge-border-subtle);
+  padding-bottom: 6px;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.forge-grid-filter-opt-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.forge-grid-filter-opt-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forge-grid-filter-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--forge-text-muted);
+  flex: 0 0 auto;
+}
+
+.forge-grid-filter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 2px;
 }

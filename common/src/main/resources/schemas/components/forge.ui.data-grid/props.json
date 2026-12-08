@@ -3,12 +3,12 @@
   "properties": {
     "columns": {
       "type": "array",
-      "description": "Column definitions: [{ id, header, accessorKey?, width?, sortable?, filterable?, editable?, align?, pinned?, type? }].",
+      "description": "Column definitions: [{ id, header, accessorKey?, width?, minWidth?, priority?, sortable?, filterable?, editable?, pinned?, align?, type?, decimals?, unit?, summary?, statusColors? }]. Leave empty to auto-infer typed columns from rows.",
       "default": [
         { "id": "equipment", "header": "Equipment", "accessorKey": "equipment", "sortable": true, "width": 160 },
-        { "id": "status", "header": "Status", "accessorKey": "status", "sortable": true, "type": "badge", "width": 120 },
-        { "id": "tempF", "header": "Temp (F)", "accessorKey": "tempF", "sortable": true, "editable": true, "type": "number", "align": "right", "width": 110 },
-        { "id": "pressurePsi", "header": "Pressure (psi)", "accessorKey": "pressurePsi", "sortable": true, "type": "number", "align": "right", "width": 130 }
+        { "id": "status", "header": "Status", "accessorKey": "status", "sortable": true, "width": 120 },
+        { "id": "tempF", "header": "Temp (F)", "accessorKey": "tempF", "sortable": true, "width": 110 },
+        { "id": "pressurePsi", "header": "Pressure (psi)", "accessorKey": "pressurePsi", "sortable": true, "width": 130 }
       ]
     },
     "rows": {
@@ -27,6 +27,16 @@
     "dense": { "type": "boolean", "default": false },
     "showColumnToggle": { "type": "boolean", "default": true },
     "showExportCsv": { "type": "boolean", "default": true },
+    "showExportExcel": { "type": "boolean", "default": false },
+    "showExportPdf": { "type": "boolean", "default": false },
+    "exportFileName": { "type": "string", "default": "export" },
+    "exportTitle": { "type": "string", "default": "Data Export" },
+    "filterable": { "type": "boolean", "default": true, "description": "Enable Excel-style per-column filter popovers on headers." },
+    "responsiveCollapse": { "type": "boolean", "default": false, "description": "Automatically hide overflow columns on narrow viewports with a +N header badge and expandable row detail grid." },
+    "detailFields": { "type": "array", "default": [], "description": "Additional row fields always shown in the auto-expanded detail grid." },
+    "quickFilter": { "type": "object", "default": {}, "description": "Optional segmented status filter bar above the grid: { columnId, options?, showAll?, allLabel? }." },
+    "rowActions": { "type": "array", "default": [], "description": "Optional toolbar row action buttons: [{ id, label, variant?, requireSelection? }]." },
+    "selectionHint": { "type": "string", "default": "Select a row to act on it" },
     "expandableViewPath": { "type": "string", "default": "" },
     "rowHeight": { "type": "number", "default": 38 },
     "style": { "type": "object", "default": { "classes": "" } }
