@@ -16,6 +16,31 @@
         "type": "forge.ui.side-nav",
         "meta": { "name": "WorkspaceNav" },
         "position": { "basis": "auto", "shrink": 0 },
+        "propConfig": {
+          "props.user.currentTheme": {
+            "binding": {
+              "type": "property",
+              "config": { "path": "session.props.theme" }
+            }
+          },
+          "props.user.sessionInfo.sessionId": {
+            "binding": {
+              "type": "property",
+              "config": { "path": "session.props.id" }
+            }
+          }
+        },
+        "events": {
+          "component": {
+            "onUserThemeChange": {
+              "type": "script",
+              "scope": "G",
+              "config": {
+                "script": "\tself.session.props.theme = event['theme']"
+              }
+            }
+          }
+        },
         "props": {
           "mode": "sections",
           "title": "Forge Ops",
@@ -33,9 +58,38 @@
             ]
           },
           "user": {
+            "userName": "arivera",
             "name": "Alex Rivera",
+            "email": "alex.rivera@plant01.local",
             "subtitle": "Operations Lead",
-            "status": "online"
+            "authenticated": true,
+            "status": "online",
+            "badgeId": "OP-4418",
+            "shift": "Day Shift (06:00-18:00)",
+            "station": "HMI-MAT-02",
+            "assignedArea": "Plant North / Materials",
+            "idpName": "Okta-OIDC",
+            "roles": ["OperationsLead", "BatchApprover", "InventoryAdmin"],
+            "securityLevels": [
+              "Authenticated/Roles/OperationsLead",
+              "Authenticated/Areas/Materials",
+              "Authenticated/Actions/Quarantine"
+            ],
+            "currentTheme": "light",
+            "themes": [
+              { "id": "light", "label": "Light" },
+              { "id": "dark", "label": "Dark" }
+            ],
+            "sessionInfo": {
+              "gatewayName": "PL01-GW01",
+              "projectName": "forge-ui-showcase",
+              "clientIp": "10.24.8.14",
+              "deviceType": "workstation",
+              "timezone": "America/New_York"
+            },
+            "actions": [
+              { "id": "handoff", "label": "Shift Handoff Log", "description": "Review open lot notes", "icon": "clipboard-list" }
+            ]
           },
           "iconStyle": {
             "show": true,
@@ -160,22 +214,72 @@
                     }
                   },
                   {
-                    "type": "ia.input.button",
-                    "meta": { "name": "ToggleThemeBtn" },
+                    "type": "forge.ui.user-profile",
+                    "meta": { "name": "OperatorProfile" },
+                    "propConfig": {
+                      "props.currentTheme": {
+                        "binding": {
+                          "type": "property",
+                          "config": { "path": "session.props.theme" }
+                        }
+                      },
+                      "props.sessionInfo.sessionId": {
+                        "binding": {
+                          "type": "property",
+                          "config": { "path": "session.props.id" }
+                        }
+                      }
+                    },
                     "events": {
                       "component": {
-                        "onActionPerformed": {
+                        "onThemeChange": {
                           "type": "script",
                           "scope": "G",
                           "config": {
-                            "script": "\tself.session.props.theme = 'light' if self.session.props.theme == 'dark' else 'dark'"
+                            "script": "\tself.session.props.theme = event['theme']"
                           }
                         }
                       }
                     },
                     "props": {
-                      "text": "Toggle Ignition Theme",
-                      "style": { "classes": "fg-btn" }
+                      "variant": "chip",
+                      "paneMode": "drawer",
+                      "drawerSide": "right",
+                      "currentTheme": "light",
+                      "themes": [
+                        { "id": "light", "label": "Light" },
+                        { "id": "dark", "label": "Dark" }
+                      ],
+                      "user": {
+                        "userName": "arivera",
+                        "name": "Alex Rivera",
+                        "email": "alex.rivera@plant01.local",
+                        "title": "Operations Lead",
+                        "authenticated": true,
+                        "status": "online",
+                        "badgeId": "OP-4418",
+                        "shift": "Day Shift (06:00-18:00)",
+                        "station": "HMI-MAT-02",
+                        "assignedArea": "Plant North / Materials",
+                        "idpName": "Okta-OIDC",
+                        "roles": ["OperationsLead", "BatchApprover", "InventoryAdmin"],
+                        "securityLevels": [
+                          "Authenticated/Roles/OperationsLead",
+                          "Authenticated/Areas/Materials",
+                          "Authenticated/Actions/Quarantine"
+                        ]
+                      },
+                      "sessionInfo": {
+                        "gatewayName": "PL01-GW01",
+                        "projectName": "forge-ui-showcase",
+                        "clientIp": "10.24.8.14",
+                        "deviceType": "workstation",
+                        "timezone": "America/New_York"
+                      },
+                      "actions": [
+                        { "id": "handoff", "label": "Shift Handoff Log", "description": "Review open lot notes", "icon": "clipboard-list" },
+                        { "id": "audit", "label": "Session Audit Trail", "description": "Recent write & alarm acks", "icon": "shield-check" }
+                      ]
                     }
                   }
                 ]

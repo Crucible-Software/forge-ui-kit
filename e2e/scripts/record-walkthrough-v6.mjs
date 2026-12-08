@@ -78,14 +78,28 @@ try {
   await grid.getByTestId('forge-grid-clear-filters').click()
   await pause(450)
 
-  // 5. Select row LOT-101 so row actions light up, expand detail, and toggle live Ignition Dark Theme
+  // 5. Open Ignition User Profile slide-over drawer (expand Security Levels & Session Diagnostics, capture screenshot, switch to Dark Theme directly inside the pane!)
+  await page.getByTestId('forge-user-profile-trigger').click()
+  const drawer = page.getByTestId('forge-user-profile-drawer')
+  await drawer.waitFor({ state: 'visible', timeout: 5_000 })
+  await pause(450)
+  await drawer.getByTestId('forge-user-security-levels-toggle').click()
+  await pause(300)
+  await drawer.getByTestId('forge-user-session-toggle').click()
+  await pause(650)
+  await page.screenshot({ path: resolve(mediaDir, 'showcase-v6-user-profile.png') })
+  await pause(550)
+  await drawer.getByTestId('forge-user-theme-dark').click()
+  await pause(900)
+  await drawer.getByTestId('forge-user-profile-close').click()
+  await pause(350)
+
+  // 6. Select row LOT-101 so row actions light up, expand detail, and capture Dark Theme screenshot
   await grid.getByLabel('Select row LOT-101').click()
   await grid.getByTestId('forge-grid-expand-LOT-101').click()
-  await pause(400)
-  await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
-  await pause(1200)
-  await page.screenshot({ path: resolve(mediaDir, 'showcase-v6-dark.png') })
   await pause(900)
+  await page.screenshot({ path: resolve(mediaDir, 'showcase-v6-dark.png') })
+  await pause(800)
 
   const videoPath = await page.video()?.path()
   await context.close()

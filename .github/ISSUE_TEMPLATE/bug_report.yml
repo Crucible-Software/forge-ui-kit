@@ -35,6 +35,7 @@ body:
         - forge.ui.stat-card
         - forge.ui.segmented
         - forge.ui.breadcrumb
+        - forge.ui.user-profile
         - Zero-Preflight fg-* CSS / Tailwind v4 / SCSS
         - Gateway Delegates / RPC
         - Designer / Schemas / Icons

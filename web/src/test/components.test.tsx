@@ -31,6 +31,7 @@ import {
 import { StatCardComponent, StatCardProps } from '@/components/stat-card/StatCard'
 import { SegmentedComponent, SegmentedProps } from '@/components/segmented/Segmented'
 import { BreadcrumbComponent, BreadcrumbProps } from '@/components/breadcrumb/Breadcrumb'
+import { UserProfileComponent, UserProfileProps } from '@/components/user-profile/UserProfile'
 import { GanttChartComponent, GanttChartProps } from '@/components/gantt/GanttChart'
 import { CommandPaletteComponent, CommandPaletteProps } from '@/components/command-palette/CommandPalette'
 import { ToasterComponent, ToasterProps } from '@/components/toaster/Toaster'
@@ -1284,5 +1285,135 @@ describe('DataGrid v2, StatCard, Segmented & Breadcrumb (v0.6)', () => {
     expect(screen.getByTestId('forge-bc-sibling-menu')).toBeInTheDocument()
     fireEvent.click(screen.getByTestId('forge-bc-sibling-tk102'))
     expect(events.some((e) => e.name === 'onNavigate')).toBe(true)
+  })
+
+  it('renders Ignition UserProfile chip + popover with roles, security levels, theme switcher, session diagnostics, and auth actions', () => {
+    const { componentProps, events } = createMockPerspectiveProps<UserProfileProps>({
+      variant: 'chip',
+      paneMode: 'popover',
+      user: {
+        userName: 'arivera',
+        name: 'Alex Rivera',
+        email: 'alex.rivera@example.com',
+        title: 'Operations Lead',
+        authenticated: true,
+        status: 'online',
+        badgeId: 'OP-4418',
+        shift: 'Day Shift',
+        station: 'HMI-PACK-02',
+        assignedArea: 'Plant North / Area A',
+        idpName: 'Okta-OIDC',
+        roles: ['OperationsLead', 'BatchApprover'],
+        securityLevels: ['Authenticated/Roles/OperationsLead', 'Authenticated/Areas/Materials'],
+      },
+      sessionInfo: {
+        gatewayName: 'PLANT01-GW01',
+        projectName: 'operations-hmi',
+        sessionId: '8f1c9a2b-4d0e-4a7f-9b63-112233445566',
+        clientIp: '10.24.8.14',
+        deviceType: 'workstation',
+        timezone: 'America/New_York',
+      },
+      currentTheme: 'light',
+      themes: [
+        { id: 'light', label: 'Light' },
+        { id: 'dark', label: 'Dark' },
+      ],
+      actions: [{ id: 'prefs', label: 'Operator Preferences', icon: 'settings' }],
+    })
+
+    render(<UserProfileComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-user-profile-trigger'))
+    expect(screen.getByTestId('forge-user-profile-popover')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-user-auth-status')).toHaveTextContent('Authenticated')
+    expect(screen.getByTestId('forge-user-roles')).toHaveTextContent('OperationsLead')
+
+    // Expand Security Levels & Session Diagnostics
+    fireEvent.click(screen.getByTestId('forge-user-security-levels-toggle'))
+    expect(screen.getByTestId('forge-user-security-levels')).toHaveTextContent(
+      'Authenticated/Areas/Materials',
+    )
+    fireEvent.click(screen.getByTestId('forge-user-session-toggle'))
+    expect(screen.getByTestId('forge-user-session-diag')).toHaveTextContent('PLANT01-GW01')
+    expect(screen.getByTestId('forge-user-session-diag')).toHaveTextContent('10.24.8.14')
+
+    // Theme switcher & Sign Out events
+    fireEvent.click(screen.getByTestId('forge-user-theme-dark'))
+    expect(events.some((e) => e.name === 'onThemeChange')).toBe(true)
+
+    fireEvent.click(screen.getByTestId('forge-user-signout-btn'))
+    expect(events.some((e) => e.name === 'onSignOut')).toBe(true)
+  })
+
+  it('renders Ignition UserProfile inline card (anonymous Sign In) and drawer mode', () => {
+    const { componentProps, events } = createMockPerspectiveProps<UserProfileProps>({
+      variant: 'card',
+      user: {
+        authenticated: false,
+      },
+      showThemeSwitcher: false,
+    })
+
+    const { unmount } = render(<UserProfileComponent {...componentProps} />)
+    expect(screen.getByTestId('forge-user-auth-status')).toHaveTextContent('Anonymous')
+    fireEvent.click(screen.getByTestId('forge-user-signin-btn'))
+    expect(events.some((e) => e.name === 'onSignIn')).toBe(true)
+    unmount()
+
+    const drawerProps = createMockPerspectiveProps<UserProfileProps>({
+      variant: 'avatar',
+      paneMode: 'drawer',
+      user: { userName: 'jpatel', firstName: 'J.', lastName: 'Patel', roles: ['QAInspector'] },
+    })
+    render(<UserProfileComponent {...drawerProps.componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-user-profile-trigger'))
+    expect(screen.getByTestId('forge-user-profile-drawer')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-user-switch-btn'))
+    expect(drawerProps.events.some((e) => e.name === 'onSwitchUser')).toBe(true)
+  })
+
+  it('opens Ignition User Profile pane directly from SideNav footer user chip', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SideNavProps>({
+      mode: 'sections',
+      title: 'Forge Ops',
+      siteCode: 'PL01',
+      activeItemId: 'lots',
+      activePath: '',
+      autoMatchUrl: false,
+      collapsed: false,
+      collapsible: true,
+      collapseBreakpoint: 0,
+      expandedWidth: '252px',
+      railWidth: '58px',
+      searchable: false,
+      searchPlaceholder: 'Search',
+      searchHotkey: '',
+      showAlarmSummary: false,
+      motion: 'smooth',
+      touchTargetPx: 0,
+      storageKey: '',
+      sections: [{ id: 'ops', title: 'Ops', items: [{ id: 'lots', label: 'Lots' }] }],
+      hierarchy: {},
+      alarms: {},
+      footerItems: [],
+      user: {
+        userName: 'arivera',
+        name: 'Alex Rivera',
+        subtitle: 'Operations Lead',
+        status: 'online',
+        idpName: 'ActiveDirectory',
+        roles: ['Operator', 'Supervisor'],
+        securityLevels: ['Authenticated/Roles/Supervisor'],
+        currentTheme: 'light',
+      },
+    })
+
+    render(<SideNavComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('forge-sidenav-user'))
+    expect(events.some((e) => e.name === 'onUserClick')).toBe(true)
+    expect(screen.getByTestId('forge-sidenav-user-pane')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-user-roles')).toHaveTextContent('Supervisor')
+    fireEvent.click(screen.getByTestId('forge-user-theme-dark'))
+    expect(events.some((e) => e.name === 'onUserThemeChange')).toBe(true)
   })
 })

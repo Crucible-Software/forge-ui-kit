@@ -8,7 +8,7 @@ Forge UI Kit components are built to work **with** Ignition Perspective's native
 
 Ignition Perspective themes (`light`, `dark`, `light-cool`, `dark-warm`, `light-warm`, `dark-cool`, or your own custom Gateway theme under `data/modules/com.inductiveautomation.perspective/themes/`) publish CSS custom properties on `:root` (`--neutral-10` through `--neutral-100`, `--containerRoot`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`).
 
-### CSS-Driven Components (All 28)
+### CSS-Driven Components (All 29)
 Every Forge component consumes semantic `--forge-*` tokens mapped directly onto Ignition's theme variables:
 
 | Forge Token | Maps To Ignition Perspective Theme Variable |
@@ -26,7 +26,7 @@ Every Forge component consumes semantic `--forge-*` tokens mapped directly onto 
 | `--forge-danger` | `var(--error, #dc2626)` |
 | `--forge-font` | `var(--font-family, system-ui, sans-serif)` |
 
-Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 28 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
+Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 29 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
 
 ### ISA-101 / High-Performance HMI Token Cascade & Configurable Chrome (`forge.ui.side-nav`)
 When a custom Perspective theme publishes ISA-101 chrome and alarm custom properties, `forge.ui.side-nav` adopts them automatically before falling back to `--forge-*` and Ignition's built-in variables:

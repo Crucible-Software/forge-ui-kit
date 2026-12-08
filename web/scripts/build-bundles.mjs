@@ -47,6 +47,7 @@ const entries = [
   { key: 'stat-card', entry: 'src/entries/stat-card.ts', globalName: 'ForgeStatCard' },
   { key: 'segmented', entry: 'src/entries/segmented.ts', globalName: 'ForgeSegmented' },
   { key: 'breadcrumb', entry: 'src/entries/breadcrumb.ts', globalName: 'ForgeBreadcrumb' },
+  { key: 'user-profile', entry: 'src/entries/user-profile.ts', globalName: 'ForgeUserProfile' },
 ]
 
 rmSync(distDir, { recursive: true, force: true })

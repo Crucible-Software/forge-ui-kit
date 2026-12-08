@@ -50,8 +50,18 @@ import {
 } from 'lucide-react'
 import '@/shared/theme.css'
 import './side-nav.css'
+import '@/components/user-profile/user-profile.css'
 import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 import { AlarmMark } from './AlarmMark'
+import {
+  IgnitionSessionInfo,
+  IgnitionThemeOption,
+  IgnitionUserAction,
+  IgnitionUserData,
+  resolveDisplayName,
+  resolveInitials,
+} from '@/components/user-profile/types'
+import { UserProfilePanel } from '@/components/user-profile/UserProfilePanel'
 import {
   AlarmAggregationMode,
   AlarmPriority,
@@ -147,12 +157,22 @@ export interface SideNavEnvSwitcherSpec {
   options?: SideNavEnvOptionSpec[]
 }
 
-export interface SideNavUserSpec {
-  name?: string
-  subtitle?: string
-  initials?: string
-  avatarUrl?: string
-  status?: 'online' | 'away' | 'busy' | 'offline'
+export interface SideNavUserSpec extends IgnitionUserData {
+  enableProfilePane?: boolean
+  paneMode?: 'popover' | 'drawer'
+  sessionInfo?: IgnitionSessionInfo
+  currentTheme?: string
+  themes?: IgnitionThemeOption[]
+  showThemeSwitcher?: boolean
+  showRoles?: boolean
+  showSecurityLevels?: boolean
+  showSessionInfo?: boolean
+  showSignOut?: boolean
+  showSwitchUser?: boolean
+  showSignIn?: boolean
+  actions?: IgnitionUserAction[]
+  embeddedViewPath?: string
+  embeddedViewParams?: Record<string, unknown>
 }
 
 export interface SideNavProps {
@@ -439,6 +459,32 @@ export function SideNavComponent({
   const [focusedIdx, setFocusedIdx] = useState(0)
   const [envOpen, setEnvOpen] = useState(false)
   const [activeEnvId, setActiveEnvId] = useState(props.envSwitcher?.current ?? '')
+  const [userPaneOpen, setUserPaneOpen] = useState(false)
+  const [userPanePos, setUserPanePos] = useState<{ bottom: number; left: number }>({
+    bottom: 16,
+    left: 268,
+  })
+  const userBtnRef = useRef<HTMLButtonElement | null>(null)
+  const userPaneRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!userPaneOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setUserPaneOpen(false)
+    }
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as Node
+      if (userPaneRef.current?.contains(target)) return
+      if (userBtnRef.current?.contains(target)) return
+      setUserPaneOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('mousedown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('mousedown', onDown)
+    }
+  }, [userPaneOpen])
 
   useEffect(() => {
     if (props.envSwitcher?.current !== undefined) {
@@ -1630,7 +1676,7 @@ export function SideNavComponent({
       )}
 
       {/* Pinned Footer */}
-      {(props.collapsible !== false || footerItems.length > 0 || Boolean(props.user?.name)) && (
+      {(props.collapsible !== false || footerItems.length > 0 || Boolean(props.user?.name || props.user?.userName || props.user?.firstName)) && (
         <div className={`forge-sidenav-footer ${slotFooterCls}`.trim()}>
           {props.collapsible !== false && (
             <button
@@ -1682,31 +1728,54 @@ export function SideNavComponent({
               </span>
             </button>
           ))}
-          {props.user?.name && (() => {
-            const u = props.user
-            const userName = u.name ?? ''
-            const initials =
-              u.initials?.trim() ||
-              userName
-                .trim()
-                .split(/[\s._-]+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((p) => p[0].toUpperCase())
-                .join('') ||
-              'U'
+          {(props.user?.name || props.user?.userName || props.user?.firstName) && (() => {
+            const u = props.user!
+            const displayName = resolveDisplayName(u)
+            const initials = resolveInitials(u)
+            const sub = u.title || u.subtitle || (Array.isArray(u.roles) ? u.roles[0] : '') || ''
+            const hasRichProfile =
+              u.enableProfilePane === true ||
+              (u.enableProfilePane !== false &&
+                Boolean(
+                  (u.roles && u.roles.length > 0) ||
+                    (u.securityLevels && u.securityLevels.length > 0) ||
+                    u.sessionInfo ||
+                    u.email ||
+                    u.idpName ||
+                    u.shift ||
+                    u.station ||
+                    u.badgeId ||
+                    (u.themes && u.themes.length > 0) ||
+                    (u.actions && u.actions.length > 0) ||
+                    u.embeddedViewPath ||
+                    u.showSignOut ||
+                    u.showSwitchUser,
+                ))
             return (
               <button
+                ref={userBtnRef}
                 type="button"
                 className={`forge-sidenav-user ${collapsed ? 'is-collapsed' : ''}`}
-                title={u.subtitle ? `${u.name} — ${u.subtitle}` : u.name}
+                title={sub ? `${displayName} — ${sub}` : displayName}
+                aria-haspopup={hasRichProfile ? 'dialog' : undefined}
+                aria-expanded={hasRichProfile ? userPaneOpen : undefined}
                 data-testid="forge-sidenav-user"
-                onClick={() =>
+                onClick={() => {
                   componentEvents.fireComponentEvent('onUserClick', {
-                    name: u.name,
-                    subtitle: u.subtitle ?? '',
+                    name: displayName,
+                    userName: u.userName ?? '',
+                    subtitle: sub,
                   })
-                }
+                  if (hasRichProfile) {
+                    if (!userPaneOpen && userBtnRef.current && typeof window !== 'undefined') {
+                      const rect = userBtnRef.current.getBoundingClientRect()
+                      const left = Math.min(rect.right + 10, Math.max(12, window.innerWidth - 356))
+                      const bottom = Math.max(12, window.innerHeight - rect.bottom)
+                      setUserPanePos({ bottom, left })
+                    }
+                    setUserPaneOpen((v) => !v)
+                  }
+                }}
               >
                 <span className="forge-sidenav-avatar">
                   {u.avatarUrl ? (
@@ -1718,8 +1787,8 @@ export function SideNavComponent({
                 </span>
                 {!collapsed && (
                   <span className="forge-sidenav-item-text">
-                    <span className="forge-sidenav-item-label">{u.name}</span>
-                    {u.subtitle && <span className="forge-sidenav-item-sub">{u.subtitle}</span>}
+                    <span className="forge-sidenav-item-label">{displayName}</span>
+                    {sub && <span className="forge-sidenav-item-sub">{sub}</span>}
                   </span>
                 )}
               </button>
@@ -1727,6 +1796,81 @@ export function SideNavComponent({
           })()}
         </div>
       )}
+
+      {/* Ignition User Profile Popover / Drawer anchored to SideNav footer user chip */}
+      {userPaneOpen && props.user && (() => {
+        const u = props.user
+        const paneEl = (extraCls = '') => (
+          <UserProfilePanel
+            user={u}
+            sessionInfo={u.sessionInfo}
+            currentTheme={u.currentTheme}
+            themes={u.themes}
+            showThemeSwitcher={u.showThemeSwitcher !== false}
+            showRoles={u.showRoles !== false}
+            showSecurityLevels={u.showSecurityLevels !== false}
+            showSessionInfo={u.showSessionInfo !== false}
+            showSignOut={u.showSignOut !== false}
+            showSwitchUser={u.showSwitchUser !== false}
+            showSignIn={u.showSignIn !== false}
+            actions={u.actions}
+            embeddedViewPath={u.embeddedViewPath}
+            embeddedViewParams={u.embeddedViewParams}
+            store={store}
+            onClose={() => setUserPaneOpen(false)}
+            onThemeChange={(theme) => {
+              componentEvents.fireComponentEvent('onUserThemeChange', { theme })
+            }}
+            onAction={(act) => {
+              componentEvents.fireComponentEvent('onUserAction', { id: act.id, label: act.label })
+              setUserPaneOpen(false)
+            }}
+            onSignIn={() => {
+              componentEvents.fireComponentEvent('onSignIn', {})
+              setUserPaneOpen(false)
+            }}
+            onSwitchUser={() => {
+              componentEvents.fireComponentEvent('onSwitchUser', { userName: u.userName ?? '' })
+              setUserPaneOpen(false)
+            }}
+            onSignOut={() => {
+              componentEvents.fireComponentEvent('onSignOut', { userName: u.userName ?? '' })
+              setUserPaneOpen(false)
+            }}
+            className={extraCls}
+          />
+        )
+        if (u.paneMode === 'drawer') {
+          return (
+            <div
+              className="forge-up-drawer-backdrop"
+              role="dialog"
+              aria-modal="true"
+              aria-label="User profile pane"
+              data-testid="forge-sidenav-user-pane"
+              onMouseDown={(e) => {
+                if (e.target === e.currentTarget) setUserPaneOpen(false)
+              }}
+            >
+              <div ref={userPaneRef} className="forge-root forge-up-drawer-shell">
+                {paneEl('forge-up-drawer-panel')}
+              </div>
+            </div>
+          )
+        }
+        return (
+          <div
+            ref={userPaneRef}
+            className="forge-root forge-up-popover"
+            role="dialog"
+            aria-label="User profile"
+            data-testid="forge-sidenav-user-pane"
+            style={{ bottom: userPanePos.bottom, left: userPanePos.left }}
+          >
+            {paneEl()}
+          </div>
+        )
+      })()}
 
       {/* Quick Search: inline inside drawer (never covers alarm banner) or centered modal */}
       {searchOpen &&

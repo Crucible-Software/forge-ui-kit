@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "properties": {
+    "variant": {
+      "type": "string",
+      "enum": ["chip", "avatar", "card"],
+      "default": "chip",
+      "description": "Display style: compact chip trigger, circular avatar trigger, or full inline Ignition user card."
+    },
+    "paneMode": {
+      "type": "string",
+      "enum": ["popover", "drawer"],
+      "default": "popover",
+      "description": "How the profile pane opens when variant is chip or avatar."
+    },
+    "drawerSide": {
+      "type": "string",
+      "enum": ["right", "left"],
+      "default": "right"
+    },
+    "open": {
+      "type": "boolean",
+      "default": false
+    },
+    "user": {
+      "type": "object",
+      "description": "Ignition operator identity: binds directly to session.props.auth.user plus optional plant-floor metadata ({ userName, name, firstName, lastName, email, title, authenticated, status, badgeId, shift, station, assignedArea, roles, securityLevels, idpName }).",
+      "default": {
+        "userName": "arivera",
+        "name": "Alex Rivera",
+        "title": "Operations Lead",
+        "authenticated": true,
+        "status": "online",
+        "idpName": "Ignition IdP",
+        "roles": ["Operator", "Supervisor"]
+      }
+    },
+    "sessionInfo": {
+      "type": "object",
+      "description": "Optional Ignition session diagnostics ({ sessionId, projectName, gatewayName, idpName, clientIp, hostName, deviceType, timezone, locale, lastLogin }).",
+      "default": {}
+    },
+    "currentTheme": {
+      "type": "string",
+      "default": "light",
+      "description": "Active Perspective theme name (bind to session.props.theme)."
+    },
+    "themes": {
+      "type": "array",
+      "default": [],
+      "description": "Selectable Perspective themes: [{ id, label }]. Defaults to Light / Dark when empty."
+    },
+    "showThemeSwitcher": { "type": "boolean", "default": true },
+    "showRoles": { "type": "boolean", "default": true },
+    "showSecurityLevels": { "type": "boolean", "default": true },
+    "showSessionInfo": { "type": "boolean", "default": true },
+    "showSignOut": { "type": "boolean", "default": true },
+    "showSwitchUser": { "type": "boolean", "default": true },
+    "showSignIn": { "type": "boolean", "default": true },
+    "actions": {
+      "type": "array",
+      "default": [],
+      "description": "Optional custom operator menu actions: [{ id, label, description?, icon?, variant?, disabled? }]."
+    },
+    "embeddedViewPath": {
+      "type": "string",
+      "default": "",
+      "description": "Optional Perspective View path mounted inside the profile pane."
+    },
+    "embeddedViewParams": {
+      "type": "object",
+      "default": {}
+    },
+    "embeddedViewHeight": {
+      "type": "string",
+      "default": "160px"
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

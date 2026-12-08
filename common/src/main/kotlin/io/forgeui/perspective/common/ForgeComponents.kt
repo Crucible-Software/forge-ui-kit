@@ -405,6 +405,11 @@ object ForgeComponents {
             ForgeEventSpec("onClose", "Fired when Escape is pressed to close a docked drawer."),
             ForgeEventSpec("onEnvChange", "Fired when the environment/site switcher selection changes."),
             ForgeEventSpec("onUserClick", "Fired when the pinned footer user avatar chip is clicked."),
+            ForgeEventSpec("onUserThemeChange", "Fired when a Perspective theme is chosen inside the Side Nav user profile pane."),
+            ForgeEventSpec("onUserAction", "Fired when a custom operator action is clicked inside the Side Nav user profile pane."),
+            ForgeEventSpec("onSignIn", "Fired when Sign In is clicked inside the Side Nav user profile pane."),
+            ForgeEventSpec("onSwitchUser", "Fired when Switch User is clicked inside the Side Nav user profile pane."),
+            ForgeEventSpec("onSignOut", "Fired when Sign Out is clicked inside the Side Nav user profile pane."),
         ),
     )
 
@@ -442,6 +447,22 @@ object ForgeComponents {
         ),
     )
 
+    val USER_PROFILE = ForgeComponentSpec(
+        id = "forge.ui.user-profile",
+        bundleKey = "user-profile",
+        name = "User Profile",
+        defaultMetaName = "UserProfile",
+        description = "Ignition-centric user card, header chip, and profile popover/drawer showing Perspective auth status, IdP, roles, security levels, live theme switcher, session diagnostics, and Sign In / Switch User / Sign Out actions.",
+        events = listOf(
+            ForgeEventSpec("onOpenChange", "Fired when the profile popover or drawer opens or closes."),
+            ForgeEventSpec("onThemeChange", "Fired when the operator selects a Perspective theme inside the profile pane."),
+            ForgeEventSpec("onAction", "Fired when a custom operator action row is activated."),
+            ForgeEventSpec("onSignIn", "Fired when the Sign In button is clicked for an anonymous session."),
+            ForgeEventSpec("onSwitchUser", "Fired when Switch User is clicked for shared HMI / badge handoff."),
+            ForgeEventSpec("onSignOut", "Fired when Sign Out is clicked."),
+        ),
+    )
+
     val ALL: List<ForgeComponentSpec> = listOf(
         DATE_TIME_RANGE_PICKER,
         FLOW_DIAGRAM,
@@ -471,5 +492,6 @@ object ForgeComponents {
         STAT_CARD,
         SEGMENTED,
         BREADCRUMB,
+        USER_PROFILE,
     )
 }

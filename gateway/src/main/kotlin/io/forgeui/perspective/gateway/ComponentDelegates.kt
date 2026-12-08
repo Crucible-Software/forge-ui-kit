@@ -587,6 +587,14 @@ class BreadcrumbModelDelegate(component: Component) : ForgeComponentModelDelegat
     }
 }
 
+class UserProfileModelDelegate(component: Component) : ForgeComponentModelDelegate(component) {
+    @ScriptCallable fun open() = invokeClient("open")
+    @ScriptCallable fun close() = invokeClient("close")
+    @ScriptCallable fun toggle() = invokeClient("toggle")
+    @ScriptCallable fun isOpen(): PyObject = queryClient("isOpen")
+    @ScriptCallable fun getUser(): PyObject = queryClient("getUser")
+}
+
 object ForgeDelegateRegistry {
     fun factoryFor(componentId: String): ComponentModelDelegateFactory =
         when (componentId) {
@@ -618,6 +626,7 @@ object ForgeDelegateRegistry {
             ForgeComponents.STAT_CARD.id -> ComponentModelDelegateFactory(::StatCardModelDelegate)
             ForgeComponents.SEGMENTED.id -> ComponentModelDelegateFactory(::SegmentedModelDelegate)
             ForgeComponents.BREADCRUMB.id -> ComponentModelDelegateFactory(::BreadcrumbModelDelegate)
+            ForgeComponents.USER_PROFILE.id -> ComponentModelDelegateFactory(::UserProfileModelDelegate)
             else -> ComponentModelDelegateFactory(::ForgeComponentModelDelegate)
         }
 }

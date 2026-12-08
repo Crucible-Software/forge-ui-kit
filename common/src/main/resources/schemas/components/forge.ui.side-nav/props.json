@@ -73,7 +73,7 @@
     },
     "user": {
       "type": "object",
-      "description": "Optional pinned user avatar chip in the footer: { name, subtitle?, initials?, avatarUrl?, status? }.",
+      "description": "Optional pinned Ignition user chip in the footer with built-in profile popover/drawer: { userName?, name, subtitle?, email?, initials?, avatarUrl?, status?, authenticated?, idpName?, badgeId?, shift?, station?, assignedArea?, roles?, securityLevels?, sessionInfo?, currentTheme?, themes?, actions?, paneMode?, enableProfilePane? }.",
       "default": {}
     },
     "activeItemId": { "type": "string", "default": "" },

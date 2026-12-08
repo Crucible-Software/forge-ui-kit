@@ -414,13 +414,32 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
       page.getByText('Forge UI Kit — v0.6 Operations & Inventory Workspace'),
     ).toBeVisible({ timeout: 30_000 })
 
-    // 1. Side Nav environment switcher + user profile chip
+    // 1. Side Nav environment switcher + Ignition user profile popover
     const nav = page.getByTestId('forge-side-nav')
     await expect(nav.getByTestId('forge-sidenav-env-trigger')).toContainText('Staging')
     await nav.getByTestId('forge-sidenav-env-trigger').click()
     await nav.getByTestId('forge-sidenav-env-opt-prod').click()
     await expect(nav.getByTestId('forge-sidenav-env-trigger')).toContainText('Production')
     await expect(nav.getByTestId('forge-sidenav-user')).toContainText('Alex Rivera')
+    await nav.getByTestId('forge-sidenav-user').click()
+    const navUserPane = page.getByTestId('forge-sidenav-user-pane')
+    await expect(navUserPane).toBeVisible()
+    await expect(navUserPane.getByTestId('forge-user-roles')).toContainText('OperationsLead')
+    await page.keyboard.press('Escape')
+    await expect(navUserPane).not.toBeVisible()
+
+    // 1b. Standalone forge.ui.user-profile header chip -> Ignition slide-over drawer with live session ID, security levels & theme switcher
+    const userProfile = page.getByTestId('forge-user-profile')
+    await userProfile.getByTestId('forge-user-profile-trigger').click()
+    const userDrawer = page.getByTestId('forge-user-profile-drawer')
+    await expect(userDrawer).toBeVisible()
+    await expect(userDrawer.getByTestId('forge-user-auth-status')).toContainText('Authenticated')
+    await userDrawer.getByTestId('forge-user-security-levels-toggle').click()
+    await expect(userDrawer.getByTestId('forge-user-security-levels')).toContainText('Authenticated/Areas/Materials')
+    await userDrawer.getByTestId('forge-user-session-toggle').click()
+    await expect(userDrawer.getByTestId('forge-user-session-diag')).toContainText('PL01-GW01')
+    await userDrawer.getByTestId('forge-user-profile-close').click()
+    await expect(userDrawer).not.toBeVisible()
 
     // 2. Asset Breadcrumb sibling switcher dropdown with ISA-18.2 alarm marks
     const bc = page.getByTestId('forge-breadcrumb')
@@ -470,9 +489,12 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     await grid.getByTestId('forge-grid-clear-filters').click()
     await expect(grid.getByText('SKU-1042').first()).toBeVisible()
 
-    // 5. Live Ignition Dark Theme toggle
+    // 5. Live Ignition Dark Theme toggle directly inside the Ignition User Profile Drawer
     const lightBg = await grid.evaluate((el) => window.getComputedStyle(el).backgroundColor)
-    await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
+    await userProfile.getByTestId('forge-user-profile-trigger').click()
+    await expect(userDrawer).toBeVisible()
+    await userDrawer.getByTestId('forge-user-theme-dark').click()
+    await userDrawer.getByTestId('forge-user-profile-close').click()
     await expect
       .poll(async () => grid.evaluate((el) => window.getComputedStyle(el).backgroundColor), { timeout: 10_000 })
       .not.toBe(lightBg)
