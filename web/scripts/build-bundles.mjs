@@ -43,6 +43,10 @@ const entries = [
   { key: 'accordion', entry: 'src/entries/accordion.ts', globalName: 'ForgeAccordion' },
   // v0.5 Navigation
   { key: 'side-nav', entry: 'src/entries/side-nav.ts', globalName: 'ForgeSideNav' },
+  // v0.6 Workspace Primitives
+  { key: 'stat-card', entry: 'src/entries/stat-card.ts', globalName: 'ForgeStatCard' },
+  { key: 'segmented', entry: 'src/entries/segmented.ts', globalName: 'ForgeSegmented' },
+  { key: 'breadcrumb', entry: 'src/entries/breadcrumb.ts', globalName: 'ForgeBreadcrumb' },
 ]
 
 rmSync(distDir, { recursive: true, force: true })

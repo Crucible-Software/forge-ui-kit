@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "options": {
+      "type": "array",
+      "default": [
+        { "value": "all", "label": "All" },
+        { "value": "active", "label": "Active" }
+      ]
+    },
+    "value": { "type": "string", "default": "all" },
+    "size": { "type": "string", "enum": ["sm", "md", "touch"], "default": "md" },
+    "fullWidth": { "type": "boolean", "default": false },
+    "disabled": { "type": "boolean", "default": false },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

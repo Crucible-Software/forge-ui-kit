@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronsUpDown,
   ClipboardList,
   Code2,
   Compass,
@@ -135,6 +136,25 @@ export interface SideNavClassNamesSpec {
   footer?: string
 }
 
+export interface SideNavEnvOptionSpec {
+  id: string
+  label: string
+  tone?: 'info' | 'success' | 'warning' | 'danger'
+}
+
+export interface SideNavEnvSwitcherSpec {
+  current?: string
+  options?: SideNavEnvOptionSpec[]
+}
+
+export interface SideNavUserSpec {
+  name?: string
+  subtitle?: string
+  initials?: string
+  avatarUrl?: string
+  status?: 'online' | 'away' | 'busy' | 'offline'
+}
+
 export interface SideNavProps {
   mode: 'sections' | 'drilldown'
   title: string
@@ -147,6 +167,8 @@ export interface SideNavProps {
   surface?: 'default' | 'subtle' | 'elevated' | 'inverted'
   iconStyle?: SideNavIconStyleSpec
   classNames?: SideNavClassNamesSpec
+  envSwitcher?: SideNavEnvSwitcherSpec | null
+  user?: SideNavUserSpec | null
   activeItemId: string
   activePath: string
   activeView?: string
@@ -415,6 +437,14 @@ export function SideNavComponent({
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [focusedIdx, setFocusedIdx] = useState(0)
+  const [envOpen, setEnvOpen] = useState(false)
+  const [activeEnvId, setActiveEnvId] = useState(props.envSwitcher?.current ?? '')
+
+  useEffect(() => {
+    if (props.envSwitcher?.current !== undefined) {
+      setActiveEnvId(props.envSwitcher.current)
+    }
+  }, [props.envSwitcher?.current])
 
   const bodyRef = useRef<HTMLDivElement | null>(null)
   const foldedKey = props.storageKey ? `${props.storageKey}:folded` : ''
@@ -1142,6 +1172,61 @@ export function SideNavComponent({
         </div>
       )}
 
+      {/* Optional Environment / Site Switcher Pill */}
+      {!collapsed &&
+        props.envSwitcher &&
+        Array.isArray(props.envSwitcher.options) &&
+        props.envSwitcher.options.length > 0 && (() => {
+          const envOptions = props.envSwitcher.options!
+          const curEnv =
+            envOptions.find((o) => o.id === activeEnvId) ?? envOptions[0]
+          return (
+            <div className="forge-sidenav-env-wrap">
+              <button
+                type="button"
+                className={`forge-sidenav-env-btn tone-${curEnv.tone || 'info'}`}
+                aria-expanded={envOpen}
+                data-testid="forge-sidenav-env-trigger"
+                onClick={() => setEnvOpen((o) => !o)}
+              >
+                <span className="forge-sidenav-env-left">
+                  <span className="forge-sidenav-env-dot" aria-hidden="true" />
+                  <span className="forge-sidenav-item-label">{curEnv.label}</span>
+                </span>
+                <ChevronsUpDown size={13} />
+              </button>
+              {envOpen && (
+                <div className="forge-sidenav-env-menu" role="menu" data-testid="forge-sidenav-env-menu">
+                  {envOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="menuitem"
+                      className={`forge-sidenav-env-opt tone-${opt.tone || 'info'} ${opt.id === curEnv.id ? 'is-active' : ''}`}
+                      data-testid={`forge-sidenav-env-opt-${opt.id}`}
+                      onClick={() => {
+                        setActiveEnvId(opt.id)
+                        setEnvOpen(false)
+                        store?.props.write('envSwitcher', {
+                          ...props.envSwitcher,
+                          current: opt.id,
+                        })
+                        componentEvents.fireComponentEvent('onEnvChange', {
+                          id: opt.id,
+                          label: opt.label,
+                        })
+                      }}
+                    >
+                      <span className="forge-sidenav-env-dot" aria-hidden="true" />
+                      <span>{opt.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })()}
+
       {/* Search Trigger */}
       {props.searchable !== false && (
         <div className={`forge-sidenav-search-wrap ${slotSearchCls}`.trim()}>
@@ -1545,7 +1630,7 @@ export function SideNavComponent({
       )}
 
       {/* Pinned Footer */}
-      {(props.collapsible !== false || footerItems.length > 0) && (
+      {(props.collapsible !== false || footerItems.length > 0 || Boolean(props.user?.name)) && (
         <div className={`forge-sidenav-footer ${slotFooterCls}`.trim()}>
           {props.collapsible !== false && (
             <button
@@ -1597,6 +1682,49 @@ export function SideNavComponent({
               </span>
             </button>
           ))}
+          {props.user?.name && (() => {
+            const u = props.user
+            const userName = u.name ?? ''
+            const initials =
+              u.initials?.trim() ||
+              userName
+                .trim()
+                .split(/[\s._-]+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((p) => p[0].toUpperCase())
+                .join('') ||
+              'U'
+            return (
+              <button
+                type="button"
+                className={`forge-sidenav-user ${collapsed ? 'is-collapsed' : ''}`}
+                title={u.subtitle ? `${u.name} — ${u.subtitle}` : u.name}
+                data-testid="forge-sidenav-user"
+                onClick={() =>
+                  componentEvents.fireComponentEvent('onUserClick', {
+                    name: u.name,
+                    subtitle: u.subtitle ?? '',
+                  })
+                }
+              >
+                <span className="forge-sidenav-avatar">
+                  {u.avatarUrl ? (
+                    <img src={u.avatarUrl} alt="" className="forge-sidenav-avatar-img" />
+                  ) : (
+                    <span>{initials}</span>
+                  )}
+                  {u.status && <span className={`forge-sidenav-user-status is-${u.status}`} />}
+                </span>
+                {!collapsed && (
+                  <span className="forge-sidenav-item-text">
+                    <span className="forge-sidenav-item-label">{u.name}</span>
+                    {u.subtitle && <span className="forge-sidenav-item-sub">{u.subtitle}</span>}
+                  </span>
+                )}
+              </button>
+            )
+          })()}
         </div>
       )}
 
@@ -1752,6 +1880,8 @@ export class SideNavMeta implements ComponentMeta {
       surface: (tree.readString('surface', 'default') as SideNavProps['surface']) ?? 'default',
       iconStyle: (tree.read('iconStyle', {}) as SideNavIconStyleSpec) ?? {},
       classNames: (tree.read('classNames', {}) as SideNavClassNamesSpec) ?? {},
+      envSwitcher: (tree.read('envSwitcher', null) as SideNavEnvSwitcherSpec | null) ?? null,
+      user: (tree.read('user', null) as SideNavUserSpec | null) ?? null,
       activeItemId: tree.readString('activeItemId', ''),
       activePath: tree.readString('activePath', ''),
       activeView: tree.readString('activeView', ''),

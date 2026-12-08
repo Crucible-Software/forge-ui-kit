@@ -393,4 +393,91 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
+
+  test('renders v0.6 workspace (DataGrid v2, StatCard, Segmented, Breadcrumb & SideNav slots) on /v6', async ({ page }) => {
+    const pageErrors: string[] = []
+    const consoleErrors: string[] = []
+
+    page.on('pageerror', (err) => pageErrors.push(err.message))
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text()
+        if (!text.includes('favicon.ico')) {
+          consoleErrors.push(text)
+        }
+      }
+    })
+
+    await page.goto('/data/perspective/client/forge-ui-showcase/v6', { waitUntil: 'domcontentloaded' })
+
+    await expect(
+      page.getByText('Forge UI Kit — v0.6 Operations & Inventory Workspace'),
+    ).toBeVisible({ timeout: 30_000 })
+
+    // 1. Side Nav environment switcher + user profile chip
+    const nav = page.getByTestId('forge-side-nav')
+    await expect(nav.getByTestId('forge-sidenav-env-trigger')).toContainText('Staging')
+    await nav.getByTestId('forge-sidenav-env-trigger').click()
+    await nav.getByTestId('forge-sidenav-env-opt-prod').click()
+    await expect(nav.getByTestId('forge-sidenav-env-trigger')).toContainText('Production')
+    await expect(nav.getByTestId('forge-sidenav-user')).toContainText('Alex Rivera')
+
+    // 2. Asset Breadcrumb sibling switcher dropdown with ISA-18.2 alarm marks
+    const bc = page.getByTestId('forge-breadcrumb')
+    await expect(bc).toBeVisible()
+    await bc.getByTestId('forge-bc-sep-1').click()
+    await expect(page.getByTestId('forge-bc-sibling-menu')).toBeVisible()
+    await expect(page.getByTestId('forge-bc-sibling-zone-q1')).toContainText('Quarantine Bay')
+    await page.keyboard.press('Escape')
+
+    // 3. Stat Cards (4 KPI cards with sparklines) + Segmented Control (exact 3 tabs, no schema bleed)
+    expect(await page.getByTestId('forge-stat-card').count()).toBe(4)
+    expect(await page.getByTestId('forge-stat-sparkline').count()).toBe(4)
+    expect(await page.getByTestId('forge-segmented').getByRole('tab').count()).toBe(3)
+    await page.getByTestId('forge-seg-day').click()
+    await expect(page.getByTestId('forge-seg-day')).toHaveAttribute('aria-selected', 'true')
+
+    // 4. Data Grid v2: responsive +N overflow pill, auto-generated key/value detail row,
+    //    Excel-style column filter popover with counts, quick filter tabs, row actions, footer total, and Excel/CSV/PDF export buttons
+    const grid = page.getByTestId('forge-data-grid')
+    await expect(grid.getByTestId('forge-grid-overflow-pill')).toBeVisible()
+    await expect(grid.getByTestId('forge-grid-export-excel')).toBeVisible()
+    await expect(grid.getByTestId('forge-grid-export-csv')).toBeVisible()
+    await expect(grid.getByTestId('forge-grid-export-pdf')).toBeVisible()
+    await expect(grid.getByTestId('forge-grid-summary-footer')).toBeVisible()
+
+    // Expand row -> auto-generated key/value detail grid displays hidden columns
+    await grid.getByTestId('forge-grid-expand-LOT-101').click()
+    await expect(grid.getByTestId('forge-grid-detail-LOT-101')).toContainText('Northstar Materials')
+
+    // Row actions disabled until a row is selected
+    const issueBtn = grid.getByTestId('forge-grid-row-action-issue')
+    await expect(issueBtn).toBeDisabled()
+    await grid.getByLabel('Select row LOT-101').click()
+    await expect(issueBtn).toBeEnabled()
+
+    // Excel-style column filter popover on Status
+    await grid.getByTestId('forge-grid-filter-btn-status').click()
+    const filterPop = page.getByTestId('forge-grid-filter-popover-status')
+    await expect(filterPop).toBeVisible()
+    await filterPop.getByTestId('forge-grid-filter-select-all').click()
+    await filterPop.getByTestId('forge-grid-filter-opt-Defective').locator('input').click()
+    await filterPop.getByTestId('forge-grid-filter-apply').click()
+    await expect(grid.getByText('SKU-2088')).toBeVisible()
+    await expect(grid.getByText('SKU-1042')).not.toBeVisible()
+
+    // Clear filters restores full dataset
+    await grid.getByTestId('forge-grid-clear-filters').click()
+    await expect(grid.getByText('SKU-1042').first()).toBeVisible()
+
+    // 5. Live Ignition Dark Theme toggle
+    const lightBg = await grid.evaluate((el) => window.getComputedStyle(el).backgroundColor)
+    await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
+    await expect
+      .poll(async () => grid.evaluate((el) => window.getComputedStyle(el).backgroundColor), { timeout: 10_000 })
+      .not.toBe(lightBg)
+
+    expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
+    expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
+  })
 })

@@ -4,18 +4,26 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Ignition](https://img.shields.io/badge/Ignition-8.3%2B-orange.svg)](https://inductiveautomation.com/)
 
-Open-source (MIT) industrial UI component suite (**25 components**) + auto-loaded zero-preflight **`fg-*` utility CSS & shadcn style kit** for **Ignition 8.3 Perspective**—featuring a dual-mode Side Navigation bar (sticky collapsible rail + ISA-95/ISA-101 equipment hierarchy drilldown with ISA-18.2 alarm rollups), IEC 61131-3 / ISA-88 SFC monitoring, a virtualized Data Grid with live embedded Perspective Views, a full shadcn/Radix overlay, menu & container pack, Apache ECharts 6, MapLibre GL, CodeMirror 6, Tailwind v4 / SCSS tooling, and idiomatic typed Python Gateway delegates.
+Open-source (MIT) industrial UI component suite (**28 components**) + auto-loaded zero-preflight **`fg-*` utility CSS & shadcn style kit** for **Ignition 8.3 Perspective**—featuring an upgraded virtualized Data Grid (Excel-style column filters with live counts, responsive `+N` column auto-collapse with key/value detail rows, zero-dependency Excel `.xlsx`/CSV/PDF exports, pinned columns, footer summaries & selection-gated row actions), workspace primitives (**Stat Card**, **Segmented Control**, **Asset Breadcrumb**), a dual-mode **Side Navigation** bar (sticky collapsible rail + ISA-95/ISA-101 equipment hierarchy drilldown with ISA-18.2 alarm rollups, env switcher & user chip), IEC 61131-3 / ISA-88 SFC monitoring, a full shadcn/Radix overlay pack, Apache ECharts 6, MapLibre GL, CodeMirror 6, Tailwind v4 / SCSS tooling, and idiomatic typed Python Gateway delegates.
 
 ## Quick Start
 
-1. Download the signed **`Forge-UI-Kit-Ignition83-0.5.0.modl`** from [GitHub Releases](https://github.com/Crucible-Software/forge-ui-kit/releases/latest) and install it via **Gateway → Config → Modules → Install or Upgrade a Module** (accept the **Crucible Software** self-signed module certificate on first install—no `ignition.conf` edits or `allowunsignedmodules` flag required).
+1. Download the signed **`Forge-UI-Kit-Ignition83-0.6.0.modl`** from [GitHub Releases](https://github.com/Crucible-Software/forge-ui-kit/releases/latest) and install it via **Gateway → Config → Modules → Install or Upgrade a Module** (accept the **Crucible Software** self-signed module certificate on first install—no `ignition.conf` edits or `allowunsignedmodules` flag required).
    - Signing certificate: `CN=Crucible Software, O=Crucible Software, C=US` (RSA-4096 / SHA-256)
    - SHA-256 fingerprint: `00:06:16:67:C9:B5:46:5F:EE:23:67:1E:4A:80:06:E1:39:A4:72:F6:FF:48:27:DE:38:1A:67:2C:69:85:84:E1`
-2. *(Optional)* Download **`forge-ui-showcase-project.zip`** from the same release and import it via **Gateway → Config → Projects → Import** to explore all 25 components + live `fg-*` utility CSS across `/`, `/v2`, `/v3`, and `/sidenav`.
+2. *(Optional)* Download **`forge-ui-showcase-project.zip`** from the same release and import it via **Gateway → Config → Projects → Import** to explore all 28 components + live `fg-*` utility CSS across `/`, `/v2`, `/v3`, `/sidenav`, and `/v6`.
 
 ---
 
 ## UI Walkthroughs
+
+### v0.6 — Operations & Inventory Workspace (`forge.ui.data-grid` v2, `forge.ui.stat-card`, `forge.ui.segmented`, `forge.ui.breadcrumb` & `forge.ui.side-nav` Workspace Slots)
+
+Interactive recording captured live against **Ignition 8.3.3** exercising the upgraded **Data Grid v2** (responsive `+N` hidden-column pill + auto-generated detail drawer, Excel-style per-column filter popover with operator dropdown & live distinct counts, quick-filter status bar, selection-gated row actions, pinned columns, sticky footer `Total`, and zero-dependency Excel `.xlsx` / CSV / PDF exports) alongside **Stat Card** KPIs with sparklines, **Segmented** tab selectors, **Asset Breadcrumb** with sibling switcher & ISA-18.2 alarm marks, and **Side Nav** environment switcher + user profile footer in both Light and Dark themes:
+
+![Forge UI Kit v0.6 Operations Workspace Walkthrough](docs/media/walkthrough-v6.gif)
+
+> Full-resolution recording: [docs/media/walkthrough-v6.mp4](docs/media/walkthrough-v6.mp4)
 
 ### v0.5 — Side Nav (`forge.ui.side-nav`): Sticky Rail + ISA-95 / ISA-101 Equipment Hierarchy Drilldown
 
@@ -46,6 +54,15 @@ Interactive recording captured live against **Ignition 8.3.3** exercising all 6 
 > Full-resolution recording: [docs/media/walkthrough.mp4](docs/media/walkthrough.mp4)
 
 ## Screenshots
+
+### Operations & Inventory Workspace (`/v6`) — Side Nav Slots, Asset Breadcrumb, KPI Stat Cards, Segmented Control & Data Grid v2 (`+4` Responsive Detail Row)
+![Operations Workspace with Side Nav env switcher, Asset Breadcrumb, Stat Cards with sparklines, Segmented tabs, and Data Grid v2](docs/media/showcase-v6-workspace.png)
+
+### Data Grid v2 — Excel-Style Per-Column Filter Popover (Operator Select, Value Search, `(Select all)` & Live Row Counts)
+![Data Grid v2 Excel-style column filter popover with distinct value counts](docs/media/showcase-v6-column-filter.png)
+
+### Operations Workspace (`/v6`) — Live Ignition Dark Theme (`session.props.theme = "dark"`)
+![Operations Workspace automatic dark theme sync](docs/media/showcase-v6-dark.png)
 
 ### Side Nav (`forge.ui.side-nav`) — Expanded Sticky Sections Sidebar + ISA-95 / ISA-101 Drilldown Drawer
 ![Side Nav dual mode: sections sidebar and ISA-95 drilldown drawer with ISA-18.2 alarm rollups](docs/media/showcase-sidenav-expanded.png)
@@ -100,7 +117,10 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 | Component | Type ID | Library | Highlights |
 |---|---|---|---|
 | **SFC Monitor** | `forge.ui.sfc-monitor` | `@xyflow/react` + `elkjs` | IEC 61131-3 / Ignition SFC & ISA-88 live viewer: Begin/Action/Transition/Parallel/Enclosing/Jump/End steps, active elapsed timers, transition expression badges, live step inspector, operator Pause/Resume/Cancel/Force actions |
-| **Data Grid** | `forge.ui.data-grid` | `@tanstack/react-table` + `@tanstack/react-virtual` | Multi-column sort, global search, column visibility toggle, inline cell editing, status badges, RFC-4180 CSV export, **expandable rows mounting live embedded Perspective Views** |
+| **Data Grid** | `forge.ui.data-grid` | `@tanstack/react-table` + `@tanstack/react-virtual` | Auto-inferred columns when `columns` is empty, Excel-style per-column filter popover (operators, value search, `(Select all)` + live row counts), responsive `+N` column auto-collapse with multi-column key/value detail drawer, zero-dependency **Excel (`.xlsx`), CSV, and PDF** exports, rich cell types (`status` dot-pills, `progress` bars, formatted `number`), left-pinned columns, sticky footer aggregations (`sum`/`avg`/`min`/`max`/`count`), integrated `quickFilter` bar, selection-gated `rowActions`, inline editing, and **live embedded Perspective View row expansion** |
+| **Stat Card** | `forge.ui.stat-card` | Custom React + `lucide-react` | Tinted KPI summary card (`default`/`info`/`success`/`warning`/`danger`) with tabular-nums value, unit, trend delta pill, multi-source icon (Lucide, Ignition Perspective `library/name`, or URL), inline SVG sparkline, and `onClick` drill-through |
+| **Segmented Control** | `forge.ui.segmented` | Custom React + `lucide-react` | Accessible `tablist` pill selector with optional item counts, icons, full keyboard arrow navigation, `sm`/`md`/`touch` sizing, and `fullWidth` layout |
+| **Asset Breadcrumb** | `forge.ui.breadcrumb` | Custom React + `lucide-react` | ISA-95 plant-floor hierarchy trail (`Plant → Area → Zone/Unit`) with sibling switcher dropdown on separators and ISA-18.2 shape+number alarm badges |
 | **Gantt Chart** | `forge.ui.gantt` | Custom React + `date-fns` | Resource-occupancy timeline (tanks, lines, CIP crews), hour/day/week scale switching, progress fills, status styling, click/range events |
 | **Flow Diagram** | `forge.ui.flow-diagram` | `@xyflow/react` + `elkjs` | Interactive nodes/edges, ELK auto-layout, **live embedded Perspective View nodes** (`type: "perspectiveView"`), LOD placeholders, `props` & `local` modes |
 | **Zoom & Pan** | `forge.ui.zoom-pan` | Native CSS 3D + Pointer Events | Hardware-accelerated pan/zoom container wrapping any Perspective View with fit/reset toolbar |
@@ -112,7 +132,7 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 
 | Component | Type ID | Library | Highlights |
 |---|---|---|---|
-| **Side Nav** | `forge.ui.side-nav` | Custom React + `lucide-react` | Dual-mode navigation: **`sections`** (sticky collapsible headers in `localStorage`, `Ctrl+K` quick-search modal, 58px icon rail with flyout, badges, disabled rows, footer actions) and **`drilldown`** (ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy, ISA-18.2 shape+number alarm summary & prefix rollups, stacked parent breadcrumbs, `motion: "none"` ISA-101 mode). Fully configurable **icons** (Lucide, Ignition Perspective `material/*` paths, image/SVG URLs, `iconStyle` box/size/stroke/color), **brand logo**, `activeStyle` (`left-bar`/`pill`/`filled`/`outline`), `surface` (`default`/`subtle`/`elevated`/`inverted`), per-slot `classNames` (`fg-*` & Designer Style Classes), and `--hmi-*` theme cascade |
+| **Side Nav** | `forge.ui.side-nav` | Custom React + `lucide-react` | Dual-mode navigation: **`sections`** (sticky collapsible headers in `localStorage`, `Ctrl+K` quick-search modal, 58px icon rail with flyout, badges, disabled rows, footer actions) and **`drilldown`** (ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy, ISA-18.2 shape+number alarm summary & prefix rollups, stacked parent breadcrumbs, `motion: "none"` ISA-101 mode). Includes optional **`envSwitcher`** pill (`Staging`/`Production` with `onEnvChange`), pinned **`user`** avatar footer chip (`onUserClick`), configurable **icons** (Lucide, Ignition Perspective `material/*` paths, image/SVG URLs, `iconStyle`), **brand logo**, `activeStyle`, `surface`, per-slot `classNames`, and `--hmi-*` theme cascade |
 | **Command Palette** | `forge.ui.command-palette` | `cmdk` + `@radix-ui/react-dialog` | Keyboard-first `⌘K`/`Ctrl+K` quick jumper for Views, equipment faceplates, and operator actions |
 | **Toaster** | `forge.ui.toaster` | `sonner` | Non-blocking stacked operator toast notifications (`default`/`success`/`info`/`warning`/`error`), triggerable via props or Python `notify()` |
 | **Sheet** | `forge.ui.sheet` | `@radix-ui/react-dialog` | Slide-over drawer (left/right/top/bottom) mounting any **live embedded Perspective View** with parameters |
@@ -139,11 +159,11 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 
 ## Ignition Themes, Style Classes & `stylesheet.css`
 
-All 25 components and all `fg-*` utilities are built to plug directly into Ignition Perspective's native styling architecture with **zero CSS reset (no Tailwind Preflight)**—full details in [docs/theming-and-styles.md](docs/theming-and-styles.md):
+All 28 components and all `fg-*` utilities are built to plug directly into Ignition Perspective's native styling architecture with **zero CSS reset (no Tailwind Preflight)**—full details in [docs/theming-and-styles.md](docs/theming-and-styles.md):
 
-- **Ignition Themes (`light`, `dark`, `light-cool`, `dark-warm`, or custom Gateway themes):** Every `--forge-*` token and `.psc-fg-*` utility maps directly onto Perspective's native CSS variables (`--containerRoot`, `--neutral-10..90`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`) plus `color-mix()` tints—so toggling `session.props.theme` flips all 25 components, badges, alerts, and cards seamlessly in both light and dark modes. `forge.ui.side-nav` also cascades from ISA-101 `--hmi-*` custom properties when present. Canvas/editor components (**ECharts 6**, **CodeMirror 6**) watch `<html data-theme>` via `MutationObserver` when `theme: "auto"` to flip palettes automatically.
+- **Ignition Themes (`light`, `dark`, `light-cool`, `dark-warm`, or custom Gateway themes):** Every `--forge-*` token and `.psc-fg-*` utility maps directly onto Perspective's native CSS variables (`--containerRoot`, `--neutral-10..90`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`) plus `color-mix()` tints—so toggling `session.props.theme` flips all 28 components, badges, alerts, and cards seamlessly in both light and dark modes. `forge.ui.side-nav` and `forge.ui.breadcrumb` also cascade from ISA-101 `--hmi-*` custom properties when present. Canvas/editor components (**ECharts 6**, **CodeMirror 6**) watch `<html data-theme>` via `MutationObserver` when `theme: "auto"` to flip palettes automatically.
 - **Designer Style Classes & Inline `props.style`:** Every Forge component applies Perspective's `emit(...)` to its root element, so built-in Designer Style Classes (`Styles/`), inline `props.style`, and `fg-*` utility classes mix freely (e.g. `style.classes: "Plant/HeaderPanel fg-p-4 fg-gap-3"`). Native `.ia_*` components are never modified.
-- **Perspective Advanced Stylesheet (`stylesheet.css`):** Because `stylesheet.css` loads *after* module CSS in the cascade, you can globally re-skin all 25 components in a few lines by overriding `--forge-*` tokens on `:root` or `[data-theme="dark"]`:
+- **Perspective Advanced Stylesheet (`stylesheet.css`):** Because `stylesheet.css` loads *after* module CSS in the cascade, you can globally re-skin all 28 components in a few lines by overriding `--forge-*` tokens on `:root` or `[data-theme="dark"]`:
   ```css
   :root {
     --forge-radius: 4px;
@@ -226,7 +246,10 @@ self.getSibling("CampusMap").flyTo(lng=-98.5795, lat=39.8283, zoom=14, pitch=45)
 |---|---|
 | **Side Nav** | `collapse()`, `expand()`, `toggleCollapse()`, `isCollapsed()`, `openSearch()`, `closeSearch()`, `focusFirst()`, `setActive(target, path)`, `drillTo(path)`, `drillUp()`, `drillRoot()`, `expandSection(sectionId)`, `collapseSection(sectionId)`, `getState()` |
 | **SFC Monitor** | `fitView()`, `runAutoLayout()`, `focusStep(stepId, duration)`, `selectStep(stepId)`, `getSelectedStep()` |
-| **Data Grid** | `getSelectedRows()`, `clearSelection()`, `exportCsv()`, `setGlobalFilter(query)`, `scrollToRow(index)` |
+| **Data Grid** | `getSelectedRows()`, `clearSelection()`, `exportCsv()`, `exportExcel()`, `exportPdf()`, `setGlobalFilter(query)`, `setColumnFilter(colId, filter)`, `clearFilters()`, `setQuickFilter(value)`, `expandRow(rowId, expanded)`, `scrollToRow(index)` |
+| **Stat Card** | `getValue()` |
+| **Segmented Control** | `getValue()`, `setValue(value)` |
+| **Asset Breadcrumb** | `getItems()`, `selectPath(path)` |
 | **Gantt Chart** | `setScale(scale)`, `scrollToTime(timestampMs)`, `getVisibleTasks()` |
 | **Command Palette** | `open()`, `close()`, `toggle()`, `isOpen()` |
 | **Toaster** | `notify(title, description, variant, durationMs, id)`, `dismiss(id)` |
@@ -268,13 +291,13 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (37 Vitest specs)
+# 1. Web typecheck + unit tests (42 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip
 cd .. && ./gradlew test zipModule && make showcase-zip
 
-# 3. Live Ignition 8.3 Docker gateway + Playwright E2E showcase (all 25 components + fg-* CSS)
+# 3. Live Ignition 8.3 Docker gateway + Playwright E2E showcase (all 28 components + fg-* CSS)
 make e2e
 ```
 

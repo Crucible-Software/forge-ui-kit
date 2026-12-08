@@ -1,0 +1,324 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": { "height": 860, "width": 1280 }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": { "name": "root" },
+    "props": {
+      "direction": "row",
+      "style": { "height": "100vh", "overflow": "hidden" }
+    },
+    "children": [
+      {
+        "type": "forge.ui.side-nav",
+        "meta": { "name": "WorkspaceNav" },
+        "position": { "basis": "auto", "shrink": 0 },
+        "props": {
+          "mode": "sections",
+          "title": "Forge Ops",
+          "siteCode": "PL01",
+          "brandIcon": "warehouse",
+          "brandIconStyle": "tinted",
+          "activeStyle": "left-bar",
+          "surface": "subtle",
+          "envSwitcher": {
+            "current": "staging",
+            "options": [
+              { "id": "staging", "label": "Staging", "tone": "info" },
+              { "id": "prod", "label": "Production", "tone": "success" },
+              { "id": "sandbox", "label": "Sandbox", "tone": "warning" }
+            ]
+          },
+          "user": {
+            "name": "Alex Rivera",
+            "subtitle": "Operations Lead",
+            "status": "online"
+          },
+          "iconStyle": {
+            "show": true,
+            "size": 15,
+            "strokeWidth": 1.75,
+            "container": "subtle",
+            "radius": "6px"
+          },
+          "activeItemId": "lot-workbench",
+          "autoMatchUrl": false,
+          "collapsible": true,
+          "expandedWidth": "238px",
+          "railWidth": "58px",
+          "searchable": true,
+          "searchPlaceholder": "Search pages",
+          "searchHotkey": "k",
+          "storageKey": "forge-v6-workspace-nav",
+          "sections": [
+            {
+              "id": "materials",
+              "title": "Materials",
+              "icon": "warehouse",
+              "items": [
+                { "id": "lot-workbench", "label": "Lot Workbench", "icon": "package", "badge": 8 },
+                { "id": "receiving", "label": "Receiving Dock", "icon": "truck", "badge": 3 },
+                { "id": "qc-holds", "label": "QC Holds", "icon": "shield-alert", "badge": 2, "badgeVariant": "danger", "alarm": { "priority": "p1", "count": 1, "unack": true } }
+              ]
+            },
+            {
+              "id": "production",
+              "title": "Production",
+              "icon": "factory",
+              "items": [
+                { "id": "batch-queue", "label": "Batch Queue", "icon": "layers", "badge": 5 },
+                { "id": "sfc-monitor", "label": "SFC Monitor", "icon": "workflow" },
+                { "id": "calibration", "label": "Calibration", "icon": "gauge", "badge": 1, "badgeVariant": "warning" }
+              ]
+            },
+            {
+              "id": "showcases",
+              "title": "Forge Showcases",
+              "icon": "layout-dashboard",
+              "items": [
+                { "id": "nav-core", "label": "Core 8", "icon": "home", "url": "/" },
+                { "id": "nav-v2", "label": "v0.2 SFC & Grid", "icon": "activity", "url": "/v2" },
+                { "id": "nav-v3", "label": "v0.3 shadcn & CSS", "icon": "sliders", "url": "/v3" },
+                { "id": "nav-side", "label": "v0.5 Side Nav", "icon": "compass", "url": "/sidenav" }
+              ]
+            }
+          ],
+          "footerItems": []
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "WorkspaceMain" },
+        "position": { "grow": 1, "basis": "0px" },
+        "props": {
+          "direction": "column",
+          "style": { "overflow": "auto", "padding": "18px 22px", "gap": "14px" }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "TopRow" },
+            "props": {
+              "direction": "row",
+              "justify": "space-between",
+              "alignItems": "center",
+              "style": { "gap": "12px", "flexWrap": "wrap" }
+            },
+            "children": [
+              {
+                "type": "forge.ui.breadcrumb",
+                "meta": { "name": "AssetBreadcrumb" },
+                "props": {
+                  "showHomeIcon": true,
+                  "items": [
+                    { "id": "site-01", "label": "North", "kind": "Plant", "path": "SITE01" },
+                    {
+                      "id": "area-1",
+                      "label": "Materials",
+                      "kind": "Area",
+                      "path": "SITE01/AREA_A",
+                      "siblings": [
+                        { "id": "area-1", "label": "Area A — Materials", "path": "SITE01/AREA_A", "alarm": { "priority": "p1", "count": 1, "unack": true } },
+                        { "id": "area-2", "label": "Area B — Packaging", "path": "SITE01/AREA_B" },
+                        { "id": "area-3", "label": "Area C — Cold Store", "path": "SITE01/AREA_C", "alarm": { "priority": "p3", "count": 2, "unack": false } }
+                      ]
+                    },
+                    {
+                      "id": "zone-r1",
+                      "label": "Rack Zone 1",
+                      "kind": "Zone",
+                      "path": "SITE01/AREA_A/ZONE_R1",
+                      "alarm": { "priority": "p2", "count": 2, "unack": false },
+                      "siblings": [
+                        { "id": "zone-r1", "label": "Rack Zone 1", "path": "SITE01/AREA_A/ZONE_R1", "alarm": { "priority": "p2", "count": 2, "unack": false } },
+                        { "id": "zone-r2", "label": "Rack Zone 2", "path": "SITE01/AREA_A/ZONE_R2" },
+                        { "id": "zone-q1", "label": "Quarantine Bay", "path": "SITE01/AREA_A/ZONE_Q1", "alarm": { "priority": "p1", "count": 1, "unack": true } }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "TopActions" },
+                "props": { "direction": "row", "style": { "gap": "8px", "alignItems": "center" } },
+                "children": [
+                  {
+                    "type": "forge.ui.segmented",
+                    "meta": { "name": "ShiftSegmented" },
+                    "props": {
+                      "value": "all",
+                      "size": "sm",
+                      "options": [
+                        { "value": "all", "label": "All Shifts", "count": 8 },
+                        { "value": "day", "label": "Day", "count": 5 },
+                        { "value": "night", "label": "Night", "count": 3 }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "ia.input.button",
+                    "meta": { "name": "ToggleThemeBtn" },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "type": "script",
+                          "scope": "G",
+                          "config": {
+                            "script": "\tself.session.props.theme = 'light' if self.session.props.theme == 'dark' else 'dark'"
+                          }
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": "Toggle Ignition Theme",
+                      "style": { "classes": "fg-btn" }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.display.label",
+            "meta": { "name": "PageHeader" },
+            "props": {
+              "text": "Forge UI Kit — v0.6 Operations & Inventory Workspace",
+              "style": { "classes": "fg-text-lg fg-font-bold" }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "KpiRow" },
+            "props": {
+              "direction": "row",
+              "style": { "gap": "12px", "flexWrap": "wrap" }
+            },
+            "children": [
+              {
+                "type": "forge.ui.stat-card",
+                "meta": { "name": "KpiSkus" },
+                "position": { "grow": 1, "basis": "200px" },
+                "props": {
+                  "label": "Active SKUs",
+                  "value": 154,
+                  "caption": "distinct items in view",
+                  "delta": "+6",
+                  "deltaTone": "positive",
+                  "tone": "info",
+                  "icon": "package",
+                  "sparkline": [132, 138, 141, 147, 150, 154],
+                  "clickable": true
+                }
+              },
+              {
+                "type": "forge.ui.stat-card",
+                "meta": { "name": "KpiAvailable" },
+                "position": { "grow": 1, "basis": "200px" },
+                "props": {
+                  "label": "Quantity Available",
+                  "value": "142,680",
+                  "unit": "kg",
+                  "caption": "in released lots",
+                  "delta": "+3.8%",
+                  "deltaTone": "positive",
+                  "tone": "success",
+                  "icon": "shield-check",
+                  "sparkline": [128, 131, 136, 134, 140, 143]
+                }
+              },
+              {
+                "type": "forge.ui.stat-card",
+                "meta": { "name": "KpiQuarantine" },
+                "position": { "grow": 1, "basis": "200px" },
+                "props": {
+                  "label": "Quarantined / Hold",
+                  "value": "4,320",
+                  "unit": "kg",
+                  "caption": "awaiting QC release",
+                  "delta": "2 lots",
+                  "deltaTone": "negative",
+                  "tone": "warning",
+                  "icon": "shield-alert",
+                  "sparkline": [12, 8, 9, 6, 4, 4]
+                }
+              },
+              {
+                "type": "forge.ui.stat-card",
+                "meta": { "name": "KpiLocations" },
+                "position": { "grow": 1, "basis": "200px" },
+                "props": {
+                  "label": "Locations In Use",
+                  "value": 49,
+                  "unit": "/ 64",
+                  "caption": "76.6% occupied",
+                  "tone": "default",
+                  "icon": "map-pin",
+                  "sparkline": [41, 43, 45, 46, 48, 49]
+                }
+              }
+            ]
+          },
+          {
+            "type": "forge.ui.data-grid",
+            "meta": { "name": "InventoryGrid" },
+            "position": { "grow": 1, "basis": "430px" },
+            "props": {
+              "rowIdKey": "id",
+              "searchable": true,
+              "selectable": true,
+              "multiSelect": true,
+              "striped": true,
+              "dense": false,
+              "showColumnToggle": true,
+              "showExportCsv": true,
+              "showExportExcel": true,
+              "showExportPdf": true,
+              "exportFileName": "inventory-lots",
+              "exportTitle": "Plant 01 — Inventory Lots",
+              "filterable": true,
+              "responsiveCollapse": true,
+              "detailFields": [],
+              "quickFilter": {
+                "columnId": "status",
+                "options": ["Available", "Hold", "Defective", "Needs QC", "Quarantine"],
+                "showAll": true,
+                "allLabel": "All"
+              },
+              "rowActions": [
+                { "id": "issue", "label": "Issue Lot", "variant": "primary", "requireSelection": true },
+                { "id": "move", "label": "Move", "requireSelection": true },
+                { "id": "quarantine", "label": "Quarantine", "variant": "danger", "requireSelection": true }
+              ],
+              "columns": [
+                { "id": "sku", "header": "Item", "accessorKey": "sku", "type": "text", "pinned": "left", "width": 124, "minWidth": 124, "priority": 1 },
+                { "id": "name", "header": "Material", "accessorKey": "name", "type": "text", "width": 220, "minWidth": 180, "priority": 2 },
+                { "id": "status", "header": "Status", "accessorKey": "status", "type": "status", "width": 130, "minWidth": 120, "priority": 3 },
+                { "id": "available", "header": "Available", "accessorKey": "available", "type": "number", "decimals": 0, "unit": "kg", "align": "right", "width": 120, "minWidth": 110, "summary": "sum", "priority": 4 },
+                { "id": "fillPct", "header": "Fill", "accessorKey": "fillPct", "type": "progress", "width": 124, "minWidth": 115, "priority": 5 },
+                { "id": "location", "header": "Location", "accessorKey": "location", "width": 170, "minWidth": 150, "priority": 6 },
+                { "id": "supplier", "header": "Supplier", "accessorKey": "supplier", "width": 140, "minWidth": 130, "priority": 7 },
+                { "id": "lotCode", "header": "Internal Lot", "accessorKey": "lotCode", "width": 150, "minWidth": 140, "priority": 8 },
+                { "id": "inspector", "header": "QC Inspector", "accessorKey": "inspector", "width": 130, "minWidth": 125, "priority": 9 },
+                { "id": "notes", "header": "Disposition Notes", "accessorKey": "notes", "width": 210, "minWidth": 180, "priority": 10 }
+              ],
+              "rows": [
+                { "id": "LOT-101", "sku": "SKU-1042", "name": "Polymer Film Roll 150um", "status": "Available", "available": 42500, "fillPct": 0.92, "location": "PL01.AreaA.Rack1.S2", "supplier": "Northstar Materials", "lotCode": "LOT-2026-0411", "inspector": "J. Patel", "notes": "Released after tensile check" },
+                { "id": "LOT-102", "sku": "SKU-2088", "name": "Adhesive Foil Matte Grade B", "status": "Defective", "available": 1420, "fillPct": 0.18, "location": "PL01.AreaA.DefectiveBay", "supplier": "Summit Coatings", "lotCode": "LOT-2026-0412", "inspector": "M. Chen", "notes": "Edge delamination on splice #2" },
+                { "id": "LOT-103", "sku": "SKU-3015", "name": "Cathode Slurry Base Mix", "status": "Available", "available": 36800, "fillPct": 0.84, "location": "PL01.AreaA.Rack2.S1", "supplier": "Meridian Chem", "lotCode": "LOT-2026-0415", "inspector": "J. Patel", "notes": "Viscosity within spec" },
+                { "id": "LOT-104", "sku": "SKU-4109", "name": "Separator Sheet 12um", "status": "Hold", "available": 2900, "fillPct": 0.45, "location": "PL01.AreaA.HoldBay.B1", "supplier": "Apex Substrates", "lotCode": "LOT-2026-0418", "inspector": "R. Gomez", "notes": "Awaiting COA signoff" },
+                { "id": "LOT-105", "sku": "SKU-1042", "name": "Polymer Film Roll 150um", "status": "Available", "available": 28400, "fillPct": 0.76, "location": "PL01.AreaA.Rack1.S3", "supplier": "Northstar Materials", "lotCode": "LOT-2026-0420", "inspector": "J. Patel", "notes": "Standard release" },
+                { "id": "LOT-106", "sku": "SKU-5220", "name": "Electrolyte Additive Conc.", "status": "Needs QC", "available": 1150, "fillPct": 0.32, "location": "PL01.AreaA.Receiving.D2", "supplier": "Meridian Chem", "lotCode": "LOT-2026-0422", "inspector": "Pending", "notes": "Moisture sample queued" },
+                { "id": "LOT-107", "sku": "SKU-6004", "name": "Barrier Laminate Pouch B", "status": "Available", "available": 34980, "fillPct": 0.89, "location": "PL01.AreaA.Rack3.S1", "supplier": "Vanguard Pack", "lotCode": "LOT-2026-0425", "inspector": "M. Chen", "notes": "Cleared for Line 2" },
+                { "id": "LOT-108", "sku": "SKU-7190", "name": "Thermal Interface Paste", "status": "Quarantine", "available": 1420, "fillPct": 0.25, "location": "PL01.AreaA.Quarantine.Q1", "supplier": "Summit Coatings", "lotCode": "LOT-2026-0429", "inspector": "R. Gomez", "notes": "Cold-chain excursion review" }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

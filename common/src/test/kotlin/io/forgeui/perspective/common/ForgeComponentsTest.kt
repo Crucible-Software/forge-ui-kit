@@ -6,8 +6,8 @@ import org.junit.jupiter.api.Test
 class ForgeComponentsTest {
 
     @Test
-    fun `all 25 components have unique ids, schemas, palette icons, events, and per-component browser resources`() {
-        assertThat(ForgeComponents.ALL).hasSize(25)
+    fun `all 28 components have unique ids, schemas, palette icons, events, and per-component browser resources`() {
+        assertThat(ForgeComponents.ALL).hasSize(28)
 
         val ids = ForgeComponents.ALL.map { it.id }
         assertThat(ids).doesNotHaveDuplicates()

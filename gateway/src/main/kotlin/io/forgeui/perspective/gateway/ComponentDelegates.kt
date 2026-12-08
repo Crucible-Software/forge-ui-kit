@@ -283,14 +283,28 @@ class SfcMonitorModelDelegate(component: Component) : ForgeComponentModelDelegat
 
 class DataGridModelDelegate(component: Component) : ForgeComponentModelDelegate(component) {
     @ScriptCallable fun getSelectedRows(): PyObject = queryClient("getSelectedRows")
+    @ScriptCallable fun getFilteredRows(): PyObject = queryClient("getFilteredRows")
     @ScriptCallable fun clearSelection() = invokeClient("clearSelection")
+    @ScriptCallable fun clearFilters() = invokeClient("clearFilters")
     @ScriptCallable fun exportCsv(): PyObject = queryClient("exportCsv")
+    @ScriptCallable fun exportExcel() = invokeClient("exportExcel")
+    @ScriptCallable fun exportPdf() = invokeClient("exportPdf")
 
     @ScriptCallable
     @KeywordArgs(names = ["query"], types = [String::class])
     fun setGlobalFilter(args: Array<PyObject>, keywords: Array<String>) {
         val p = PyArgHelper(args, keywords)
         invokeClient("setGlobalFilter", JsonObject().apply { addProperty("query", p.stringOrDefault("query", 0, "")) })
+    }
+
+    @ScriptCallable
+    @KeywordArgs(names = ["columnId", "filter"], types = [String::class, PyObject::class])
+    fun setColumnFilter(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setColumnFilter", JsonObject().apply {
+            addProperty("columnId", p.requireString("columnId", 0))
+            p.gsonOrNull("filter", 1)?.let { add("filter", it) }
+        })
     }
 
     @ScriptCallable
@@ -534,6 +548,45 @@ class SideNavModelDelegate(component: Component) : ForgeComponentModelDelegate(c
     }
 }
 
+class StatCardModelDelegate(component: Component) : ForgeComponentModelDelegate(component) {
+    @ScriptCallable fun getValue(): PyObject = queryClient("getValue")
+
+    @ScriptCallable
+    @KeywordArgs(names = ["value", "caption", "delta"], types = [PyObject::class, String::class, String::class])
+    fun setValue(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setValue", JsonObject().apply {
+            p.gsonOrNull("value", 0)?.let { add("value", it) }
+            p.stringOrNull("caption", 1)?.let { addProperty("caption", it) }
+            p.stringOrNull("delta", 2)?.let { addProperty("delta", it) }
+        })
+    }
+}
+
+class SegmentedModelDelegate(component: Component) : ForgeComponentModelDelegate(component) {
+    @ScriptCallable fun getValue(): PyObject = queryClient("getValue")
+
+    @ScriptCallable
+    @KeywordArgs(names = ["value"], types = [String::class])
+    fun setValue(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setValue", JsonObject().apply { addProperty("value", p.requireString("value", 0)) })
+    }
+}
+
+class BreadcrumbModelDelegate(component: Component) : ForgeComponentModelDelegate(component) {
+    @ScriptCallable fun getCurrent(): PyObject = queryClient("getCurrent")
+
+    @ScriptCallable
+    @KeywordArgs(names = ["items"], types = [PyObject::class])
+    fun setItems(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setItems", JsonObject().apply {
+            p.gsonOrNull("items", 0)?.let { add("items", it) }
+        })
+    }
+}
+
 object ForgeDelegateRegistry {
     fun factoryFor(componentId: String): ComponentModelDelegateFactory =
         when (componentId) {
@@ -562,6 +615,9 @@ object ForgeDelegateRegistry {
             ForgeComponents.TABS.id -> ComponentModelDelegateFactory(::TabsModelDelegate)
             ForgeComponents.ACCORDION.id -> ComponentModelDelegateFactory(::AccordionModelDelegate)
             ForgeComponents.SIDE_NAV.id -> ComponentModelDelegateFactory(::SideNavModelDelegate)
+            ForgeComponents.STAT_CARD.id -> ComponentModelDelegateFactory(::StatCardModelDelegate)
+            ForgeComponents.SEGMENTED.id -> ComponentModelDelegateFactory(::SegmentedModelDelegate)
+            ForgeComponents.BREADCRUMB.id -> ComponentModelDelegateFactory(::BreadcrumbModelDelegate)
             else -> ComponentModelDelegateFactory(::ForgeComponentModelDelegate)
         }
 }

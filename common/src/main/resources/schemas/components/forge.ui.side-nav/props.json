@@ -66,6 +66,16 @@
       },
       "default": {}
     },
+    "envSwitcher": {
+      "type": "object",
+      "description": "Optional environment/site switcher pill below the brand header: { current, options: [{ id, label, tone? }] }.",
+      "default": {}
+    },
+    "user": {
+      "type": "object",
+      "description": "Optional pinned user avatar chip in the footer: { name, subtitle?, initials?, avatarUrl?, status? }.",
+      "default": {}
+    },
     "activeItemId": { "type": "string", "default": "" },
     "activePath": { "type": "string", "default": "" },
     "activeView": {

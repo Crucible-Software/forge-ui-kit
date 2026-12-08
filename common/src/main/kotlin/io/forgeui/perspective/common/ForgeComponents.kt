@@ -211,12 +211,14 @@ object ForgeComponents {
         bundleKey = "data-grid",
         name = "Data Grid",
         defaultMetaName = "DataGrid",
-        description = "Virtualized TanStack Table industrial data grid with multi-sort, search, column visibility, inline editing, CSV export, and embedded View row expansion.",
+        description = "Virtualized TanStack Table industrial data grid with auto-inferred columns, Excel-style per-column filter popovers, responsive +N column auto-collapse with detail rows, Excel/CSV/PDF exports, status pills, footer totals, quick filters, row actions, and embedded View expansion.",
         events = listOf(
             ForgeEventSpec("onRowClick", "Fired when a data grid row is clicked."),
             ForgeEventSpec("onSelectionChange", "Fired when row selection changes."),
             ForgeEventSpec("onCellEdit", "Fired when an editable cell value is committed."),
             ForgeEventSpec("onSortChange", "Fired when column sort state changes."),
+            ForgeEventSpec("onFilterChange", "Fired when column filters, quick filter, or global search change."),
+            ForgeEventSpec("onActionClick", "Fired when a selection-gated row action button is clicked."),
         ),
     )
 
@@ -393,13 +395,50 @@ object ForgeComponents {
         bundleKey = "side-nav",
         name = "Side Nav",
         defaultMetaName = "SideNav",
-        description = "Industrial side navigation supporting collapsible sticky sections, icon rail with hover flyouts, Ctrl+K quick search, ISA-95 drill-down hierarchy, and ISA-18.2 alarm priority marks & rollups.",
+        description = "Industrial side navigation supporting collapsible sticky sections, icon rail with hover flyouts, quick search, environment switcher, user chip, ISA-95 drill-down hierarchy, and ISA-18.2 alarm priority marks & rollups.",
         events = listOf(
             ForgeEventSpec("onNavigate", "Fired when a navigation item, search result, or display link is selected."),
             ForgeEventSpec("onFooterClick", "Fired when a pinned footer action is clicked."),
             ForgeEventSpec("onAlarmListClick", "Fired when the alarm summary bar's Alarm List action is clicked."),
             ForgeEventSpec("onCollapseChange", "Fired when the sidebar collapses to icon rail or expands."),
             ForgeEventSpec("onLevelChange", "Fired when drilling up or down an ISA-95 hierarchy level."),
+            ForgeEventSpec("onClose", "Fired when Escape is pressed to close a docked drawer."),
+            ForgeEventSpec("onEnvChange", "Fired when the environment/site switcher selection changes."),
+            ForgeEventSpec("onUserClick", "Fired when the pinned footer user avatar chip is clicked."),
+        ),
+    )
+
+    // ===== v0.6 Workspace Primitives =====
+    val STAT_CARD = ForgeComponentSpec(
+        id = "forge.ui.stat-card",
+        bundleKey = "stat-card",
+        name = "Stat Card",
+        defaultMetaName = "StatCard",
+        description = "Tinted KPI summary card with tabular value, unit, delta badge, multi-source icon, optional inline sparkline, and Ignition theme sync.",
+        events = listOf(
+            ForgeEventSpec("onClick", "Fired when a clickable stat card is activated."),
+        ),
+    )
+
+    val SEGMENTED = ForgeComponentSpec(
+        id = "forge.ui.segmented",
+        bundleKey = "segmented",
+        name = "Segmented Control",
+        defaultMetaName = "Segmented",
+        description = "Accessible segmented pill/tab selector with optional counts, icons, keyboard arrow navigation, and touch-sized HMI variant.",
+        events = listOf(
+            ForgeEventSpec("onChange", "Fired when the selected segmented option changes."),
+        ),
+    )
+
+    val BREADCRUMB = ForgeComponentSpec(
+        id = "forge.ui.breadcrumb",
+        bundleKey = "breadcrumb",
+        name = "Asset Breadcrumb",
+        defaultMetaName = "Breadcrumb",
+        description = "ISA-95 plant-floor asset breadcrumb with clickable ancestors, sibling switcher dropdowns on separators, and ISA-18.2 shape+number alarm marks.",
+        events = listOf(
+            ForgeEventSpec("onNavigate", "Fired when an ancestor crumb or sibling dropdown item is selected."),
         ),
     )
 
@@ -429,5 +468,8 @@ object ForgeComponents {
         TABS,
         ACCORDION,
         SIDE_NAV,
+        STAT_CARD,
+        SEGMENTED,
+        BREADCRUMB,
     )
 }

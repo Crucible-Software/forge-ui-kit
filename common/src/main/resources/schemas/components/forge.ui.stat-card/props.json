@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "label": { "type": "string", "default": "Active SKUs" },
+    "value": { "type": ["string", "number"], "default": 151 },
+    "unit": { "type": "string", "default": "" },
+    "caption": { "type": "string", "default": "distinct items in view" },
+    "delta": { "type": "string", "default": "" },
+    "deltaTone": { "type": "string", "enum": ["positive", "negative", "neutral"], "default": "neutral" },
+    "tone": { "type": "string", "enum": ["default", "info", "success", "warning", "danger"], "default": "info" },
+    "icon": { "type": "string", "default": "package" },
+    "sparkline": { "type": "array", "default": [] },
+    "clickable": { "type": "boolean", "default": false },
+    "loading": { "type": "boolean", "default": false },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

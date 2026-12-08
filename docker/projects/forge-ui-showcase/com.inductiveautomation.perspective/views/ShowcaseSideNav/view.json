@@ -173,6 +173,11 @@
                     "type": "ia.navigation.link",
                     "meta": { "name": "V3Link" },
                     "props": { "text": "v0.3 shadcn", "url": "/v3", "style": { "classes": "fg-btn" } }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "V6Link" },
+                    "props": { "text": "v0.6 Workspace →", "url": "/v6", "style": { "classes": "fg-btn" } }
                   }
                 ]
               }
