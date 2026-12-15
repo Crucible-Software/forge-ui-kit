@@ -1,6 +1,6 @@
 # HMI primitives for Forge UI Kit: design
 
-Date: 2026-12-15 · Status: draft for approval · Target release: 0.7.0
+Date: 2026-12-15 · Status: approved 2026-12-15 · Target release: 0.7.0
 
 Items marked **(call)** were decided by the author of this document, not by the owner. They are open to correction.
 
