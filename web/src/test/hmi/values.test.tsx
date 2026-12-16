@@ -10,6 +10,8 @@ it.each([
   [undefined, 'good'], ['good', 'good'], ['Good', 'good'], ['Good_Unspecified', 'good'],
   ['Bad', 'bad'], ['Error_Configuration', 'bad'], ['Bad_NotFound', 'bad'], ['Bad_Stale', 'stale'], ['stale', 'stale'],
   ['Uncertain_LastKnownValue', 'uncertain'], [null, 'uncertain'], ['', 'uncertain'], [192, 'uncertain'], ['goodish?', 'uncertain'],
+  // Ignition adds the diagnostic message, when there is one, in brackets
+  ['Bad("no route")', 'bad'], ['Bad_Stale("last seen 10:02")', 'stale'], ['Error("line 1\nline 2")', 'bad'], ['Good("ok")', 'good'],
 ])('parseQuality(%o) is %s', (raw, q) => expect(parseQuality(raw)).toBe(q))
 it.each([[null, '—'], [undefined, '—'], [{}, '—'], [0, '0'], [12.3456, '12.3456'], ['Open', 'Open'], [false, 'false'], ['', '']])(
   'formatValue(%o) is %s', (raw, out) => expect(formatValue(raw)).toBe(out))
