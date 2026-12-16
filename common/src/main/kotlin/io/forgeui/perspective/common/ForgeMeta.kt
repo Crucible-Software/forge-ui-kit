@@ -6,6 +6,7 @@ object ForgeMeta {
     const val MODULE_ID = "io.forgeui.perspective"
     const val MOUNT_ALIAS = "forge-ui"
     const val PALETTE_CATEGORY = "Forge UI"
+    const val HMI_PALETTE_CATEGORY = "Forge HMI"
 
     val UTILITIES_CSS_RESOURCE = BrowserResource(
         "forge-ui-utilities-css",

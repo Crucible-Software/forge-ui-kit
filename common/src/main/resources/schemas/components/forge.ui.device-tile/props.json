@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "symbol": { "type": ["string", "null"], "enum": ["pump", "motor", "valve", "controlValve", "rotaryValve", "agitator", "conveyor", "hammerMill", "reliefValve", "agitatedVessel", "column", "condenser", "scale", "silo", null], "default": "pump" },
+    "state": { "type": ["string", "null"], "description": "Null or unrecognised shows as unknown.", "enum": ["running", "open", "stopped", "closed", "transitioning", "outOfService", "unknown", null], "default": "unknown" },
+    "rotation": { "type": ["number", "null"], "enum": [0, 90, 180, 270, null], "default": 0 },
+    "variant": { "type": "string", "enum": ["tile", "line"], "default": "tile" },
+    "chips": { "type": ["array", "string", "null"], "items": {"type": ["string", "null"], "enum": ["program", "operator", "maintenance", "override", "hand", "auto", "manual", "cascade", "interlocked", "bypassed", "forced", "outOfService", "faulted", null]}, "default": [] },
+    "alarm": { "type": ["object", "string", "number", "null"], "properties": {"priority": {"type": ["string", "number", "null"], "description": "p1 to p4, critical, high, medium, low or diagnostic. Empty for no alarm. Anything else, bare numbers included, shows as an unknown priority.", "default": ""}, "state": {"type": ["string", "null"], "description": "Unrecognised text shows as active and unacknowledged.", "enum": ["unackActive", "ackActive", "unackCleared", "shelved", "suppressed", null], "default": "unackActive"}}, "default": {"priority": "", "state": "unackActive"} },
+    "tag": { "type": "string", "default": "" },
+    "value": { "type": ["string", "number", "boolean", "null"], "default": "" },
+    "unit": { "type": "string", "default": "" },
+    "quality": { "type": ["string", "null"], "description": "good, bad, stale or uncertain, or Ignition's quality text such as Good or Bad_NotFound. Null or unreadable shows as uncertain.", "default": "good" },
+    "readout": { "type": "string", "enum": ["below", "above", "left", "right", "none"], "default": "below" },
+    "interactive": { "type": "boolean", "default": false },
+    "selected": { "type": "boolean", "default": false },
+    "style": { "type": "object", "default": {"classes": ""} }
+  }
+}

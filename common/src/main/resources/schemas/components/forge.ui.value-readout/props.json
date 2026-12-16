@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "label": { "type": "string", "default": "" },
+    "value": { "type": ["string", "number", "boolean", "null"], "default": null },
+    "unit": { "type": "string", "default": "" },
+    "quality": { "type": ["string", "null"], "description": "good, bad, stale or uncertain, or Ignition's quality text such as Good or Bad_NotFound. Null or unreadable shows as uncertain.", "default": "good" },
+    "limitPriority": { "type": ["string", "number", "null"], "description": "Fills the box with this priority's colour. p1 to p4, critical, high, medium, low or diagnostic. Empty for no alarm. Anything else, bare numbers included, shows as an unknown priority.", "default": "" },
+    "style": { "type": "object", "default": {"classes": ""} }
+  }
+}

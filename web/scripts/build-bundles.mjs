@@ -48,6 +48,14 @@ const entries = [
   { key: 'segmented', entry: 'src/entries/segmented.ts', globalName: 'ForgeSegmented' },
   { key: 'breadcrumb', entry: 'src/entries/breadcrumb.ts', globalName: 'ForgeBreadcrumb' },
   { key: 'user-profile', entry: 'src/entries/user-profile.ts', globalName: 'ForgeUserProfile' },
+  // v0.7 HMI Primitives
+  { key: 'device-tile', entry: 'src/entries/device-tile.ts', globalName: 'ForgeDeviceTile' },
+  { key: 'device-symbol', entry: 'src/entries/device-symbol.ts', globalName: 'ForgeDeviceSymbol' },
+  { key: 'status-chip', entry: 'src/entries/status-chip.ts', globalName: 'ForgeStatusChip' },
+  { key: 'alarm-mark', entry: 'src/entries/alarm-mark.ts', globalName: 'ForgeAlarmMark' },
+  { key: 'value-readout', entry: 'src/entries/value-readout.ts', globalName: 'ForgeValueReadout' },
+  { key: 'status-indicator', entry: 'src/entries/status-indicator.ts', globalName: 'ForgeStatusIndicator' },
+  { key: 'instrument-bubble', entry: 'src/entries/instrument-bubble.ts', globalName: 'ForgeInstrumentBubble' },
 ]
 
 rmSync(distDir, { recursive: true, force: true })

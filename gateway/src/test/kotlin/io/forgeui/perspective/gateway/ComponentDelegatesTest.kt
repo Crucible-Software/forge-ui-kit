@@ -1,6 +1,8 @@
 package io.forgeui.perspective.gateway
 
+import io.forgeui.perspective.common.ForgeComponentSpec
 import io.forgeui.perspective.common.ForgeComponents
+import io.forgeui.perspective.common.ForgeMeta
 import com.inductiveautomation.ignition.common.gson.JsonObject
 import com.inductiveautomation.ignition.common.gson.JsonPrimitive
 import com.inductiveautomation.perspective.gateway.api.Component
@@ -37,12 +39,14 @@ class ComponentDelegatesTest {
     }
 
     @Test
-    fun `every Forge component resolves a dedicated typed delegate`() {
+    fun `every Forge UI component resolves a dedicated typed delegate and the HMI primitives share the base one`() {
         val stub = stubComponent(mutableListOf())
-        val delegateClasses = ForgeComponents.ALL.map { spec ->
-            ForgeDelegateRegistry.factoryFor(spec.id).create(stub)::class
-        }
-        assertThat(delegateClasses).hasSize(29).doesNotHaveDuplicates()
+        val (hmi, rest) = ForgeComponents.ALL.partition { it.paletteCategory == ForgeMeta.HMI_PALETTE_CATEGORY }
+        fun delegateClasses(specs: List<ForgeComponentSpec>) =
+            specs.map { ForgeDelegateRegistry.factoryFor(it.id).create(stub)::class }
+
+        assertThat(delegateClasses(rest)).hasSize(29).doesNotHaveDuplicates()
+        assertThat(delegateClasses(hmi)).hasSize(7).containsOnly(ForgeComponentModelDelegate::class)
     }
 
     @Test

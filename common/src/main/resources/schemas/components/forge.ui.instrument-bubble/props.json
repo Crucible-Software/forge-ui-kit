@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "letters": { "type": "string", "default": "TI" },
+    "number": { "type": "string", "default": "101" },
+    "sharedDisplay": { "type": "boolean", "default": false },
+    "interactive": { "type": "boolean", "default": false },
+    "selected": { "type": "boolean", "default": false },
+    "style": { "type": "object", "default": {"classes": ""} }
+  }
+}
