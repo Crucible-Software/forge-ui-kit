@@ -1,0 +1,40 @@
+.forge-hmi-readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  font-size: 16px;
+}
+
+.forge-hmi-readout-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--forge-hmi-text2);
+  font-size: 0.7em;
+}
+
+.forge-hmi-readout-box {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.3em;
+  padding: 0.25em 0.45em;
+  border-radius: 4px;
+}
+
+.forge-hmi-readout-box .forge-hmi-num {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forge-hmi-readout-box .forge-hmi-unit {
+  flex: 0 0 auto;
+  font-size: 0.72em;
+}
+
+.forge-hmi-readout[data-limit="unknown"] .forge-hmi-readout-box {
+  border: 3px solid var(--forge-hmi-alarm-unknown);
+}

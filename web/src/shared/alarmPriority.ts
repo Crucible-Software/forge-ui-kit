@@ -94,3 +94,7 @@ export function alarmLabel({ priority, state }: AlarmInfo): string {
         : `Priority ${priority.slice(1)} alarm`
   return `${name}, ${STATE_TEXT[state]}`
 }
+
+/** ISA-101 contrast rule: light text on P1 and P4, dark on the rest. */
+export const onAlarm = (priority: AlarmPriority): 'light' | 'dark' =>
+  priority === 'p1' || priority === 'p4' ? 'light' : 'dark'

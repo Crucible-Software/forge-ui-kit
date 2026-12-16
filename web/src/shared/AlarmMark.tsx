@@ -1,6 +1,6 @@
 import React from 'react'
 import '@/shared/alarm-mark.css'
-import { AlarmMarkPriority, AlarmMarkState } from './alarmPriority'
+import { AlarmMarkPriority, AlarmMarkState, onAlarm } from './alarmPriority'
 
 export interface AlarmMarkProps {
   priority: AlarmMarkPriority
@@ -54,12 +54,9 @@ export const AlarmMark: React.FC<AlarmMarkProps> = ({
   const color = `var(--forge-hmi-alarm-${priority})`
 
   const fill = inactive ? 'var(--forge-hmi-alarm-inactive)' : hollow ? 'var(--forge-hmi-paper)' : color
-  // Per ISA-101 contrast rules: light on P1 & P4, dark on P2, P3, and diagnostic
   const textColor = hollow
     ? 'var(--forge-hmi-text)'
-    : !inactive && (priority === 'p1' || priority === 'p4')
-      ? 'var(--forge-hmi-on-alarm-light)'
-      : 'var(--forge-hmi-on-alarm-dark)'
+    : `var(--forge-hmi-on-alarm-${inactive || priority === 'unknown' ? 'dark' : onAlarm(priority)})`
   const edge = (stroke: string, strokeWidth: string) =>
     hollow ? { fill, stroke: color, strokeWidth: '2', strokeLinejoin: 'round' as const } : { fill, stroke, strokeWidth }
 

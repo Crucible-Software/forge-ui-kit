@@ -19,3 +19,86 @@
   font-family: var(--hmi-font-ui, var(--forge-font));
   font-weight: 800;
 }
+
+/* ----- Chips ----- */
+.forge-hmi-chip {
+  --chip-ink: var(--forge-hmi-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: 1.334em;
+  padding: 0 0.34em;
+  border: 1px solid var(--chip-ink);
+  border-radius: 0.2em;
+  background: var(--forge-hmi-paper);
+  color: var(--chip-ink);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.forge-hmi-chip[data-format="long"] {
+  height: 1.84em;
+  padding: 0 0.85em;
+  border-radius: 999px;
+}
+
+.forge-hmi-chip[data-look="filled"],
+.forge-hmi-chip[data-look="reservedFilled"] {
+  background: var(--chip-ink);
+  color: var(--forge-hmi-paper);
+}
+
+.forge-hmi-chip[data-look="reservedFilled"] { --chip-ink: var(--forge-hmi-bypass); }
+.forge-hmi-chip[data-look="reservedOutline"] { --chip-ink: var(--forge-hmi-forced); }
+
+.forge-hmi-chip[data-look="band"] {
+  --chip-ink: var(--forge-hmi-maintenance);
+  padding-left: 0.64em;
+  box-shadow: inset 0.3em 0 0 var(--chip-ink);
+}
+
+.forge-hmi-chip[data-look="band"][data-format="long"] {
+  padding-left: 1.1em;
+  box-shadow: inset 0.5em 0 0 var(--chip-ink);
+}
+
+.forge-hmi-chip[data-look="dashed"] { border-style: dashed; }
+.forge-hmi-chip[data-look="alarm"] { border: 2px solid var(--chip-alarm, var(--forge-hmi-text)); }
+
+/* ----- Value plate: the paper behind a value, marked by quality ----- */
+.forge-hmi-plate {
+  --plate-bg: var(--forge-hmi-paper);
+  --plate-ink: var(--forge-hmi-text);
+  --plate-ink2: var(--forge-hmi-text2);
+  --plate-hatch: var(--forge-hmi-hatch-line);
+  --plate-strike: var(--forge-hmi-quality-bad);
+  --plate-dots: var(--forge-hmi-quality-uncertain);
+  box-sizing: border-box;
+  border: 1px solid var(--forge-hmi-border);
+  background-color: var(--plate-bg);
+  color: var(--plate-ink);
+}
+
+.forge-hmi-plate[data-quality="stale"] {
+  background-image: repeating-linear-gradient(135deg, var(--plate-hatch) 0 3px, transparent 3px 7px);
+}
+
+.forge-hmi-plate[data-quality="uncertain"] {
+  border: 2px dotted var(--plate-dots);
+}
+
+.forge-hmi-plate[data-quality="bad"] .forge-hmi-num {
+  text-decoration: line-through 2px var(--plate-strike);
+}
+
+.forge-hmi-num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.forge-hmi-unit {
+  color: var(--plate-ink2);
+}
