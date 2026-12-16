@@ -551,8 +551,8 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     }
     // every symbol is on the page and stays inside its 24 x 24 drawing
     const drawings = await page.getByTestId('forge-device-symbol').evaluateAll((els) => els.map((el) => {
-      const b = el.querySelector<SVGGElement>('svg g')!.getBBox()
-      return { name: el.getAttribute('aria-label')!.split(',')[0], inside: b.x >= 0 && b.y >= 0 && b.x + b.width <= 24 && b.y + b.height <= 24 }
+      const boxes = [...el.querySelectorAll<SVGGraphicsElement>('svg g, [data-part="base"]')].map((part) => part.getBBox())
+      return { name: el.getAttribute('aria-label')!.split(',')[0], inside: boxes.every((b) => b.x >= 0 && b.y >= 0 && b.x + b.width <= 24 && b.y + b.height <= 24) }
     }))
     expect(new Set(drawings.map((d) => d.name)).size).toBe(42)
     expect(drawings.filter((d) => !d.inside)).toEqual([])

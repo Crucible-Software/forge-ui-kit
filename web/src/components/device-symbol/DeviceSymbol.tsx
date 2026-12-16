@@ -18,6 +18,7 @@ export interface DeviceSymbolProps {
   symbol: unknown
   state: unknown
   rotation: unknown
+  mirror: boolean
 }
 
 export function DeviceSymbolComponent({ props, emit }: ComponentProps<DeviceSymbolProps>) {
@@ -31,7 +32,7 @@ export function DeviceSymbolComponent({ props, emit }: ComponentProps<DeviceSymb
       aria-label={symbolLabel(symbol, state)}
       data-testid="forge-device-symbol"
     >
-      <SymbolGraphic symbol={symbol} state={state} rotation={parseRotation(props.rotation)} />
+      <SymbolGraphic symbol={symbol} state={state} rotation={parseRotation(props.rotation)} mirror={props.mirror} />
     </div>
   )
 }
@@ -58,6 +59,7 @@ export class DeviceSymbolMeta implements ComponentMeta {
       symbol: tree.read('symbol', null),
       state: tree.read('state', null),
       rotation: tree.read('rotation', 0),
+      mirror: tree.readBoolean('mirror', false),
     }
   }
 }

@@ -15,7 +15,8 @@ import {
   SymbolKey,
   SYMBOLS,
 } from '@/shared/hmi/symbols'
-import { DeviceSymbolComponent, DeviceSymbolProps } from '@/components/device-symbol/DeviceSymbol'
+import { DeviceSymbolComponent, DeviceSymbolMeta, DeviceSymbolProps } from '@/components/device-symbol/DeviceSymbol'
+import { DeviceTileComponent, DeviceTileMeta } from '@/components/device-tile/DeviceTile'
 
 const DEVICES = [
   'pump', 'motor', 'valve', 'controlValve', 'rotaryValve', 'agitator', 'conveyor', 'hammerMill',
@@ -77,8 +78,38 @@ it.each(Object.keys(SYMBOLS) as SymbolKey[])('%s rotates about its centre in eve
     unmount()
   }
 })
+it('a pump keeps its feet down while the casing turns', () => {
+  const { container } = render(<SymbolGraphic symbol="pump" state="outOfService" rotation={90} />)
+  const base = container.querySelector('[data-part="base"]')!
+  expect(base.closest('[transform]')).toBeNull()
+  expect(base).toHaveAttribute('stroke-dasharray', '3 2')
+  // the casing is drawn over the feet, so a discharge pointing down hides them
+  expect(base.compareDocumentPosition(container.querySelector('[data-part="fill"]')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+})
+it('mirror swaps left and right before the symbol turns', () => {
+  const { container } = render(<SymbolGraphic symbol="fan" state="running" rotation={90} mirror />)
+  expect(container.querySelector('g')).toHaveAttribute('transform', 'rotate(90 12 12) matrix(-1 0 0 1 24 0)')
+})
+it.each([['device-symbol', DeviceSymbolMeta, DeviceSymbolComponent], ['device-tile', DeviceTileMeta, DeviceTileComponent]] as const)(
+  '%s has a mirror prop, off by default', (key, Meta, Component) => {
+  const path = resolve(__dirname, `../../../../common/src/main/resources/schemas/components/forge.ui.${key}/props.json`)
+  expect(JSON.parse(readFileSync(path, 'utf8')).properties.mirror).toEqual({ type: 'boolean', default: false })
+  const tree = (over: Record<string, unknown>) => {
+    const read = (name: string, d: unknown) => over[name] ?? d
+    return { read, readString: read, readBoolean: read } as never
+  }
+  const turned = (over: Record<string, unknown>) => {
+    const { componentProps } = createMockPerspectiveProps(new Meta().getPropsReducer(tree({ symbol: 'fan', ...over })) as never)
+    const { container, unmount } = render(React.createElement(Component as React.FC<any>, componentProps))
+    const transform = container.querySelector('svg g')!.getAttribute('transform')
+    unmount()
+    return transform
+  }
+  expect(turned({})).toBe('rotate(0 12 12)')
+  expect(turned({ mirror: true })).toBe('rotate(0 12 12) matrix(-1 0 0 1 24 0)')
+})
 it('an unrecognised symbol is an outlined square with ?', () => {
-  const { componentProps } = createMockPerspectiveProps<DeviceSymbolProps>({ symbol: 'boiler', state: 'running', rotation: 0 })
+  const { componentProps } = createMockPerspectiveProps<DeviceSymbolProps>({ symbol: 'boiler', state: 'running', rotation: 0, mirror: false })
   render(<DeviceSymbolComponent {...componentProps} />)
   const el = screen.getByTestId('forge-device-symbol')
   expect(el).toHaveTextContent('?')

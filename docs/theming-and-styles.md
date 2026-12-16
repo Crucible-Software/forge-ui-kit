@@ -213,3 +213,11 @@ Device Tile and Device Symbol take these in `symbol`.
 | Bulk and grain handling | `conveyor`, `dragConveyor`, `screwConveyor`, `bucketElevator`, `slideGate`, `diverter`, `distributor`, `hammerMill`, `rollerMill`, `screener`, `dryer`, `dustCollector` | `silo`, `grainBin`, `hopper`, `receivingPit`, `scale`, `truckScale`, `truck`, `railcar` |
 
 A static symbol has one neutral fill and ignores `state`. A `symbol` that is not in the table draws as a square with `?`.
+
+`rotation` turns a symbol clockwise by 0, 90, 180 or 270 degrees. `mirror` swaps its left and right before that. Together they give a pump or fan all eight discharge positions, and a pump's feet stay down in each one:
+
+| Discharge points | Up | Right | Down | Left |
+|---|---|---|---|---|
+| `pump`, mirrored or not | 0 | 90 | 180 | 270 |
+| `fan` | 270 | 0 | 90 | 180 |
+| `fan` with `mirror` | 90 | 180 | 270 | 0 |

@@ -1,6 +1,6 @@
 import React, { useId } from 'react'
 import './hmi.css'
-import { DeviceState, Rotation, SymbolKey, SYMBOLS } from './symbols'
+import { DeviceState, Rotation, SymbolDrawing, SymbolKey, SYMBOLS } from './symbols'
 
 const FILL: Readonly<Record<Exclude<DeviceState, 'outOfService'>, string>> = {
   running: 'var(--forge-hmi-running)',
@@ -17,14 +17,25 @@ export interface SymbolGraphicProps {
   symbol: SymbolKey | null
   state: DeviceState
   rotation: Rotation
+  /** Swaps left and right, before `rotation`. */
+  mirror?: boolean
 }
 
 /** One device symbol, filling its parent. The outline stays 1.5 px at any size. */
-export function SymbolGraphic({ symbol, state, rotation }: SymbolGraphicProps) {
+export function SymbolGraphic({ symbol, state, rotation, mirror }: SymbolGraphicProps) {
   const hatchId = `forge-hmi-hatch-${useId().replace(/:/g, '')}`
-  const drawing = symbol && SYMBOLS[symbol]
+  const drawing: SymbolDrawing | null = symbol && SYMBOLS[symbol]
   const live = drawing?.kind === 'device'
   const hatched = live && state === 'outOfService'
+  const line = {
+    fill: 'none',
+    stroke: 'var(--forge-hmi-text)',
+    strokeWidth: '1.5',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    strokeDasharray: live ? DASH[state] : undefined,
+    vectorEffect: 'non-scaling-stroke',
+  } as const
 
   return (
     <svg viewBox="0 0 24 24" className="forge-hmi-symbol" data-part="symbol" aria-hidden="true">
@@ -34,7 +45,8 @@ export function SymbolGraphic({ symbol, state, rotation }: SymbolGraphicProps) {
           <path d="M0 0V3" stroke="var(--forge-hmi-out-of-service)" strokeWidth="2" />
         </pattern>
       )}
-      <g transform={`rotate(${rotation} 12 12)`}>
+      {drawing?.base && <path data-part="base" d={drawing.base} {...line} />}
+      <g transform={`rotate(${rotation} 12 12)${mirror ? ' matrix(-1 0 0 1 24 0)' : ''}`}>
         <path
           data-part="fill"
           d={drawing ? drawing.fill : 'M4 4H20V20H4Z'}
@@ -49,17 +61,7 @@ export function SymbolGraphic({ symbol, state, rotation }: SymbolGraphicProps) {
                   : FILL[state]
           }
         />
-        <path
-          data-part="outline"
-          d={drawing ? drawing.outline : 'M4 4H20V20H4Z'}
-          fill="none"
-          stroke="var(--forge-hmi-text)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={live ? DASH[state] : undefined}
-          vectorEffect="non-scaling-stroke"
-        />
+        <path data-part="outline" d={drawing ? drawing.outline : 'M4 4H20V20H4Z'} {...line} />
       </g>
       {!drawing && (
         <text x="12" y="16.2" fontSize="12" className="forge-hmi-question">

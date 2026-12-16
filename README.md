@@ -173,7 +173,7 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 | Component | Type ID | Library | Highlights |
 |---|---|---|---|
 | **Device Tile** | `forge.ui.device-tile` | Custom React | Symbol, chips, alarm mark and readout in one drawing that scales to its box. The tile stays in the centre of the box whatever its live values, so pipes drawn to it stay connected. `readout` goes `below`, `above`, `left`, `right` or `none`, and `variant: "line"` drops the tile surface. `interactive` adds `onClick`, by mouse or keyboard |
-| **Device Symbol** | `forge.ui.device-symbol` | Custom React | 42 symbols for process and bulk or grain handling equipment, 24 of them with a state. [Full list](docs/theming-and-styles.md#f-symbols). Quarter-turn `rotation`. A state it cannot read shows as unknown, never as stopped |
+| **Device Symbol** | `forge.ui.device-symbol` | Custom React | 42 symbols for process and bulk or grain handling equipment, 24 of them with a state. [Full list](docs/theming-and-styles.md#f-symbols). Quarter-turn `rotation` and `mirror`. A state it cannot read shows as unknown, never as stopped |
 | **Status Chip** | `forge.ui.status-chip` | Custom React | Command source (`program`, `operator`, `maintenance`, `override`, `hand`), mode (`auto`, `manual`, `cascade`) and condition (`interlocked`, `bypassed`, `forced`, `outOfService`, `faulted`), as a `short` tag or a `long` pill |
 | **Alarm Mark** | `forge.ui.alarm-mark` | Custom React | Shape, number and colour for each priority, with `unackActive`, `ackActive`, `unackCleared`, `shelved` and `suppressed` states and an optional note. A priority it cannot read shows as `?`, never as nothing |
 | **Value Readout** | `forge.ui.value-readout` | Custom React | Label, value and unit, with `good`, `bad`, `stale` and `uncertain` quality, and a fill in the alarm colour for a limit |
@@ -345,7 +345,7 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (262 Vitest specs)
+# 1. Web typecheck + unit tests (266 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip

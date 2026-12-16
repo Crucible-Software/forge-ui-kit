@@ -482,7 +482,7 @@ object ForgeComponents {
         bundleKey = "device-symbol",
         name = "Device Symbol",
         defaultMetaName = "DeviceSymbol",
-        description = "P&ID device symbol (pump, motor, valves, agitator, conveyor, vessel and more) with state shown by fill and outline, and quarter-turn rotation.",
+        description = "P&ID device symbol (pump, motor, valves, agitator, conveyor, vessel and more) with state shown by fill and outline, with quarter-turn rotation and mirroring.",
         events = emptyList(),
         paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
     )

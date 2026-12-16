@@ -42,8 +42,8 @@ Seven components in a new Designer palette category, **Forge HMI (call)**, and o
 
 | Component | Type ID | Props (besides `style`) |
 |---|---|---|
-| Device Tile | `forge.ui.device-tile` | `symbol`, `state`, `rotation` (0, 90, 180, 270), `variant` (`tile`, `line`), `chips` (array of chip kinds), `alarm` `{priority, state}`, `tag`, `value`, `unit`, `quality`, `readout` (`below`, `above`, `left`, `right`, `none`), `interactive`, `selected` |
-| Device Symbol | `forge.ui.device-symbol` | `symbol`, `state`, `rotation` |
+| Device Tile | `forge.ui.device-tile` | `symbol`, `state`, `rotation` (0, 90, 180, 270), `mirror`, `variant` (`tile`, `line`), `chips` (array of chip kinds), `alarm` `{priority, state}`, `tag`, `value`, `unit`, `quality`, `readout` (`below`, `above`, `left`, `right`, `none`), `interactive`, `selected` |
+| Device Symbol | `forge.ui.device-symbol` | `symbol`, `state`, `rotation`, `mirror` |
 | Status Chip | `forge.ui.status-chip` | `kind`, `format` (`short`, `long`), `label` (replaces the built-in text, for translation), `priority` (faulted only) |
 | Alarm Mark | `forge.ui.alarm-mark` | `priority`, `state`, `note` (text beside the mark, such as time left on a shelve) |
 | Value Readout | `forge.ui.value-readout` | `label`, `value`, `unit`, `quality`, `limitPriority` |
@@ -194,11 +194,11 @@ File layout, how drawing code is shared between components, exact margins and te
 
 ## Appendix: symbol drawings
 
-24 × 24 grid, outline stroke 1.5 px at any size with round joins and caps, fill rule even-odd. These are original drawings, released under this repo's MIT licence. Rotation is about the centre (12, 12).
+24 × 24 grid, outline stroke 1.5 px at any size with round joins and caps, fill rule even-odd. These are original drawings, released under this repo's MIT licence. Rotation is about the centre (12, 12). `mirror` swaps left and right first. The pump's feet, `M8.5 17.5L6.5 21.5H17.5L15.5 17.5`, are drawn under the rest and neither turn nor mirror.
 
 | Symbol | Kind | Fill path | Outline path |
 |---|---|---|---|
-| `pump` | device | `M17.5 12.5A6.5 6.5 0 1 1 13.5 6.5V2.5H17.5Z M9 12.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z` | `M17.5 12.5A6.5 6.5 0 1 1 13.5 6.5V2.5H17.5Z M9 12.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z M12 2.5H19 M7.5 18L5.5 21.5H16.5L14.5 18` |
+| `pump` | device | `M18.5 12A6.5 6.5 0 1 1 14.5 6V2.5H18.5Z M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z` | `M18.5 12A6.5 6.5 0 1 1 14.5 6V2.5H18.5Z M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z M13 2.5H20` |
 | `motor` | device | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z` | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M8.5 15V9L12 13L15.5 9V15` |
 | `valve` | device | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z` | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V5.5 M8.5 5.5H15.5` |
 | `controlValve` | device | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z` | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V7.5 M8 7.5A4 4 0 0 1 16 7.5Z` |

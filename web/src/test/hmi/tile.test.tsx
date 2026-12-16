@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest'
 import { createMockPerspectiveProps } from '@/test/mockPerspective'
 import { DeviceTileComponent, DeviceTileMeta, DeviceTileProps } from '@/components/device-tile/DeviceTile'
 
-const base: DeviceTileProps = { symbol: 'valve', state: 'open', rotation: 0, variant: 'tile', chips: [], alarm: null, tag: 'XV-201', value: 'Open', unit: '', quality: 'good', readout: 'below', interactive: false, selected: false }
+const base: DeviceTileProps = { symbol: 'valve', state: 'open', rotation: 0, mirror: false, variant: 'tile', chips: [], alarm: null, tag: 'XV-201', value: 'Open', unit: '', quality: 'good', readout: 'below', interactive: false, selected: false }
 const tile = (p: Partial<DeviceTileProps> = {}) => {
   const h = createMockPerspectiveProps<DeviceTileProps>({ ...base, ...p })
   const el = render(<DeviceTileComponent {...h.componentProps} />).getByTestId('forge-device-tile')

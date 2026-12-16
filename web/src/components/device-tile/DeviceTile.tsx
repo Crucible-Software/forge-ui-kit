@@ -30,6 +30,7 @@ export interface DeviceTileProps {
   symbol: unknown
   state: unknown
   rotation: unknown
+  mirror: boolean
   variant: string
   chips: unknown
   alarm: unknown
@@ -86,7 +87,7 @@ export function DeviceTileComponent({ props, emit, componentEvents }: ComponentP
           data-selected={props.selected ? 'true' : undefined}
         >
           <div className="forge-hmi-tile-body" data-part="tile">
-            <SymbolGraphic symbol={symbol} state={state} rotation={parseRotation(props.rotation)} />
+            <SymbolGraphic symbol={symbol} state={state} rotation={parseRotation(props.rotation)} mirror={props.mirror} />
           </div>
           {(alarm?.state === 'unackActive' || alarm?.state === 'ackActive') && (
             <div
@@ -155,6 +156,7 @@ export class DeviceTileMeta implements ComponentMeta {
       symbol: tree.read('symbol', null),
       state: tree.read('state', null),
       rotation: tree.read('rotation', 0),
+      mirror: tree.readBoolean('mirror', false),
       variant: tree.readString('variant', 'tile'),
       chips: tree.read('chips', []),
       alarm: tree.read('alarm', null),
