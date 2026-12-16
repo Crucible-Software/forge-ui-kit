@@ -1,0 +1,21 @@
+/* Structure shared by the HMI components. Colours come from the --forge-hmi-* roles in utilities.css. */
+.forge-hmi {
+  color: var(--forge-hmi-text);
+}
+
+.forge-hmi-symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.forge-hmi-question {
+  fill: var(--forge-hmi-text);
+  stroke: var(--forge-hmi-paper);
+  stroke-width: 2px;
+  paint-order: stroke;
+  text-anchor: middle;
+  font-family: var(--hmi-font-ui, var(--forge-font));
+  font-weight: 800;
+}

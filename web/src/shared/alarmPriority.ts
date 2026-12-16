@@ -1,3 +1,5 @@
+import { oneOf } from './hmi/oneOf'
+
 export type AlarmPriority = 'p1' | 'p2' | 'p3' | 'p4' | 'diagnostic'
 export type AlarmPriorityScale = 'named' | 'isa' | 'ignition'
 
@@ -71,8 +73,7 @@ export function parseAlarmPriority(raw: unknown): AlarmMarkPriority | null {
 export function parseAlarm(priority: unknown, state: unknown): AlarmInfo | null {
   const parsed = parseAlarmPriority(priority)
   if (!parsed) return null
-  const key = String(state ?? '').trim().toLowerCase()
-  return { priority: parsed, state: STATES.find((s) => s.toLowerCase() === key) ?? 'unackActive' }
+  return { priority: parsed, state: oneOf(state, STATES) ?? 'unackActive' }
 }
 
 /** Reads an `{ priority, state }` object. Anything else is taken as the priority itself. */

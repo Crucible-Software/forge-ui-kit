@@ -1,0 +1,69 @@
+import React from 'react'
+import { render, screen } from '@testing-library/react'
+import { expect, it } from 'vitest'
+import { createMockPerspectiveProps } from '@/test/mockPerspective'
+import { SymbolGraphic } from '@/shared/hmi/SymbolGraphic'
+import {
+  DeviceState,
+  parseRotation,
+  parseState,
+  parseSymbol,
+  STATE_LABEL,
+  symbolLabel,
+  SymbolKey,
+  SYMBOLS,
+} from '@/shared/hmi/symbols'
+import { DeviceSymbolComponent, DeviceSymbolProps } from '@/components/device-symbol/DeviceSymbol'
+
+it('has the 14 symbols, 8 of them devices', () => {
+  expect(Object.keys(SYMBOLS)).toHaveLength(14)
+  expect(Object.values(SYMBOLS).filter((s) => s.kind === 'device')).toHaveLength(8)
+})
+it.each([['RUNNING ', 'running'], ['outofservice', 'outOfService'], ['Closed', 'closed'],
+  [null, 'unknown'], [undefined, 'unknown'], ['', 'unknown'], [true, 'unknown'], [1, 'unknown'], [{}, 'unknown'], ['tripped', 'unknown']])(
+  'parseState(%o) is %s', (raw, out) => expect(parseState(raw)).toBe(out))
+it.each([['controlvalve', 'controlValve'], ['constructor', null], ['boiler', null], [null, null]])(
+  'parseSymbol(%o) is %s', (raw, out) => expect(parseSymbol(raw)).toBe(out))
+it.each([[90, 90], ['270', 270], [-90, 270], [360, 0], [45, 0], [null, 0], ['x', 0]])(
+  'parseRotation(%o) is %d', (raw, out) => expect(parseRotation(raw)).toBe(out))
+
+const FILL = { running: 'running', open: 'running', stopped: 'stopped', closed: 'stopped', transitioning: 'transitioning' } as const
+it.each(Object.entries(FILL))('state %s fills with %s', (state, role) => {
+  const { container } = render(<SymbolGraphic symbol="pump" state={state as DeviceState} rotation={0} />)
+  expect(container.querySelector('[data-part="fill"]')).toHaveAttribute('fill', `var(--forge-hmi-${role})`)
+})
+it('out of service is hatched with a dashed outline', () => {
+  const { container } = render(<SymbolGraphic symbol="valve" state="outOfService" rotation={0} />)
+  expect(container.querySelector('[data-part="fill"]')!.getAttribute('fill')).toMatch(/^url\(#/)
+  expect(container.querySelector('[data-part="outline"]')).toHaveAttribute('stroke-dasharray', '3 2')
+})
+it('unknown has no fill, a dotted outline and an upright ?', () => {
+  const { container } = render(<SymbolGraphic symbol="valve" state="unknown" rotation={180} />)
+  expect(container.querySelector('[data-part="fill"]')).toHaveAttribute('fill', 'none')
+  expect(container.querySelector('text')).toHaveTextContent('?')
+  expect(container.querySelector('text')!.closest('[transform]')).toBeNull()
+})
+it('two hatched symbols do not share a pattern id', () => {
+  const g = <SymbolGraphic symbol="pump" state="outOfService" rotation={0} />
+  const ids = [...render(<>{g}{g}</>).container.querySelectorAll('pattern')].map((p) => p.id)
+  expect(new Set(ids).size).toBe(2)
+})
+it.each(Object.keys(SYMBOLS) as SymbolKey[])('%s rotates about its centre in every state without throwing', (symbol) => {
+  for (const state of Object.keys(STATE_LABEL) as DeviceState[]) {
+    const { container, unmount } = render(<SymbolGraphic symbol={symbol} state={state} rotation={90} />)
+    expect(container.querySelector('g')).toHaveAttribute('transform', 'rotate(90 12 12)')
+    if (SYMBOLS[symbol].kind === 'static') {
+      expect(container.querySelector('[data-part="fill"]')).toHaveAttribute('fill', 'var(--forge-hmi-static)')
+      expect(container.querySelector('text')).toBeNull()
+    }
+    unmount()
+  }
+})
+it('an unrecognised symbol is an outlined square with ?', () => {
+  const { componentProps } = createMockPerspectiveProps<DeviceSymbolProps>({ symbol: 'boiler', state: 'running', rotation: 0 })
+  render(<DeviceSymbolComponent {...componentProps} />)
+  const el = screen.getByTestId('forge-device-symbol')
+  expect(el).toHaveTextContent('?')
+  expect(el).toHaveAttribute('aria-label', 'Unknown device, Running')
+})
+it('a static symbol does not announce a state', () => expect(symbolLabel('column', 'running')).toBe('Column'))

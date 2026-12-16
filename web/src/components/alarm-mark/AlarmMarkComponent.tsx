@@ -8,6 +8,7 @@ import {
   PropertyTree,
 } from '@inductiveautomation/perspective-client'
 import '@/shared/theme.css'
+import '@/shared/hmi/hmi.css'
 import './alarm-mark.css'
 import { AlarmMark } from '@/shared/AlarmMark'
 import { alarmLabel, parseAlarm } from '@/shared/alarmPriority'

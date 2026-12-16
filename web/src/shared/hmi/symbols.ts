@@ -1,0 +1,133 @@
+import { oneOf } from './oneOf'
+
+export interface SymbolDrawing {
+  name: string
+  /** A static symbol has one neutral fill and no state. */
+  kind: 'device' | 'static'
+  fill: string
+  outline: string
+}
+
+/** Original drawings on a 24 x 24 grid. Fills use the even-odd rule, and rotation is about (12, 12). */
+const DRAWINGS = {
+  pump: {
+    name: 'Pump',
+    kind: 'device',
+    fill: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z',
+    outline: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M12 4.5H21V9',
+  },
+  motor: {
+    name: 'Motor',
+    kind: 'device',
+    fill: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',
+    outline: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M8.5 15V9L12 13L15.5 9V15',
+  },
+  valve: {
+    name: 'Valve',
+    kind: 'device',
+    fill: 'M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z',
+    outline: 'M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V5.5 M8.5 5.5H15.5',
+  },
+  controlValve: {
+    name: 'Control valve',
+    kind: 'device',
+    fill: 'M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z',
+    outline: 'M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V7.5 M8 7.5A4 4 0 0 1 16 7.5Z',
+  },
+  rotaryValve: {
+    name: 'Rotary valve',
+    kind: 'device',
+    fill: 'M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z',
+    outline: 'M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z M12 6V18 M6 12H18 M8 3H16 M8 21H16 M9.5 3V6.5 M14.5 3V6.5 M9.5 21V17.5 M14.5 21V17.5',
+  },
+  agitator: {
+    name: 'Agitator',
+    kind: 'device',
+    fill: 'M9 2.5H15V7.5H9Z M6.5 18Q12 15 17.5 18Q12 21 6.5 18Z',
+    outline: 'M9 2.5H15V7.5H9Z M12 7.5V18 M6.5 18Q12 15 17.5 18Q12 21 6.5 18Z',
+  },
+  conveyor: {
+    name: 'Conveyor',
+    kind: 'device',
+    fill: 'M5 9.5H19A3.5 3.5 0 0 1 19 16.5H5A3.5 3.5 0 0 1 5 9.5Z M3.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z M17.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z',
+    outline: 'M5 9.5H19A3.5 3.5 0 0 1 19 16.5H5A3.5 3.5 0 0 1 5 9.5Z M3.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z M17.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z',
+  },
+  hammerMill: {
+    name: 'Hammer mill',
+    kind: 'device',
+    fill: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z',
+    outline: 'M4.5 4.5H19.5V19.5H4.5Z M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z M12 6.5V8 M12 16V17.5 M6.5 12H8 M16 12H17.5',
+  },
+  reliefValve: {
+    name: 'Relief valve',
+    kind: 'static',
+    fill: 'M8 22H16L12 14Z M21 10V18L12 14Z',
+    outline: 'M8 22H16L12 14Z M21 10V18L12 14Z M12 14V11.5 L9 10.5 L15 8.5 L9 6.5 L15 4.5 L12 3.5 V2',
+  },
+  agitatedVessel: {
+    name: 'Agitated vessel',
+    kind: 'static',
+    fill: 'M6 4H18V15Q12 21 6 15Z',
+    outline: 'M6 4H18V15Q12 21 6 15Z M4 6V15.5Q12 23.5 20 15.5V6 M12 1.5V14 M9.5 14H14.5',
+  },
+  column: {
+    name: 'Column',
+    kind: 'static',
+    fill: 'M9 2H15V22H9Z',
+    outline: 'M9 2H15V22H9Z M9 6H15 M9 10H15 M9 14H15 M9 18H15',
+  },
+  condenser: {
+    name: 'Condenser',
+    kind: 'static',
+    fill: 'M5 8.5H19A3.5 3.5 0 0 1 19 15.5H5A3.5 3.5 0 0 1 5 8.5Z',
+    outline: 'M5 8.5H19A3.5 3.5 0 0 1 19 15.5H5A3.5 3.5 0 0 1 5 8.5Z M6 11H18 M6 13H18 M8 8.5V5.5 M16 15.5V18.5',
+  },
+  scale: {
+    name: 'Scale',
+    kind: 'static',
+    fill: 'M3.5 18.5H20.5V20.5H3.5Z',
+    outline: 'M3.5 18.5H20.5V20.5H3.5Z M7 18.5V14H17V18.5 M12 14V6 M6 6H18 M6 6L4 11H8Z M18 6L16 11H20Z',
+  },
+  silo: {
+    name: 'Silo',
+    kind: 'static',
+    fill: 'M6 2.5H18V14.5L12 21.5L6 14.5Z',
+    outline: 'M6 2.5H18V14.5L12 21.5L6 14.5Z',
+  },
+} satisfies Record<string, SymbolDrawing>
+
+export type SymbolKey = keyof typeof DRAWINGS
+export const SYMBOLS: Readonly<Record<SymbolKey, SymbolDrawing>> = DRAWINGS
+const SYMBOL_KEYS = Object.keys(DRAWINGS) as SymbolKey[]
+
+export type DeviceState = 'running' | 'open' | 'stopped' | 'closed' | 'transitioning' | 'outOfService' | 'unknown'
+
+export const STATE_LABEL: Readonly<Record<DeviceState, string>> = {
+  running: 'Running',
+  open: 'Open',
+  stopped: 'Stopped',
+  closed: 'Closed',
+  transitioning: 'Transitioning',
+  outOfService: 'Out of service',
+  unknown: 'State unknown',
+}
+const STATE_KEYS = Object.keys(STATE_LABEL) as DeviceState[]
+
+export type Rotation = 0 | 90 | 180 | 270
+
+export const parseSymbol = (raw: unknown): SymbolKey | null => oneOf(raw, SYMBOL_KEYS)
+
+/** Anything unreadable is `unknown`, never `stopped`. */
+export const parseState = (raw: unknown): DeviceState => oneOf(raw, STATE_KEYS) ?? 'unknown'
+
+/** Quarter turns only. Anything else is 0. */
+export function parseRotation(raw: unknown): Rotation {
+  const turn = ((Number(raw) % 360) + 360) % 360
+  return turn === 90 || turn === 180 || turn === 270 ? turn : 0
+}
+
+export function symbolLabel(symbol: SymbolKey | null, state: DeviceState): string {
+  if (!symbol) return `Unknown device, ${STATE_LABEL[state]}`
+  const { name, kind } = SYMBOLS[symbol]
+  return kind === 'static' ? name : `${name}, ${STATE_LABEL[state]}`
+}
