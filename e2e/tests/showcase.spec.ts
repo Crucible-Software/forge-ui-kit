@@ -567,6 +567,12 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     const pump = tiles.filter({ hasText: 'P-101' })
     await pump.locator('[data-part="tile"]').click()
     await expect(page.getByText('Last click: P-101 running')).toBeVisible()
+    // a mouse click leaves no focus outline, which the Ignition theme would draw around the whole box
+    const bubble = page.getByTestId('forge-instrument-bubble').first()
+    await expect(pump.locator('[data-part="stage"]')).toHaveCSS('outline-style', 'none')
+    await bubble.click()
+    await expect(bubble).toBeFocused()
+    await expect(bubble).toHaveCSS('outline-style', 'none')
     const pb = (await pump.boundingBox())!
     expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-testid="forge-device-tile"]'), [pb.x + 3, pb.y + 3] as const)).toBe(false)
 

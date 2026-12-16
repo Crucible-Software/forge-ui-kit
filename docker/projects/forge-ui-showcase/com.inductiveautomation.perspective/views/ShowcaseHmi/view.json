@@ -7565,6 +7565,7 @@
                   "shrink": 0
                 },
                 "props": {
+                  "interactive": true,
                   "letters": "TI",
                   "number": "101",
                   "style": {

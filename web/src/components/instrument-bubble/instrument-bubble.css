@@ -28,6 +28,11 @@
   stroke-width: 3px;
 }
 
+/* Over the Ignition theme's own :focus outline, after a mouse click. */
+.forge-hmi-bubble:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .forge-hmi-bubble:focus-visible {
   outline: 3px solid var(--forge-accent);
   outline-offset: -3px;

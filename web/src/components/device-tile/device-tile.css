@@ -89,7 +89,8 @@
   outline-offset: calc(var(--u) * 3);
 }
 
-.forge-hmi-stage:focus-visible {
+/* Over the Ignition theme's own :focus outline, which would go around the whole box. */
+.forge-hmi-tile .forge-hmi-stage:focus {
   outline: none;
 }
 
