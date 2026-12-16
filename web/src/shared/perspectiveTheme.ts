@@ -35,6 +35,36 @@ export function detectPerspectiveThemeMode(el?: HTMLElement | null): ThemeMode {
   return 'light'
 }
 
+const subscribers = new Set<() => void>()
+let stopWatching: (() => void) | null = null
+
+function watchTheme(): () => void {
+  const notify = () => subscribers.forEach((cb) => cb())
+  const { documentElement: root, head } = document
+  // Perspective changes theme by swapping a <link> in <head>. `load` does not bubble, so capture it.
+  head.addEventListener('load', notify, true)
+  const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(notify)
+  observer?.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] })
+  return () => {
+    head.removeEventListener('load', notify, true)
+    observer?.disconnect()
+  }
+}
+
+/** Calls back when the page's theme may have changed. All subscribers share one watcher. */
+export function subscribeThemeChange(cb: () => void): () => void {
+  if (typeof document === 'undefined') return () => {}
+  subscribers.add(cb)
+  stopWatching ??= watchTheme()
+  return () => {
+    subscribers.delete(cb)
+    if (subscribers.size === 0) {
+      stopWatching?.()
+      stopWatching = null
+    }
+  }
+}
+
 export function usePerspectiveThemeMode(
   requested: string | Record<string, unknown> | undefined,
   ref?: React.RefObject<HTMLElement | null>,
@@ -45,16 +75,18 @@ export function usePerspectiveThemeMode(
     if (requested !== 'auto' && requested !== undefined) return
     const update = () => setDetected(detectPerspectiveThemeMode(ref?.current))
     update()
-    if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return
-    const observer = new MutationObserver(update)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class', 'data-theme', 'style'],
-    })
-    return () => observer.disconnect()
+    return subscribeThemeChange(update)
   }, [requested, ref])
 
   if (requested && typeof requested === 'object') return requested
   if (requested === 'dark' || requested === 'light') return requested
   return detected
+}
+
+/**
+ * Theme mode of the page, for HMI colours that differ between light and dark. Takes no ref on
+ * purpose: a component with a transparent background would read as light under a dark theme.
+ */
+export function useHmiMode(): ThemeMode {
+  return usePerspectiveThemeMode('auto') as ThemeMode
 }
