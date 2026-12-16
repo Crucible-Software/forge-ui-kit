@@ -75,55 +75,57 @@ export function DeviceTileComponent({ props, emit, componentEvents }: ComponentP
       data-readout={readout}
       data-testid="forge-device-tile"
     >
-      <div
-        {...activateProps(props.interactive, fireClick)}
-        className="forge-hmi-stage"
-        aria-label={label.filter(Boolean).join(', ')}
-        data-part="stage"
-        data-readout={readout}
-        data-variant={props.variant === 'line' ? 'line' : 'tile'}
-        data-selected={props.selected ? 'true' : undefined}
-      >
-        <div className="forge-hmi-tile-body" data-part="tile">
-          <SymbolGraphic symbol={symbol} state={state} rotation={parseRotation(props.rotation)} />
-        </div>
-        {(alarm?.state === 'unackActive' || alarm?.state === 'ackActive') && (
-          <div
-            className={`forge-hmi-tile-frame ${alarm.state === 'unackActive' ? 'is-unack' : ''}`}
-            data-part="alarm-frame"
-            style={{ '--frame': `var(--forge-hmi-alarm-${alarm.priority})` } as React.CSSProperties}
-          />
-        )}
-        {chips.shown.length > 0 && (
-          <div className="forge-hmi-tile-chips" data-part="chips" aria-hidden="true">
-            {chips.shown.map((kind) => (
-              <Chip key={kind} kind={kind} format="short" priority={alarm?.priority} />
-            ))}
-            {chips.more > 0 && (
-              <span className="forge-hmi-chip" data-format="short">
-                +{chips.more}
-              </span>
-            )}
+      <div className="forge-hmi-tile-fit">
+        <div
+          {...activateProps(props.interactive, fireClick)}
+          className="forge-hmi-stage"
+          aria-label={label.filter(Boolean).join(', ')}
+          data-part="stage"
+          data-readout={readout}
+          data-variant={props.variant === 'line' ? 'line' : 'tile'}
+          data-selected={props.selected ? 'true' : undefined}
+        >
+          <div className="forge-hmi-tile-body" data-part="tile">
+            <SymbolGraphic symbol={symbol} state={state} rotation={parseRotation(props.rotation)} />
           </div>
-        )}
-        {alarm && (
-          <div className="forge-hmi-tile-mark" aria-hidden="true">
-            <AlarmMark priority={alarm.priority} state={alarm.state} />
-          </div>
-        )}
-        {readout !== 'none' && (props.tag || reading) && (
-          <div className="forge-hmi-tile-readout" data-part="readout" aria-hidden="true">
-            <div className="forge-hmi-plate" data-quality={quality}>
-              {props.tag && <div className="forge-hmi-tile-tag">{props.tag}</div>}
-              {reading && (
-                <div className="forge-hmi-tile-value">
-                  <span className="forge-hmi-num">{value}</span>
-                  {props.unit && <span className="forge-hmi-unit"> {props.unit}</span>}
-                </div>
+          {(alarm?.state === 'unackActive' || alarm?.state === 'ackActive') && (
+            <div
+              className={`forge-hmi-tile-frame ${alarm.state === 'unackActive' ? 'is-unack' : ''}`}
+              data-part="alarm-frame"
+              style={{ '--frame': `var(--forge-hmi-alarm-${alarm.priority})` } as React.CSSProperties}
+            />
+          )}
+          {chips.shown.length > 0 && (
+            <div className="forge-hmi-tile-chips" data-part="chips" aria-hidden="true">
+              {chips.shown.map((kind) => (
+                <Chip key={kind} kind={kind} format="short" priority={alarm?.priority} />
+              ))}
+              {chips.more > 0 && (
+                <span className="forge-hmi-chip" data-format="short">
+                  +{chips.more}
+                </span>
               )}
             </div>
-          </div>
-        )}
+          )}
+          {alarm && (
+            <div className="forge-hmi-tile-mark" aria-hidden="true">
+              <AlarmMark priority={alarm.priority} state={alarm.state} />
+            </div>
+          )}
+          {readout !== 'none' && (props.tag || reading) && (
+            <div className="forge-hmi-tile-readout" data-part="readout" aria-hidden="true">
+              <div className="forge-hmi-plate" data-quality={quality}>
+                {props.tag && <div className="forge-hmi-tile-tag">{props.tag}</div>}
+                {reading && (
+                  <div className="forge-hmi-tile-value">
+                    <span className="forge-hmi-num">{value}</span>
+                    {props.unit && <span className="forge-hmi-unit"> {props.unit}</span>}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

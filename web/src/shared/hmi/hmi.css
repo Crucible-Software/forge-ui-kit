@@ -1,5 +1,6 @@
 /* Structure shared by the HMI components. Colours come from the --forge-hmi-* roles in utilities.css. */
-.forge-hmi {
+/* Every Forge stylesheet sets a colour on .forge-root, and any of them can load last. */
+.forge-root.forge-hmi {
   color: var(--forge-hmi-text);
 }
 
@@ -88,6 +89,13 @@
 
 .forge-hmi-plate[data-quality="uncertain"] {
   border: 2px dotted var(--plate-dots);
+}
+
+/* The border and cross show bad quality where there is no number to strike through. */
+.forge-hmi-plate[data-quality="bad"] {
+  --cross: transparent calc(50% - 1px), var(--plate-hatch) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px);
+  border: 2px solid var(--plate-strike);
+  background-image: linear-gradient(to top right, var(--cross)), linear-gradient(to bottom right, var(--cross));
 }
 
 .forge-hmi-plate[data-quality="bad"] .forge-hmi-num {

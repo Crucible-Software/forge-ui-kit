@@ -192,11 +192,13 @@ The last `"?"` keeps an alarm on screen when its priority cannot be read.
 ### E. Quality
 `quality` takes `good`, `bad`, `stale` and `uncertain`, or Ignition's own quality text:
 
-| Text | Shows as |
-|---|---|
-| Not set, `Good`, `Good_*` | good |
-| `Bad_Stale` | stale |
-| Other `Bad*`, and `Error*` | bad |
-| `Uncertain*`, null, a number or anything else | uncertain |
+| Text | Reads as | Look |
+|---|---|---|
+| Not set, `Good`, `Good_*` | good | plain |
+| `Bad_Stale` | stale | hatched |
+| Other `Bad*`, and `Error*` | bad | crossed box with a heavier border, number struck through |
+| `Uncertain*`, null, a number or anything else | uncertain | dotted border |
 
 A diagnostic message after the name, as in `Bad_NotFound("...")`, is ignored.
+
+On a Device Tile, quality shows on the readout, so a tile with `readout: "none"` does not show it. There, bind `state` so that it is null when the signal is bad. The symbol then draws as unknown.

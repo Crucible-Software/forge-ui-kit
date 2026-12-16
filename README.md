@@ -33,6 +33,8 @@ A project that sets `--hmi-alarm-*` sees no change. To keep the old colours, set
 
 When the operating system asks for reduced motion, an unacknowledged mark now stands still with a ring around it, so it can still be told from an acknowledged one.
 
+**Changed: ECharts and Code Editor with `theme: "auto"`.** Both now follow a theme change during a session. Charts also use their dark colours under a dark theme, where they used to stay light.
+
 ---
 
 ## UI Walkthroughs
@@ -329,7 +331,7 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (230 Vitest specs)
+# 1. Web typecheck + unit tests (232 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip

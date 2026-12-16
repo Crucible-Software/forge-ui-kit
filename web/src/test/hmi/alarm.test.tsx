@@ -28,6 +28,16 @@ it('a bare string or number in the alarm prop is never lost', () => {
   expect(parseAlarmProp({})).toBeNull()
 })
 
+it('an alarm in the wrong shape is never lost', () => {
+  const unknown = { priority: 'unknown', state: 'unackActive' }
+  expect(parseAlarmProp(['high'])).toEqual({ priority: 'p2', state: 'unackActive' })
+  expect(parseAlarmProp([{ priority: 'high', state: 'ackActive' }])).toEqual({ priority: 'p2', state: 'ackActive' })
+  expect(parseAlarmProp(['low', 'critical'])).toEqual(unknown)
+  expect(parseAlarmProp({ Priority: 'High' })).toEqual(unknown)
+  // no alarm: an empty list, an empty priority, or a priority binding that has not delivered yet
+  for (const none of [[], [null], [''], { priority: '' }, { state: 'unackActive' }]) expect(parseAlarmProp(none)).toBeNull()
+})
+
 it.each([
   [{ priority: 'p1', state: 'unackActive' }, 'Priority 1 alarm, unacknowledged'],
   [{ priority: 'p2', state: 'ackActive' }, 'Priority 2 alarm, acknowledged'],

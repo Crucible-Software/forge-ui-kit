@@ -76,11 +76,18 @@ export function parseAlarm(priority: unknown, state: unknown): AlarmInfo | null 
   return { priority: parsed, state: oneOf(state, STATES) ?? 'unackActive' }
 }
 
-/** Reads an `{ priority, state }` object. Anything else is taken as the priority itself. */
+/**
+ * Reads an `{ priority, state }` object. Text or a number is taken as the priority itself. A list of
+ * one is that alarm. Several alarms, or an object of another shape, read as an unknown priority.
+ */
 export function parseAlarmProp(alarm: unknown): AlarmInfo | null {
+  if (Array.isArray(alarm)) {
+    const alarms = alarm.map(parseAlarmProp).filter((entry) => entry !== null)
+    return alarms.length > 1 ? parseAlarm('unknown', undefined) : (alarms[0] ?? null)
+  }
   if (alarm !== null && typeof alarm === 'object') {
-    const { priority, state } = alarm as Record<string, unknown>
-    return parseAlarm(priority, state)
+    const { priority, state, ...rest } = alarm as Record<string, unknown>
+    return parseAlarm(priority ?? (Object.keys(rest).length > 0 ? 'unknown' : null), state)
   }
   return parseAlarm(alarm, undefined)
 }

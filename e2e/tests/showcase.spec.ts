@@ -538,6 +538,17 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
       const cut = await tiles.filter({ hasText: tag }).locator('.forge-hmi-tile-value').evaluate((e) => e.scrollWidth > e.clientWidth)
       expect(cut, `${tag} value is cut off`).toBe(false)
     }
+    // bad quality shows on the plate, also where there is no number to strike through
+    const plate = (tag: string) => tiles.filter({ hasText: tag }).locator('.forge-hmi-plate').evaluate((e) => {
+      const s = getComputedStyle(e)
+      return [s.borderTopWidth, s.backgroundImage]
+    })
+    const good = await plate('P-101')
+    for (const tag of ['FV-205', 'FV-208']) {
+      const bad = await plate(tag)
+      expect(bad[0], `${tag} border`).not.toBe(good[0])
+      expect(bad[1], `${tag} cross`).not.toBe(good[1])
+    }
     // the alarm mark lines up with its note
     const [mark, note] = await Promise.all(
       ['.forge-sidenav-alarm-svg', '.forge-hmi-alarm-note'].map((s) => page.getByTestId('forge-alarm-mark').first().locator(s).boundingBox()),
@@ -559,6 +570,10 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     await expect(bypass).toHaveCSS('background-color', 'rgb(180, 0, 180)')
     await page.getByTestId('forge-seg-dark').click()
     await expect(bypass).toHaveCSS('background-color', 'rgb(245, 144, 245)')
+
+    // the text colour holds whichever Forge stylesheet loads last, because each one carries .forge-root
+    await page.addStyleTag({ content: '.forge-root { color: rgb(1, 2, 3) }' })
+    await expect(page.getByTestId('forge-status-indicator').first()).not.toHaveCSS('color', 'rgb(1, 2, 3)')
 
     expect(pageErrors).toEqual([]); expect(consoleErrors).toEqual([])
   })

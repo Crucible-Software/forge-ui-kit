@@ -1,13 +1,20 @@
 /* --u is 1/48 of the tile edge. The stage reserves the same space on opposite sides of the tile,
  * so the tile's centre is the centre of the component box.
- * contain-intrinsic-size keeps the tile from collapsing in an auto-sized flex item.
+ * contain-intrinsic-size gives the box a size in an auto-sized flex item. The stage measures the
+ * fit layer inside the box, because the box itself can read as 0 high in nested auto-sized rows.
  */
 .forge-hmi-tile {
-  container-type: size;
+  contain: size;
   contain-intrinsic-size: 160px 128px;
+  pointer-events: none;
+}
+
+.forge-hmi-tile-fit {
+  position: absolute;
+  inset: 0;
+  container-type: size;
   display: grid;
   place-items: center;
-  pointer-events: none;
 }
 
 .forge-hmi-tile[data-readout="left"],

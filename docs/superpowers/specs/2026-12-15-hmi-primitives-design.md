@@ -119,7 +119,7 @@ Command source and mode are separate groups and can appear together. `short` is 
 
 ### Values
 
-`quality`: `good` plain, `bad` struck through, `stale` hatched, `uncertain` dotted border. `limitPriority` fills the Value Readout box with that priority's colour and uses the matching on-alarm text colour. Values show as given; rounding belongs to the binding. Null shows as an em dash.
+`quality`: `good` plain, `bad` struck through in a crossed box with a heavier border, so it also shows when there is no number, `stale` hatched, `uncertain` dotted border. `limitPriority` fills the Value Readout box with that priority's colour and uses the matching on-alarm text colour. Values show as given; rounding belongs to the binding. Null shows as an em dash.
 
 ### Status Indicator
 

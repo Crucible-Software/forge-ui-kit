@@ -25,11 +25,14 @@ export function detectPerspectiveThemeMode(el?: HTMLElement | null): ThemeMode {
   if (attr.includes('light')) return 'light'
 
   if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
-    const target = el || document.body || root
-    const bg = window.getComputedStyle(target).backgroundColor
-    const lum = parseRgbLuminance(bg)
-    if (lum !== null && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
-      return lum < 0.45 ? 'dark' : 'light'
+    // A transparent element says nothing about the theme, so the page is read instead.
+    for (const target of [el, document.body, root]) {
+      if (!target) continue
+      const bg = window.getComputedStyle(target).backgroundColor
+      const lum = parseRgbLuminance(bg)
+      if (lum !== null && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+        return lum < 0.45 ? 'dark' : 'light'
+      }
     }
   }
   return 'light'
@@ -83,10 +86,7 @@ export function usePerspectiveThemeMode(
   return detected
 }
 
-/**
- * Theme mode of the page, for HMI colours that differ between light and dark. Takes no ref on
- * purpose: a component with a transparent background would read as light under a dark theme.
- */
+/** Theme mode of the page, for HMI colours that differ between light and dark. */
 export function useHmiMode(): ThemeMode {
   return usePerspectiveThemeMode('auto') as ThemeMode
 }
