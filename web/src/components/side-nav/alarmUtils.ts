@@ -1,6 +1,6 @@
-export type AlarmPriority = 'p1' | 'p2' | 'p3' | 'p4' | 'diagnostic'
+import { AlarmPriority, AlarmPriorityScale, normalizePriority } from '@/shared/alarmPriority'
+
 export type AlarmAggregationMode = 'rollup' | 'exact'
-export type AlarmPriorityScale = 'named' | 'isa' | 'ignition'
 
 export interface AlarmState {
   priority: AlarmPriority
@@ -79,47 +79,6 @@ const PRIORITY_RANK: Record<AlarmPriority, number> = {
   p3: 3,
   p4: 4,
   diagnostic: 5,
-}
-
-/**
- * Normalizes an alarm priority value.
- *
- * Named strings (`p1`..`p4`, `critical`/`high`/`medium`/`low`, `diagnostic`/`diag`/`d`)
- * are always accepted unambiguously.
- *
- * Bare numeric values (`0`..`5`) are only accepted when `scale` is explicitly configured
- * (`"isa"`: 1=P1..4=P4, 5=D; `"ignition"`: 4=P1 Critical..1=P4 Low, 0=Diagnostic) so that
- * Ignition's numeric priority scale (where 1 is Low and 4 is Critical) is never silently inverted.
- */
-export function normalizePriority(
-  raw: string | number | undefined | null,
-  scale: AlarmPriorityScale = 'named',
-): AlarmPriority | null {
-  if (raw === undefined || raw === null) return null
-  const v = String(raw).trim().toLowerCase()
-  if (!v) return null
-
-  if (v === 'p1' || v === 'critical' || v === 'urgent') return 'p1'
-  if (v === 'p2' || v === 'high') return 'p2'
-  if (v === 'p3' || v === 'medium') return 'p3'
-  if (v === 'p4' || v === 'low') return 'p4'
-  if (v === 'diagnostic' || v === 'diag' || v === 'd') return 'diagnostic'
-
-  if (scale === 'isa') {
-    if (v === '1') return 'p1'
-    if (v === '2') return 'p2'
-    if (v === '3') return 'p3'
-    if (v === '4') return 'p4'
-    if (v === '5' || v === '0') return 'diagnostic'
-  } else if (scale === 'ignition') {
-    if (v === '4') return 'p1'
-    if (v === '3') return 'p2'
-    if (v === '2') return 'p3'
-    if (v === '1') return 'p4'
-    if (v === '0') return 'diagnostic'
-  }
-
-  return null
 }
 
 export function isHigherPriority(a: AlarmPriority, b: AlarmPriority): boolean {
