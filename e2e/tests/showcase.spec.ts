@@ -532,6 +532,17 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     const wide = tiles.filter({ hasText: 'P-109' })   // chips: maintenance, override, program
     const [box, chips] = [(await wide.boundingBox())!, (await wide.locator('[data-part="chips"]').boundingBox())!]
     expect(chips.x + chips.width).toBeLessThanOrEqual(box.x + box.width + 0.5)
+    // a row wider than the tile sticks out equally on both sides, and a narrow one starts at the corner
+    const overhang = async (tag: string) => {
+      const tile = tiles.filter({ hasText: tag })
+      const body = (await tile.locator('[data-part="tile"]').boundingBox())!
+      const [first, last] = [tile.locator('[data-kind]').first(), tile.locator('[data-part="chips"] > *').last()]
+      const [a, b] = [(await first.boundingBox())!, (await last.boundingBox())!]
+      return { left: body.x - a.x, right: b.x + b.width - (body.x + body.width) }
+    }
+    const row = await overhang('P-109')
+    expect(Math.abs(row.left - row.right)).toBeLessThan(1)
+    expect((await overhang('P-115')).left).toBeCloseTo(4, 0)
 
     // a readout beside the tile has room for an ordinary value and unit
     for (const tag of ['P-111', 'P-112']) {

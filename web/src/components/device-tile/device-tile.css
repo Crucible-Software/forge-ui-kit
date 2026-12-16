@@ -127,13 +127,26 @@
   height: calc(var(--u) * 18);
 }
 
-.forge-hmi-tile-chips {
+/* Chips start 4u outside the tile's left edge. With no room left over, the auto margin is 0 and
+ * the row is centred, so it sticks out equally on both sides. */
+.forge-hmi-tile-chiprow {
   position: absolute;
   top: calc(50% + var(--u) * 18);
   left: calc(50% - var(--u) * 28);
+  width: calc(var(--u) * 56);
+  display: flex;
+  justify-content: center;
+  font-size: calc(var(--u) * 8.5);
+}
+
+/* The paper keeps the tile border and alarm frame from showing between chips. */
+.forge-hmi-tile-chips {
+  flex: none;
   display: flex;
   gap: calc(var(--u) * 2);
-  font-size: calc(var(--u) * 8.5);
+  margin-right: auto;
+  border-radius: 0.2em;
+  background: var(--forge-hmi-paper);
 }
 
 .forge-hmi-tile-readout {

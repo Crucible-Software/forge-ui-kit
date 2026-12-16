@@ -96,15 +96,17 @@ export function DeviceTileComponent({ props, emit, componentEvents }: ComponentP
             />
           )}
           {chips.shown.length > 0 && (
-            <div className="forge-hmi-tile-chips" data-part="chips" aria-hidden="true">
-              {chips.shown.map((kind) => (
-                <Chip key={kind} kind={kind} format="short" priority={alarm?.priority} />
-              ))}
-              {chips.more > 0 && (
-                <span className="forge-hmi-chip" data-format="short">
-                  +{chips.more}
-                </span>
-              )}
+            <div className="forge-hmi-tile-chiprow" aria-hidden="true">
+              <div className="forge-hmi-tile-chips" data-part="chips">
+                {chips.shown.map((kind) => (
+                  <Chip key={kind} kind={kind} format="short" priority={alarm?.priority} />
+                ))}
+                {chips.more > 0 && (
+                  <span className="forge-hmi-chip" data-format="short">
+                    +{chips.more}
+                  </span>
+                )}
+              </div>
             </div>
           )}
           {alarm && (

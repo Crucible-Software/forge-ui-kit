@@ -1032,6 +1032,30 @@
               {
                 "type": "forge.ui.device-tile",
                 "meta": {
+                  "name": "BulkHammerMill"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "hammerMill",
+                  "state": "running",
+                  "tag": "HM-610",
+                  "value": 1780,
+                  "unit": "rpm",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
                   "name": "Sym239"
                 },
                 "position": {

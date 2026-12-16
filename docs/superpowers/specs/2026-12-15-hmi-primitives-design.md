@@ -106,7 +106,7 @@ Command source and mode are separate groups and can appear together. `short` is 
    ┌───────────┐◆2   alarm mark on the top-right corner
    │   ▶─◀     │     symbol at 70% of the tile edge
    │           │
-[OPER][ILK]────┘     chips from the bottom-left corner
+[OPER][ILK]────┘     chips from the bottom-left corner, centred when wider than the tile
     XV-201           readout: tag over value
      Open
 ```
@@ -198,14 +198,14 @@ File layout, how drawing code is shared between components, exact margins and te
 
 | Symbol | Kind | Fill path | Outline path |
 |---|---|---|---|
-| `pump` | device | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z` | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M12 4.5H21V9` |
+| `pump` | device | `M17.5 12.5A6.5 6.5 0 1 1 13.5 6.5V2.5H17.5Z M9 12.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z` | `M17.5 12.5A6.5 6.5 0 1 1 13.5 6.5V2.5H17.5Z M9 12.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z M12 2.5H19 M7.5 18L5.5 21.5H16.5L14.5 18` |
 | `motor` | device | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z` | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M8.5 15V9L12 13L15.5 9V15` |
 | `valve` | device | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z` | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V5.5 M8.5 5.5H15.5` |
 | `controlValve` | device | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z` | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V7.5 M8 7.5A4 4 0 0 1 16 7.5Z` |
 | `rotaryValve` | device | `M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z` | `M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z M12 6V18 M6 12H18 M8 3H16 M8 21H16 M9.5 3V6.5 M14.5 3V6.5 M9.5 21V17.5 M14.5 21V17.5` |
 | `agitator` | device | `M9 2.5H15V7.5H9Z M6.5 18Q12 15 17.5 18Q12 21 6.5 18Z` | `M9 2.5H15V7.5H9Z M12 7.5V18 M6.5 18Q12 15 17.5 18Q12 21 6.5 18Z` |
 | `conveyor` | device | `M5 9.5H19A3.5 3.5 0 0 1 19 16.5H5A3.5 3.5 0 0 1 5 9.5Z M3.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z M17.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z` | `M5 9.5H19A3.5 3.5 0 0 1 19 16.5H5A3.5 3.5 0 0 1 5 9.5Z M3.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z M17.5 13a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z` |
-| `hammerMill` | device | `M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z` | `M4.5 4.5H19.5V19.5H4.5Z M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z M12 6.5V8 M12 16V17.5 M6.5 12H8 M16 12H17.5` |
+| `hammerMill` | device | `M4 6H20V20.5H4Z M6.4 13.2a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0 -11.2 0Z` | `M4 6H20V20.5H4Z M7 1.8H17L14.5 6H9.5Z M12 13.2L14.76 15.96 M12 13.2L9.24 15.96 M12 13.2L9.24 10.44 M12 13.2L14.76 10.44 M15.61 15.11L13.91 16.81 M10.09 16.81L8.39 15.11 M8.39 11.29L10.09 9.59 M13.91 9.59L15.61 11.29 M12 20.5V22.5` |
 | `reliefValve` | static | `M8 22H16L12 14Z M21 10V18L12 14Z` | `M8 22H16L12 14Z M21 10V18L12 14Z M12 14V11.5 L9 10.5 L15 8.5 L9 6.5 L15 4.5 L12 3.5 V2` |
 | `agitatedVessel` | static | `M6 4H18V15Q12 21 6 15Z` | `M6 4H18V15Q12 21 6 15Z M4 6V15.5Q12 23.5 20 15.5V6 M12 1.5V14 M9.5 14H14.5` |
 | `column` | static | `M9 2H15V22H9Z` | `M9 2H15V22H9Z M9 6H15 M9 10H15 M9 14H15 M9 18H15` |
