@@ -11,6 +11,7 @@ import '@/shared/theme.css'
 import '@/shared/hmi/hmi.css'
 import './instrument-bubble.css'
 import { activateProps } from '@/shared/hmi/activate'
+import { readText } from '@/shared/hmi/readText'
 import { ForgeBridgeDelegate } from '@/shared/jsBridge'
 
 export const INSTRUMENT_BUBBLE_COMPONENT_TYPE = 'forge.ui.instrument-bubble'
@@ -76,8 +77,8 @@ export class InstrumentBubbleMeta implements ComponentMeta {
 
   getPropsReducer(tree: PropertyTree): InstrumentBubbleProps {
     return {
-      letters: tree.readString('letters', ''),
-      number: tree.readString('number', ''),
+      letters: readText(tree, 'letters'),
+      number: readText(tree, 'number'),
       sharedDisplay: tree.readBoolean('sharedDisplay', false),
       interactive: tree.readBoolean('interactive', false),
       selected: tree.readBoolean('selected', false),

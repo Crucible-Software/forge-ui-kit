@@ -12,6 +12,7 @@ import '@/shared/hmi/hmi.css'
 import './status-indicator.css'
 import { oneOf } from '@/shared/hmi/oneOf'
 import { DeviceState, parseState, STATE_LABEL } from '@/shared/hmi/symbols'
+import { readText } from '@/shared/hmi/readText'
 import { ForgeBridgeDelegate } from '@/shared/jsBridge'
 
 export const STATUS_INDICATOR_COMPONENT_TYPE = 'forge.ui.status-indicator'
@@ -94,7 +95,7 @@ export class StatusIndicatorMeta implements ComponentMeta {
   getPropsReducer(tree: PropertyTree): StatusIndicatorProps {
     return {
       state: tree.read('state', null),
-      label: tree.readString('label', ''),
+      label: readText(tree, 'label'),
     }
   }
 }

@@ -1,0 +1,188 @@
+/* --u is 1/48 of the tile edge. The stage reserves the same space on opposite sides of the tile,
+ * so the tile's centre is the centre of the component box.
+ * contain-intrinsic-size keeps the tile from collapsing in an auto-sized flex item.
+ */
+.forge-hmi-tile {
+  container-type: size;
+  contain-intrinsic-size: 160px 128px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.forge-hmi-tile[data-readout="left"],
+.forge-hmi-tile[data-readout="right"] {
+  contain-intrinsic-size: 192px 72px;
+}
+
+.forge-hmi-tile[data-readout="none"] {
+  contain-intrinsic-size: 160px 72px;
+}
+
+.forge-hmi-stage {
+  --u: min(100cqw / 160, 100cqh / 128);
+  position: relative;
+  width: calc(var(--u) * 160);
+  height: calc(var(--u) * 128);
+}
+
+.forge-hmi-stage[data-readout="left"],
+.forge-hmi-stage[data-readout="right"] {
+  --u: min(100cqw / 192, 100cqh / 72);
+  width: calc(var(--u) * 192);
+  height: calc(var(--u) * 72);
+}
+
+.forge-hmi-stage[data-readout="none"] {
+  --u: min(100cqw / 160, 100cqh / 72);
+  height: calc(var(--u) * 72);
+}
+
+/* Only what is drawn takes the mouse. The empty margin may lie over pipes and neighbours. */
+.forge-hmi-tile-body,
+.forge-hmi-tile-mark,
+.forge-hmi-tile-chips,
+.forge-hmi-tile-readout > .forge-hmi-plate {
+  pointer-events: auto;
+}
+
+.forge-hmi-stage[role="button"] {
+  cursor: pointer;
+}
+
+.forge-hmi-tile-body,
+.forge-hmi-tile-frame {
+  position: absolute;
+  top: calc(50% - var(--u) * 24);
+  left: calc(50% - var(--u) * 24);
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
+  border-radius: calc(var(--u) * 4);
+}
+
+.forge-hmi-tile-body {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--forge-hmi-border);
+  background: var(--forge-hmi-paper);
+}
+
+.forge-hmi-stage[data-variant="line"] .forge-hmi-tile-body {
+  border-color: transparent;
+  background: none;
+}
+
+.forge-hmi-tile-body > .forge-hmi-symbol {
+  width: calc(var(--u) * 33.6);
+  height: calc(var(--u) * 33.6);
+}
+
+.forge-hmi-stage[data-selected="true"] .forge-hmi-tile-body {
+  outline: calc(var(--u) * 3) solid var(--forge-hmi-text);
+  outline-offset: calc(var(--u) * 3);
+}
+
+.forge-hmi-stage:focus-visible {
+  outline: none;
+}
+
+.forge-hmi-stage:focus-visible .forge-hmi-tile-body {
+  outline: calc(var(--u) * 3) solid var(--forge-accent);
+  outline-offset: calc(var(--u) * 3);
+}
+
+.forge-hmi-tile-frame {
+  border: calc(var(--u) * 3) solid var(--frame);
+}
+
+.forge-hmi-tile-frame.is-unack {
+  animation: forge-alarm-blink calc(var(--hmi-motion-blinkUnack, 500ms) * 2) step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-hmi-tile-frame.is-unack {
+    animation: none;
+    outline: calc(var(--u) * 1.5) solid var(--forge-hmi-text);
+    outline-offset: calc(var(--u) * 1);
+  }
+}
+
+.forge-hmi-tile-mark {
+  position: absolute;
+  top: calc(50% - var(--u) * 33);
+  left: calc(50% + var(--u) * 15);
+  line-height: 0;
+}
+
+.forge-hmi-tile-mark .forge-sidenav-alarm-svg {
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+}
+
+.forge-hmi-tile-chips {
+  position: absolute;
+  top: calc(50% + var(--u) * 18);
+  left: calc(50% - var(--u) * 28);
+  display: flex;
+  gap: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 9);
+}
+
+.forge-hmi-tile-readout {
+  position: absolute;
+  display: flex;
+  line-height: 1.2;
+}
+
+.forge-hmi-tile-readout > .forge-hmi-plate {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 3);
+}
+
+.forge-hmi-stage[data-readout="below"] .forge-hmi-tile-readout,
+.forge-hmi-stage[data-readout="above"] .forge-hmi-tile-readout {
+  left: 0;
+  right: 0;
+  justify-content: center;
+  text-align: center;
+}
+
+.forge-hmi-stage[data-readout="below"] .forge-hmi-tile-readout { top: calc(50% + var(--u) * 32); }
+/* 2u further out than below, to clear the alarm mark. */
+.forge-hmi-stage[data-readout="above"] .forge-hmi-tile-readout { bottom: calc(50% + var(--u) * 34); }
+
+.forge-hmi-stage[data-readout="left"] .forge-hmi-tile-readout,
+.forge-hmi-stage[data-readout="right"] .forge-hmi-tile-readout {
+  top: 0;
+  bottom: 0;
+  width: calc(var(--u) * 58);
+  align-items: center;
+}
+
+.forge-hmi-stage[data-readout="left"] .forge-hmi-tile-readout {
+  right: calc(50% + var(--u) * 36);
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.forge-hmi-stage[data-readout="right"] .forge-hmi-tile-readout {
+  left: calc(50% + var(--u) * 36);
+}
+
+.forge-hmi-tile-tag,
+.forge-hmi-tile-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forge-hmi-tile-tag {
+  color: var(--plate-ink2);
+  font-size: calc(var(--u) * 10);
+}
+
+.forge-hmi-tile-value {
+  font-size: calc(var(--u) * 12);
+}

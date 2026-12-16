@@ -13,6 +13,7 @@ import './status-chip.css'
 import { parseAlarmPriority } from '@/shared/alarmPriority'
 import { Chip } from '@/shared/hmi/Chip'
 import { CHIPS, parseChip } from '@/shared/hmi/chips'
+import { readText } from '@/shared/hmi/readText'
 import { ForgeBridgeDelegate } from '@/shared/jsBridge'
 import { useHmiMode } from '@/shared/perspectiveTheme'
 
@@ -70,7 +71,7 @@ export class StatusChipMeta implements ComponentMeta {
     return {
       kind: tree.read('kind', null),
       format: tree.readString('format', 'short'),
-      label: tree.readString('label', ''),
+      label: readText(tree, 'label'),
       priority: tree.read('priority', ''),
     }
   }

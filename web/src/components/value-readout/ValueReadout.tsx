@@ -12,6 +12,7 @@ import '@/shared/hmi/hmi.css'
 import './value-readout.css'
 import { AlarmMarkPriority, onAlarm, parseAlarmPriority } from '@/shared/alarmPriority'
 import { formatValue, parseQuality, qualityLabel } from '@/shared/hmi/values'
+import { readText } from '@/shared/hmi/readText'
 import { ForgeBridgeDelegate } from '@/shared/jsBridge'
 
 export const VALUE_READOUT_COMPONENT_TYPE = 'forge.ui.value-readout'
@@ -97,9 +98,9 @@ export class ValueReadoutMeta implements ComponentMeta {
 
   getPropsReducer(tree: PropertyTree): ValueReadoutProps {
     return {
-      label: tree.readString('label', ''),
+      label: readText(tree, 'label'),
       value: tree.read('value', null),
-      unit: tree.readString('unit', ''),
+      unit: readText(tree, 'unit'),
       quality: tree.read('quality', undefined),
       limitPriority: tree.read('limitPriority', ''),
     }

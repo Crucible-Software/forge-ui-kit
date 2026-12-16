@@ -12,6 +12,7 @@ import '@/shared/hmi/hmi.css'
 import './alarm-mark.css'
 import { AlarmMark } from '@/shared/AlarmMark'
 import { alarmLabel, parseAlarm } from '@/shared/alarmPriority'
+import { readText } from '@/shared/hmi/readText'
 import { ForgeBridgeDelegate } from '@/shared/jsBridge'
 
 export const ALARM_MARK_COMPONENT_TYPE = 'forge.ui.alarm-mark'
@@ -67,7 +68,7 @@ export class AlarmMarkMeta implements ComponentMeta {
     return {
       priority: tree.read('priority', ''),
       state: tree.read('state', ''),
-      note: tree.readString('note', ''),
+      note: readText(tree, 'note'),
     }
   }
 }
