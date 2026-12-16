@@ -78,13 +78,13 @@ it.each(Object.keys(SYMBOLS) as SymbolKey[])('%s rotates about its centre in eve
     unmount()
   }
 })
-it('a pump keeps its feet down while the casing turns', () => {
-  const { container } = render(<SymbolGraphic symbol="pump" state="outOfService" rotation={90} />)
-  const base = container.querySelector('[data-part="base"]')!
-  expect(base.closest('[transform]')).toBeNull()
-  expect(base).toHaveAttribute('stroke-dasharray', '3 2')
-  // the casing is drawn over the feet, so a discharge pointing down hides them
-  expect(base.compareDocumentPosition(container.querySelector('[data-part="fill"]')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+it.each(['pump', 'motor'] as const)('%s keeps its feet or letter upright while the rest turns', (symbol) => {
+  const { container } = render(<SymbolGraphic symbol={symbol} state="outOfService" rotation={90} mirror />)
+  const fixed = container.querySelector('[data-part="fixed"]')!
+  expect(fixed.closest('[transform]')).toBeNull()
+  expect(fixed).toHaveAttribute('stroke-dasharray', '3 2')
+  // the body is drawn over the fixed part, so a pump discharge pointing down hides the feet
+  expect(fixed.compareDocumentPosition(container.querySelector('[data-part="fill"]')!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
 })
 it('mirror swaps left and right before the symbol turns', () => {
   const { container } = render(<SymbolGraphic symbol="fan" state="running" rotation={90} mirror />)

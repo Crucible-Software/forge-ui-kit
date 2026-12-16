@@ -194,12 +194,12 @@ File layout, how drawing code is shared between components, exact margins and te
 
 ## Appendix: symbol drawings
 
-24 × 24 grid, outline stroke 1.5 px at any size with round joins and caps, fill rule even-odd. These are original drawings, released under this repo's MIT licence. Rotation is about the centre (12, 12). `mirror` swaps left and right first. The pump's feet, `M8.5 17.5L6.5 21.5H17.5L15.5 17.5`, are drawn under the rest and neither turn nor mirror.
+24 × 24 grid, outline stroke 1.5 px at any size with round joins and caps, fill rule even-odd. These are original drawings, released under this repo's MIT licence. Rotation is about the centre (12, 12). `mirror` swaps left and right first. The pump's feet, `M8.5 17.5L6.5 21.5H17.5L15.5 17.5`, and the motor's letter, `M9 14.75V9.25L12 12.6L15 9.25V14.75`, are drawn under the rest and neither turn nor mirror.
 
 | Symbol | Kind | Fill path | Outline path |
 |---|---|---|---|
 | `pump` | device | `M18.5 12A6.5 6.5 0 1 1 14.5 6V2.5H18.5Z M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z` | `M18.5 12A6.5 6.5 0 1 1 14.5 6V2.5H18.5Z M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z M13 2.5H20` |
-| `motor` | device | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z` | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M8.5 15V9L12 13L15.5 9V15` |
+| `motor` | device | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z` | `M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z` |
 | `valve` | device | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z` | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V5.5 M8.5 5.5H15.5` |
 | `controlValve` | device | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z` | `M3 7.5L12 12L3 16.5Z M21 7.5L12 12L21 16.5Z M12 12V7.5 M8 7.5A4 4 0 0 1 16 7.5Z` |
 | `rotaryValve` | device | `M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z` | `M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z M12 6V18 M6 12H18 M8 3H16 M8 21H16 M9.5 3V6.5 M14.5 3V6.5 M9.5 21V17.5 M14.5 21V17.5` |

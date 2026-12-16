@@ -5822,9 +5822,29 @@
                 ]
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Orientation"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
           {
-            "type": "ia.container.flex",
+            "type": "ia.display.label",
             "meta": {
               "name": "Turn1"
             },
@@ -5832,549 +5852,3958 @@
               "shrink": 0
             },
             "props": {
-              "direction": "row",
-              "alignItems": "center",
+              "text": "Orientation: rotation 0, 90, 180 and 270, then the same with mirror where it differs",
               "style": {
-                "gap": "16px 36px"
-              },
-              "wrap": "wrap"
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Turn2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "alignItems": "flex-start",
+              "wrap": "wrap",
+              "style": {
+                "gap": "36px"
+              }
             },
             "children": [
               {
                 "type": "ia.container.flex",
                 "meta": {
-                  "name": "Sym233"
+                  "name": "Turn3"
                 },
                 "position": {
                   "shrink": 0
                 },
                 "props": {
-                  "direction": "row",
-                  "alignItems": "center",
+                  "direction": "column",
                   "style": {
-                    "gap": "10px"
+                    "gap": "8px"
                   }
                 },
                 "children": [
                   {
-                    "type": "ia.display.label",
+                    "type": "ia.container.flex",
                     "meta": {
-                      "name": "Sym228"
+                      "name": "Turn4"
                     },
                     "position": {
-                      "basis": "96px",
                       "shrink": 0
                     },
                     "props": {
-                      "text": "rotation",
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "fontSize": "12px"
+                        "gap": "10px"
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn5"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "pump",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn6"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn7"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn8"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn9"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn10"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn11"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn12"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn13"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
                   },
                   {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Sym229"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "controlValve",
-                      "state": "open",
-                      "rotation": 0,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Sym230"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "controlValve",
-                      "state": "open",
-                      "rotation": 90,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Sym231"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "controlValve",
-                      "state": "open",
-                      "rotation": 180,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Sym232"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "controlValve",
-                      "state": "open",
-                      "rotation": 270,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "ia.container.flex",
-                "meta": {
-                  "name": "Turn7"
-                },
-                "position": {
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "row",
-                  "alignItems": "center",
-                  "style": {
-                    "gap": "10px"
-                  }
-                },
-                "children": [
-                  {
-                    "type": "ia.display.label",
-                    "meta": {
-                      "name": "Turn8"
-                    },
-                    "position": {
-                      "basis": "96px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "pump",
-                      "style": {
-                        "fontSize": "12px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn9"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "running",
-                      "rotation": 0,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn10"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "running",
-                      "rotation": 90,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn11"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "running",
-                      "rotation": 180,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn12"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "running",
-                      "rotation": 270,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "ia.container.flex",
-                "meta": {
-                  "name": "Turn13"
-                },
-                "position": {
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "row",
-                  "alignItems": "center",
-                  "style": {
-                    "gap": "10px"
-                  }
-                },
-                "children": [
-                  {
-                    "type": "ia.display.label",
+                    "type": "ia.container.flex",
                     "meta": {
                       "name": "Turn14"
                     },
                     "position": {
-                      "basis": "96px",
                       "shrink": 0
                     },
                     "props": {
-                      "text": "pump, mirror",
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "fontSize": "12px"
+                        "gap": "10px"
                       }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn15"
                     },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "stopped",
-                      "rotation": 0,
-                      "style": {
-                        "height": "40px"
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn15"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "fan",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn16"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "stopped",
-                      "rotation": 90,
-                      "style": {
-                        "height": "40px"
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn16"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn17"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "stopped",
-                      "rotation": 180,
-                      "style": {
-                        "height": "40px"
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn17"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn18"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "pump",
-                      "state": "stopped",
-                      "rotation": 270,
-                      "style": {
-                        "height": "40px"
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn18"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "ia.container.flex",
-                "meta": {
-                  "name": "Turn19"
-                },
-                "position": {
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "row",
-                  "alignItems": "center",
-                  "style": {
-                    "gap": "10px"
-                  }
-                },
-                "children": [
-                  {
-                    "type": "ia.display.label",
-                    "meta": {
-                      "name": "Turn20"
-                    },
-                    "position": {
-                      "basis": "96px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "text": "fan",
-                      "style": {
-                        "fontSize": "12px"
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn19"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn20"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn21"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn22"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn23"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
                       }
-                    }
+                    ]
                   },
                   {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn21"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "fan",
-                      "state": "running",
-                      "rotation": 0,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn22"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "fan",
-                      "state": "running",
-                      "rotation": 90,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
-                    "meta": {
-                      "name": "Turn23"
-                    },
-                    "position": {
-                      "basis": "40px",
-                      "shrink": 0
-                    },
-                    "props": {
-                      "symbol": "fan",
-                      "state": "running",
-                      "rotation": 180,
-                      "style": {
-                        "height": "40px"
-                      }
-                    }
-                  },
-                  {
-                    "type": "forge.ui.device-symbol",
+                    "type": "ia.container.flex",
                     "meta": {
                       "name": "Turn24"
                     },
                     "position": {
-                      "basis": "40px",
                       "shrink": 0
                     },
                     "props": {
-                      "symbol": "fan",
-                      "state": "running",
-                      "rotation": 270,
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "height": "40px"
+                        "gap": "10px"
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn25"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "compressor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn26"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn27"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn28"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn29"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn30"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn31"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn32"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn33"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn34"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn35"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "butterflyValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn36"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn37"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn38"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn39"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn40"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn41"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn42"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn43"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn44"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn45"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "checkValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn46"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn47"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn48"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn49"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn50"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn51"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn52"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn53"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "checkValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn54"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn55"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "reliefValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn56"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn57"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn58"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn59"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn60"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn61"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn62"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn63"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn64"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn65"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "slideGate",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn66"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn67"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn68"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn69"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn70"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn71"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn72"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn73"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn74"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn75"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "bucketElevator",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn76"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn77"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn78"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn79"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn80"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn81"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn82"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn83"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn84"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn85"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "screener",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn86"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn87"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn88"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn89"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn90"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn91"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn92"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn93"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn94"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn95"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "cyclone",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn96"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn97"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn98"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn99"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn100"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn101"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn102"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn103"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "cyclone",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn104"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn105"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "condenser",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn106"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn107"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn108"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn109"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn110"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn111"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn112"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn113"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn114"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn115"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "truck",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn116"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn117"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn118"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn119"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn120"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn121"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn122"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn123"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "truck",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          },
+                          "mirror": true
+                        }
+                      }
+                    ]
                   }
                 ]
               },
               {
                 "type": "ia.container.flex",
                 "meta": {
-                  "name": "Turn25"
+                  "name": "Turn124"
                 },
                 "position": {
                   "shrink": 0
                 },
                 "props": {
-                  "direction": "row",
-                  "alignItems": "center",
+                  "direction": "column",
                   "style": {
-                    "gap": "10px"
+                    "gap": "8px"
                   }
                 },
                 "children": [
                   {
-                    "type": "ia.display.label",
+                    "type": "ia.container.flex",
                     "meta": {
-                      "name": "Turn26"
+                      "name": "Turn125"
                     },
                     "position": {
-                      "basis": "96px",
                       "shrink": 0
                     },
                     "props": {
-                      "text": "fan, mirror",
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "fontSize": "12px"
+                        "gap": "10px"
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn126"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "motor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn127"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn128"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn129"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn130"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
                   },
                   {
-                    "type": "forge.ui.device-symbol",
+                    "type": "ia.container.flex",
                     "meta": {
-                      "name": "Turn27"
+                      "name": "Turn131"
                     },
                     "position": {
-                      "basis": "40px",
                       "shrink": 0
                     },
                     "props": {
-                      "symbol": "fan",
-                      "state": "stopped",
-                      "rotation": 0,
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "height": "40px"
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn132"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "agitator",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn133"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn134"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn135"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn136"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
                   },
                   {
-                    "type": "forge.ui.device-symbol",
+                    "type": "ia.container.flex",
                     "meta": {
-                      "name": "Turn28"
+                      "name": "Turn137"
                     },
                     "position": {
-                      "basis": "40px",
                       "shrink": 0
                     },
                     "props": {
-                      "symbol": "fan",
-                      "state": "stopped",
-                      "rotation": 90,
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "height": "40px"
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn138"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "valve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn139"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn140"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn141"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn142"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
                   },
                   {
-                    "type": "forge.ui.device-symbol",
+                    "type": "ia.container.flex",
                     "meta": {
-                      "name": "Turn29"
+                      "name": "Turn143"
                     },
                     "position": {
-                      "basis": "40px",
                       "shrink": 0
                     },
                     "props": {
-                      "symbol": "fan",
-                      "state": "stopped",
-                      "rotation": 180,
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "height": "40px"
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn144"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "controlValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn145"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn146"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn147"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn148"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
                   },
                   {
-                    "type": "forge.ui.device-symbol",
+                    "type": "ia.container.flex",
                     "meta": {
-                      "name": "Turn30"
+                      "name": "Turn149"
                     },
                     "position": {
-                      "basis": "40px",
                       "shrink": 0
                     },
                     "props": {
-                      "symbol": "fan",
-                      "state": "stopped",
-                      "rotation": 270,
+                      "direction": "row",
+                      "alignItems": "center",
                       "style": {
-                        "height": "40px"
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn150"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "threeWayValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
                       },
-                      "mirror": true
-                    }
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn151"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn152"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn153"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn154"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn155"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn156"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "ballValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn157"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn158"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn159"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn160"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn161"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn162"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "rotaryValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn163"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn164"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn165"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn166"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn167"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn168"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "diverter",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn169"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn170"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn171"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn172"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn173"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn174"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "distributor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn175"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn176"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn177"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn178"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn179"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn180"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "conveyor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn181"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn182"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn183"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn184"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn185"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn186"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "dragConveyor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn187"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn188"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn189"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn190"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn191"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn192"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "screwConveyor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn193"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn194"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn195"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn196"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Turn197"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "gap": "8px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn198"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn199"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "heater",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn200"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn201"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn202"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn203"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn204"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn205"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "heatExchanger",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn206"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heatExchanger",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn207"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heatExchanger",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn208"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heatExchanger",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn209"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heatExchanger",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn210"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn211"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "vessel",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn212"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "vessel",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn213"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "vessel",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn214"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "vessel",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn215"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "vessel",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Turn216"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Turn217"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "column",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn218"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "column",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn219"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "column",
+                          "state": "running",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn220"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "column",
+                          "state": "running",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Turn221"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "column",
+                          "state": "running",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
                   }
                 ]
               }

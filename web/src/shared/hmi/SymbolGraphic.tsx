@@ -45,7 +45,7 @@ export function SymbolGraphic({ symbol, state, rotation, mirror }: SymbolGraphic
           <path d="M0 0V3" stroke="var(--forge-hmi-out-of-service)" strokeWidth="2" />
         </pattern>
       )}
-      {drawing?.base && <path data-part="base" d={drawing.base} {...line} />}
+      {drawing?.fixed && <path data-part="fixed" d={drawing.fixed} {...line} />}
       <g transform={`rotate(${rotation} 12 12)${mirror ? ' matrix(-1 0 0 1 24 0)' : ''}`}>
         <path
           data-part="fill"

@@ -214,7 +214,36 @@ Device Tile and Device Symbol take these in `symbol`.
 
 A static symbol has one neutral fill and ignores `state`. A `symbol` that is not in the table draws as a square with `?`.
 
-`rotation` turns a symbol clockwise by 0, 90, 180 or 270 degrees. `mirror` swaps its left and right before that. Together they give a pump or fan all eight discharge positions, and a pump's feet stay down in each one:
+#### Orientation
+`rotation` turns any symbol clockwise by 0, 90, 180 or 270 degrees. `mirror` swaps its left and right before that. A pump's feet and a motor's letter stay upright. This is how each symbol points with neither set:
+
+| Symbol | At `rotation` 0 | With `mirror` |
+|---|---|---|
+| `pump` | Discharge up, on the right | Discharge up, on the left |
+| `fan` | Outlet to the right, at the top | Outlet to the left, at the top |
+| `compressor` | Narrows to the right | Narrows to the left |
+| `agitator` | Drive on top, impeller below | Same |
+| `valve`, `controlValve` | Line across, handle or actuator up | Same |
+| `threeWayValve` | Line across, third port down, handle up | Same |
+| `ballValve` | Line across | Same |
+| `butterflyValve` | Line across, disc rising to the right | Disc rising to the left |
+| `rotaryValve` | Line up and down | Same |
+| `checkValve` | Line across, diagonal rising to the right | Diagonal rising to the left |
+| `reliefValve` | Inlet below, outlet to the right | Outlet to the left |
+| `slideGate` | Line up and down, actuator on the right | Actuator on the left |
+| `diverter`, `distributor` | Inlet on top, outlets below | Same |
+| `conveyor`, `dragConveyor`, `screwConveyor` | Across | Same direction |
+| `bucketElevator` | In at the bottom left, out at the top right | In at the bottom right, out at the top left |
+| `screener` | Deck falling to the right | Deck falling to the left |
+| `cyclone` | Inlet on the left | Inlet on the right |
+| `condenser` | Nozzles at the top left and bottom right | Top right and bottom left |
+| `heater`, `heatExchanger` | Line across | Same |
+| `vessel`, `column` | Upright. Use 90 for a horizontal one | Same |
+| `truck` | Facing right | Facing left |
+
+The other symbols turn too, but are normally left upright.
+
+A pump or fan has eight discharge positions. The pump starts up and the fan starts to the right, so the same angle points them differently:
 
 | Discharge points | Up | Right | Down | Left |
 |---|---|---|---|---|

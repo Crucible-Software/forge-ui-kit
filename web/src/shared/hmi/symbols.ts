@@ -6,8 +6,8 @@ export interface SymbolDrawing {
   kind: 'device' | 'static'
   fill: string
   outline: string
-  /** Feet or supports. They stay down when the rest turns or is mirrored. */
-  base?: string
+  /** Feet or letters. They stay upright when the rest turns or is mirrored. */
+  fixed?: string
 }
 
 /** Original drawings on a 24 x 24 grid. Fills use the even-odd rule, and rotation is about (12, 12). */
@@ -17,13 +17,14 @@ const DRAWINGS = {
     kind: 'device',
     fill: 'M18.5 12A6.5 6.5 0 1 1 14.5 6V2.5H18.5Z M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z',
     outline: 'M18.5 12A6.5 6.5 0 1 1 14.5 6V2.5H18.5Z M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z M13 2.5H20',
-    base: 'M8.5 17.5L6.5 21.5H17.5L15.5 17.5',
+    fixed: 'M8.5 17.5L6.5 21.5H17.5L15.5 17.5',
   },
   motor: {
     name: 'Motor',
     kind: 'device',
     fill: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',
-    outline: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z M8.5 15V9L12 13L15.5 9V15',
+    outline: 'M4.5 12a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0Z',
+    fixed: 'M9 14.75V9.25L12 12.6L15 9.25V14.75',
   },
   valve: {
     name: 'Valve',
