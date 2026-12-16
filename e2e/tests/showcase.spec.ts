@@ -502,4 +502,105 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
+
+  test('renders HMI primitives on /hmi', async ({ page }) => {
+    const pageErrors: string[] = []
+    const consoleErrors: string[] = []
+
+    page.on('pageerror', (err) => pageErrors.push(err.message))
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !msg.text().includes('favicon.ico')) {
+        consoleErrors.push(msg.text())
+      }
+    })
+
+    await page.goto('/data/perspective/client/forge-ui-showcase/hmi', { waitUntil: 'domcontentloaded' })
+
+    const tiles = page.getByTestId('forge-device-tile')
+    await expect(tiles.first()).toBeVisible({ timeout: 30_000 })
+
+    // the tile is centred in its box whatever its live data, and never collapses in a flex container
+    for (const g of await tiles.evaluateAll((els) => els.map((el) => {
+      const b = el.getBoundingClientRect(), t = el.querySelector('[data-part="tile"]')!.getBoundingClientRect()
+      const row = el.parentElement!.getBoundingClientRect()
+      return { dx: b.x + b.width / 2 - t.x - t.width / 2, dy: b.y + b.height / 2 - t.y - t.height / 2, edge: t.width, over: b.bottom - row.bottom }
+    }))) {
+      expect(Math.abs(g.dx)).toBeLessThan(0.6); expect(Math.abs(g.dy)).toBeLessThan(0.6); expect(g.edge).toBeGreaterThan(20)
+      expect(g.over, 'a tile runs out of its container').toBeLessThan(0.6)
+    }
+    // the widest three chips stay inside the box
+    const wide = tiles.filter({ hasText: 'P-109' })   // chips: maintenance, override, program
+    const [box, chips] = [(await wide.boundingBox())!, (await wide.locator('[data-part="chips"]').boundingBox())!]
+    expect(chips.x + chips.width).toBeLessThanOrEqual(box.x + box.width + 0.5)
+    // a row wider than the tile sticks out equally on both sides, and a narrow one starts at the corner
+    const overhang = async (tag: string) => {
+      const tile = tiles.filter({ hasText: tag })
+      const body = (await tile.locator('[data-part="tile"]').boundingBox())!
+      const [first, last] = [tile.locator('[data-kind]').first(), tile.locator('[data-part="chips"] > *').last()]
+      const [a, b] = [(await first.boundingBox())!, (await last.boundingBox())!]
+      return { left: body.x - a.x, right: b.x + b.width - (body.x + body.width) }
+    }
+    const row = await overhang('P-109')
+    expect(Math.abs(row.left - row.right)).toBeLessThan(1)
+    expect(row.left, 'three chips stick out too far from a 48 px tile').toBeLessThan(20)
+    expect((await overhang('P-115')).left).toBeCloseTo(4, 0)
+
+    // a readout beside the tile has room for an ordinary value and unit
+    for (const tag of ['P-111', 'P-112']) {
+      const cut = await tiles.filter({ hasText: tag }).locator('.forge-hmi-tile-value').evaluate((e) => e.scrollWidth > e.clientWidth)
+      expect(cut, `${tag} value is cut off`).toBe(false)
+    }
+    // every symbol is on the page and stays inside its 24 x 24 drawing
+    const drawings = await page.getByTestId('forge-device-symbol').evaluateAll((els) => els.map((el) => {
+      const boxes = [...el.querySelectorAll<SVGGraphicsElement>('svg g, [data-part="fixed"]')].map((part) => part.getBBox())
+      return { name: el.getAttribute('aria-label')!.split(',')[0], inside: boxes.every((b) => b.x >= 0 && b.y >= 0 && b.x + b.width <= 24 && b.y + b.height <= 24) }
+    }))
+    expect(new Set(drawings.map((d) => d.name)).size).toBe(42)
+    expect(drawings.filter((d) => !d.inside)).toEqual([])
+
+    // bad quality shows on the plate, also where there is no number to strike through
+    const plate = (tag: string) => tiles.filter({ hasText: tag }).locator('.forge-hmi-plate').evaluate((e) => {
+      const s = getComputedStyle(e)
+      return [s.borderTopWidth, s.backgroundImage]
+    })
+    const good = await plate('P-101')
+    for (const tag of ['FV-205', 'FV-208']) {
+      const bad = await plate(tag)
+      expect(bad[0], `${tag} border`).not.toBe(good[0])
+      expect(bad[1], `${tag} cross`).not.toBe(good[1])
+    }
+    // the alarm mark lines up with its note
+    const [mark, note] = await Promise.all(
+      ['.forge-sidenav-alarm-svg', '.forge-hmi-alarm-note'].map((s) => page.getByTestId('forge-alarm-mark').first().locator(s).boundingBox()),
+    )
+    expect(Math.abs(mark!.y + mark!.height / 2 - note!.y - note!.height / 2)).toBeLessThan(1)
+
+    // clicking the tile reports it, clicking the empty margin does not
+    const pump = tiles.filter({ hasText: 'P-101' })
+    await pump.locator('[data-part="tile"]').click()
+    await expect(page.getByText('Last click: P-101 running')).toBeVisible()
+    // a mouse click leaves no focus outline, which the Ignition theme would draw around the whole box
+    const bubble = page.getByTestId('forge-instrument-bubble').first()
+    await expect(pump.locator('[data-part="stage"]')).toHaveCSS('outline-style', 'none')
+    await bubble.click()
+    await expect(bubble).toBeFocused()
+    await expect(bubble).toHaveCSS('outline-style', 'none')
+    const pb = (await pump.boundingBox())!
+    expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-testid="forge-device-tile"]'), [pb.x + 3, pb.y + 3] as const)).toBe(false)
+
+    // palettes apply by scope, and a live theme change reaches the bypass colour
+    const fill = (scope: string) => page.locator(`${scope} .forge-sidenav-alarm-wrap[data-priority="p1"] polygon`).first().evaluate((e) => getComputedStyle(e).fill)
+    expect(await fill('.psc-fg-hmi-colour-safe')).toBe('rgb(192, 84, 0)')
+    expect(await fill('.psc-fg-hmi-high-contrast')).toBe('rgb(213, 0, 0)')
+    const bypass = page.getByTestId('forge-status-chip').filter({ hasText: /^BYP$/ }).first().locator('.forge-hmi-chip')
+    await expect(bypass).toHaveCSS('background-color', 'rgb(180, 0, 180)')
+    await page.getByTestId('forge-seg-dark').click()
+    await expect(bypass).toHaveCSS('background-color', 'rgb(245, 144, 245)')
+
+    // the text colour holds whichever Forge stylesheet loads last, because each one carries .forge-root
+    await page.addStyleTag({ content: '.forge-root { color: rgb(1, 2, 3) }' })
+    await expect(page.getByTestId('forge-status-indicator').first()).not.toHaveCSS('color', 'rgb(1, 2, 3)')
+
+    expect(pageErrors).toEqual([]); expect(consoleErrors).toEqual([])
+  })
 })

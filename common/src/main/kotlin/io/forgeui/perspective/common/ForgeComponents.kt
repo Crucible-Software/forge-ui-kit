@@ -24,6 +24,7 @@ data class ForgeComponentSpec(
     val description: String,
     val events: List<ForgeEventSpec>,
     val hasCss: Boolean = true,
+    val paletteCategory: String = ForgeMeta.PALETTE_CATEGORY,
 ) {
     val schemaPath: String = "/schemas/components/$id/props.json"
     val iconPath: String = "/icons/$bundleKey.png"
@@ -38,7 +39,7 @@ data class ForgeComponentSpec(
 
     val descriptor: ComponentDescriptor by lazy {
         val builder = ComponentDescriptorImpl.ComponentBuilder.newBuilder()
-            .setPaletteCategory(ForgeMeta.PALETTE_CATEGORY)
+            .setPaletteCategory(paletteCategory)
             .setId(id)
             .setModuleId(ForgeMeta.MODULE_ID)
             .setSchema(schema)
@@ -463,6 +464,81 @@ object ForgeComponents {
         ),
     )
 
+    // ===== v0.7 HMI Primitives =====
+    val DEVICE_TILE = ForgeComponentSpec(
+        id = "forge.ui.device-tile",
+        bundleKey = "device-tile",
+        name = "Device Tile",
+        defaultMetaName = "DeviceTile",
+        description = "P&ID device tile combining a device symbol and state with status chips, an ISA-18.2 alarm border and mark, and a tag and value readout. Scales to its box and keeps the symbol centred.",
+        events = listOf(
+            ForgeEventSpec("onClick", "Fired when an interactive tile is clicked, or activated with Enter or Space. Carries symbol, tag and state."),
+        ),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
+    val DEVICE_SYMBOL = ForgeComponentSpec(
+        id = "forge.ui.device-symbol",
+        bundleKey = "device-symbol",
+        name = "Device Symbol",
+        defaultMetaName = "DeviceSymbol",
+        description = "P&ID device symbol (pump, motor, valves, agitator, conveyor, vessel and more) with state shown by fill and outline, with quarter-turn rotation and mirroring.",
+        events = emptyList(),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
+    val STATUS_CHIP = ForgeComponentSpec(
+        id = "forge.ui.status-chip",
+        bundleKey = "status-chip",
+        name = "Status Chip",
+        defaultMetaName = "StatusChip",
+        description = "Command source, mode or condition chip such as OP, AUTO, ILK or BYP, as a short rectangle or a long pill.",
+        events = emptyList(),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
+    val ALARM_MARK = ForgeComponentSpec(
+        id = "forge.ui.alarm-mark",
+        bundleKey = "alarm-mark",
+        name = "Alarm Mark",
+        defaultMetaName = "AlarmMark",
+        description = "ISA-18.2 alarm mark by shape, number and colour, for active, acknowledged, cleared, shelved and suppressed alarms.",
+        events = emptyList(),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
+    val VALUE_READOUT = ForgeComponentSpec(
+        id = "forge.ui.value-readout",
+        bundleKey = "value-readout",
+        name = "Value Readout",
+        defaultMetaName = "ValueReadout",
+        description = "Process value with unit, good, bad, stale and uncertain quality marking, and an alarm limit fill.",
+        events = emptyList(),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
+    val STATUS_INDICATOR = ForgeComponentSpec(
+        id = "forge.ui.status-indicator",
+        bundleKey = "status-indicator",
+        name = "Status Indicator",
+        defaultMetaName = "StatusIndicator",
+        description = "Compact state mark told apart by shape alone, with an optional label.",
+        events = emptyList(),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
+    val INSTRUMENT_BUBBLE = ForgeComponentSpec(
+        id = "forge.ui.instrument-bubble",
+        bundleKey = "instrument-bubble",
+        name = "Instrument Bubble",
+        defaultMetaName = "InstrumentBubble",
+        description = "ISA-5.1 instrument bubble with function letters and loop number, for field instruments and shared displays.",
+        events = listOf(
+            ForgeEventSpec("onClick", "Fired when an interactive bubble is clicked, or activated with Enter or Space. Carries letters and number."),
+        ),
+        paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
+    )
+
     val ALL: List<ForgeComponentSpec> = listOf(
         DATE_TIME_RANGE_PICKER,
         FLOW_DIAGRAM,
@@ -493,5 +569,12 @@ object ForgeComponents {
         SEGMENTED,
         BREADCRUMB,
         USER_PROFILE,
+        DEVICE_TILE,
+        DEVICE_SYMBOL,
+        STATUS_CHIP,
+        ALARM_MARK,
+        VALUE_READOUT,
+        STATUS_INDICATOR,
+        INSTRUMENT_BUBBLE,
     )
 }

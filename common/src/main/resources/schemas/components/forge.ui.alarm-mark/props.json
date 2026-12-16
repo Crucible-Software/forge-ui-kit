@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "priority": { "type": ["string", "number", "null"], "description": "p1 to p4, critical, high, medium, low or diagnostic. Empty for no alarm. Anything else, bare numbers included, shows as an unknown priority.", "default": "p3" },
+    "state": { "type": ["string", "null"], "description": "Unrecognised text shows as active and unacknowledged.", "enum": ["unackActive", "ackActive", "unackCleared", "shelved", "suppressed", null], "default": "ackActive" },
+    "note": { "type": "string", "description": "Text beside the mark, such as the time left on a shelve.", "default": "" },
+    "style": { "type": "object", "default": {"classes": ""} }
+  }
+}

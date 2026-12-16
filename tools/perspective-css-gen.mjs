@@ -124,6 +124,19 @@ function resolveRule(cls) {
   return map[prop] ?? null
 }
 
+/**
+ * The `fg-hmi-*` classes are read from utilities.css, not copied into STATIC_RULES. Each one can
+ * take several rules, and a later rule may override an earlier one, so file order is kept.
+ */
+function hmiRules(used) {
+  const css = readFileSync(FULL_UTILITIES_PATH, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  return [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)]
+    .filter(([, selectors]) =>
+      selectors.split(',').some((s) => s.trim().startsWith('.fg-hmi-') && used.has(s.trim().slice(1))),
+    )
+    .map(([rule]) => rule.trim())
+}
+
 function walkViewFiles(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry)
@@ -222,6 +235,10 @@ for (const cls of [...used].sort()) {
     emitted++
   }
 }
+
+const hmi = hmiRules(used)
+lines.push(...hmi)
+emitted += hmi.length
 
 mkdirSync(dirname(outFile), { recursive: true })
 writeFileSync(outFile, `${lines.join('\n')}\n`, 'utf8')

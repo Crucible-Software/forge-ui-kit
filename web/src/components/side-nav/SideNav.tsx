@@ -52,7 +52,8 @@ import '@/shared/theme.css'
 import './side-nav.css'
 import '@/components/user-profile/user-profile.css'
 import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
-import { AlarmMark } from './AlarmMark'
+import { AlarmMark } from '@/shared/AlarmMark'
+import { AlarmPriority, AlarmPriorityScale, normalizePriority } from '@/shared/alarmPriority'
 import {
   IgnitionSessionInfo,
   IgnitionThemeOption,
@@ -64,8 +65,6 @@ import {
 import { UserProfilePanel } from '@/components/user-profile/UserProfilePanel'
 import {
   AlarmAggregationMode,
-  AlarmPriority,
-  AlarmPriorityScale,
   AlarmRecord,
   AlarmState,
   displayMatchesActive,
@@ -77,7 +76,6 @@ import {
   HierarchyRootPayload,
   isHierarchyNode,
   mergeAlarmStates,
-  normalizePriority,
   parseAlarmPayload,
   rehydrateStackByIds,
   resolveRootNode,

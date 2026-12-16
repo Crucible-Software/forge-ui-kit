@@ -25,5 +25,7 @@
 @media (prefers-reduced-motion: reduce) {
   .forge-sidenav-alarm-wrap.is-unack .forge-sidenav-alarm-svg {
     animation: none;
+    outline: 1.5px solid currentColor;
+    outline-offset: 1px;
   }
 }

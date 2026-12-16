@@ -47,8 +47,8 @@ import { AlertDialogComponent, AlertDialogProps } from '@/components/alert-dialo
 import { TabsComponent, TabsProps } from '@/components/tabs/Tabs'
 import { AccordionComponent, AccordionProps } from '@/components/accordion/Accordion'
 import { SideNavComponent, SideNavProps } from '@/components/side-nav/SideNav'
+import { normalizePriority } from '@/shared/alarmPriority'
 import {
-  normalizePriority,
   parseAlarmPayload,
   rollupAlarmsForPath,
   summarizeAlarms,

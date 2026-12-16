@@ -1,0 +1,19 @@
+.forge-hmi-alarm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.forge-hmi-alarm-note {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--forge-hmi-text);
+}
+
+.forge-hmi-alarm > span:first-child {
+  display: flex;
+}

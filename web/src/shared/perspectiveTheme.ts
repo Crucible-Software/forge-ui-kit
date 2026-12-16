@@ -25,14 +25,47 @@ export function detectPerspectiveThemeMode(el?: HTMLElement | null): ThemeMode {
   if (attr.includes('light')) return 'light'
 
   if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
-    const target = el || document.body || root
-    const bg = window.getComputedStyle(target).backgroundColor
-    const lum = parseRgbLuminance(bg)
-    if (lum !== null && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
-      return lum < 0.45 ? 'dark' : 'light'
+    // A transparent element says nothing about the theme, so the page is read instead.
+    for (const target of [el, document.body, root]) {
+      if (!target) continue
+      const bg = window.getComputedStyle(target).backgroundColor
+      const lum = parseRgbLuminance(bg)
+      if (lum !== null && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+        return lum < 0.45 ? 'dark' : 'light'
+      }
     }
   }
   return 'light'
+}
+
+const subscribers = new Set<() => void>()
+let stopWatching: (() => void) | null = null
+
+function watchTheme(): () => void {
+  const notify = () => subscribers.forEach((cb) => cb())
+  const { documentElement: root, head } = document
+  // Perspective changes theme by swapping a <link> in <head>. `load` does not bubble, so capture it.
+  head.addEventListener('load', notify, true)
+  const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(notify)
+  observer?.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] })
+  return () => {
+    head.removeEventListener('load', notify, true)
+    observer?.disconnect()
+  }
+}
+
+/** Calls back when the page's theme may have changed. All subscribers share one watcher. */
+export function subscribeThemeChange(cb: () => void): () => void {
+  if (typeof document === 'undefined') return () => {}
+  subscribers.add(cb)
+  stopWatching ??= watchTheme()
+  return () => {
+    subscribers.delete(cb)
+    if (subscribers.size === 0) {
+      stopWatching?.()
+      stopWatching = null
+    }
+  }
 }
 
 export function usePerspectiveThemeMode(
@@ -45,16 +78,15 @@ export function usePerspectiveThemeMode(
     if (requested !== 'auto' && requested !== undefined) return
     const update = () => setDetected(detectPerspectiveThemeMode(ref?.current))
     update()
-    if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return
-    const observer = new MutationObserver(update)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class', 'data-theme', 'style'],
-    })
-    return () => observer.disconnect()
+    return subscribeThemeChange(update)
   }, [requested, ref])
 
   if (requested && typeof requested === 'object') return requested
   if (requested === 'dark' || requested === 'light') return requested
   return detected
+}
+
+/** Theme mode of the page, for HMI colours that differ between light and dark. */
+export function useHmiMode(): ThemeMode {
+  return usePerspectiveThemeMode('auto') as ThemeMode
 }

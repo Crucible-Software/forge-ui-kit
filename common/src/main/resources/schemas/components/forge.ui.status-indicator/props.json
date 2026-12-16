@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "state": { "type": ["string", "null"], "description": "Null or unrecognised shows as unknown.", "enum": ["running", "open", "stopped", "closed", "transitioning", "outOfService", "unknown", "interlocked", null], "default": "unknown" },
+    "label": { "type": "string", "default": "" },
+    "style": { "type": "object", "default": {"classes": ""} }
+  }
+}
