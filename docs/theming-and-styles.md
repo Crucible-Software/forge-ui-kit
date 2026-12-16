@@ -8,7 +8,7 @@ Forge UI Kit components are built to work **with** Ignition Perspective's native
 
 Ignition Perspective themes (`light`, `dark`, `light-cool`, `dark-warm`, `light-warm`, `dark-cool`, or your own custom Gateway theme under `data/modules/com.inductiveautomation.perspective/themes/`) publish CSS custom properties on `:root` (`--neutral-10` through `--neutral-100`, `--containerRoot`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`).
 
-### CSS-Driven Components (All 29)
+### CSS-Driven Components (All 36)
 Every Forge component consumes semantic `--forge-*` tokens mapped directly onto Ignition's theme variables:
 
 | Forge Token | Maps To Ignition Perspective Theme Variable |
@@ -26,7 +26,7 @@ Every Forge component consumes semantic `--forge-*` tokens mapped directly onto 
 | `--forge-danger` | `var(--error, #dc2626)` |
 | `--forge-font` | `var(--font-family, system-ui, sans-serif)` |
 
-Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 29 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
+Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 36 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
 
 ### ISA-101 / High-Performance HMI Token Cascade & Configurable Chrome (`forge.ui.side-nav`)
 When a custom Perspective theme publishes ISA-101 chrome and alarm custom properties, `forge.ui.side-nav` adopts them automatically before falling back to `--forge-*` and Ignition's built-in variables:
@@ -40,7 +40,7 @@ When a custom Perspective theme publishes ISA-101 chrome and alarm custom proper
 | Touch target row height | `var(--hmi-text-touchTarget, 48px)` in `drilldown` (`60px` in Daylight) / `36px` in `sections` (when `props.touchTargetPx == 0`) |
 | Unack alarm blink rate | `calc(var(--hmi-motion-blinkUnack, 500ms) * 2)` full cycle (`500ms` on / `500ms` off, respecting `prefers-reduced-motion`; zero other animation in `drilldown` mode) |
 | Chrome text casing | `var(--hmi-chrome-textTransform, none)` (sentence case by default; uppercase only when a brand theme sets it) |
-| ISA-18.2 alarm priority marks (`P1`–`P4`, `D`) | `--hmi-alarm-p1`..`--hmi-alarm-p4`, `--hmi-alarm-diagnostic`, `--hmi-on-alarm-light` / `--hmi-on-alarm-dark` (light text on P1/P4, dark text on P2/P3/D, neutral row chrome) |
+| ISA-18.2 alarm priority marks (`P1`–`P4`, `D`) | `--hmi-alarm-p1`..`--hmi-alarm-p4`, `--hmi-alarm-diagnostic`, `--hmi-on-alarm-light` / `--hmi-on-alarm-dark` (light text on P1/P4, dark text on P2/P3/D, neutral row chrome). Fixed colours when not set, see [HMI primitives](#4-hmi-primitives) |
 
 #### Alarm Counting & Priority Scale Contracts (`props.alarmAggregation`, `props.alarmPriorityScale`)
 - **`alarmAggregation: "rollup"` (default):** Feed leaf equipment / UDT instance alarm records (array, `{ alarms: [...] }`, or keyed map). `forge.ui.side-nav` rolls up counts by strict path prefix (`path === prefix || path.startsWith(prefix + '/')`) and sums all leaves for the header summary strip.
@@ -55,7 +55,7 @@ In addition to CSS tokens and `props.style`, `forge.ui.side-nav` exposes first-c
 - **Per-Slot Style Classes (`props.classNames`):** Apply Forge `fg-*` utilities or Ignition Designer Style Classes directly to internal slots (`header`, `search`, `sectionHead`, `item`, `activeItem`, `icon`, `badge`, `footer`) — both direct and Perspective `.psc-*` selectors are expanded automatically.
 
 ### Canvas & Code Editor Components (`ECharts 6`, `CodeMirror 6`)
-Canvas/editor libraries don't read CSS variables directly, so leaving `props.theme = "auto"` enables a `MutationObserver` that watches Ignition's `<html data-theme>` / class / computed background luminance and automatically flips:
+Canvas/editor libraries don't read CSS variables directly, so leaving `props.theme = "auto"` makes them follow the Ignition theme. Perspective changes theme during a session by swapping a stylesheet `<link>` in `<head>`. Forge listens for that link to load, and for changes to the class, style and `data-theme` of `<html>`, then flips:
 - **ECharts 6** between light and dark palettes
 - **CodeMirror 6** between light syntax highlighting and One Dark
 
@@ -79,7 +79,7 @@ Every Forge component passes Ignition's `emit(...)` props straight onto its root
 
 Ignition loads your project's `com.inductiveautomation.perspective/stylesheet/stylesheet.css` **after** module CSS resources, so your project stylesheet always wins the cascade cleanly.
 
-### A. Brand / Theme Skinning Across All 25 Components
+### A. Brand / Theme Skinning Across All 36 Components
 Override any `--forge-*` variable in `stylesheet.css` to globally restyle every Forge component:
 
 ```css
@@ -122,3 +122,81 @@ npx sass tools/perspective-tailwind-scss/forge-theme.scss /tmp/theme.css --no-so
 node tools/perspective-css-gen.mjs --rewrite-psc /tmp/theme.css \
   /path/to/project/com.inductiveautomation.perspective/stylesheet/stylesheet.css
 ```
+
+---
+
+## 4. HMI Primitives
+
+Device Tile, Device Symbol, Status Chip, Alarm Mark, Value Readout, Status Indicator and Instrument Bubble share one set of colours with Side Nav, Breadcrumb and the `fg-hmi-card` classes.
+
+### A. Colours
+Set any of these in `stylesheet.css` or a custom theme, on `:root` or on any container. A value set on a container applies to everything inside it.
+
+| Role | Variable | When not set |
+|---|---|---|
+| Text, outlines, filled chips | `--hmi-graphic-text` | `--forge-text` |
+| Secondary text | `--hmi-graphic-lineProcess` | `--neutral-70`, then `--forge-text-muted` |
+| Tile and chip background | `--hmi-surface-raised` | `--forge-surface-elevated` |
+| Card background | `--hmi-surface-panel` | `--forge-surface` |
+| Thin border | `--hmi-border-subtle` | `--forge-border` |
+| Running, open | `--hmi-device-running` | `--neutral-80`, then `#3B3B39` |
+| Stopped, closed | `--hmi-device-stopped` | `--neutral-10`, then `#FFFFFF` |
+| Transitioning | `--hmi-device-transitioning` | `--neutral-50`, then `#9A9A9A` |
+| Out of service | `--hmi-device-outOfService` | `--neutral-40`, then `#B0B0B0` |
+| Static equipment | `--hmi-graphic-vesselFill` | `--neutral-30`, then `#CFCFCF` |
+| Alarm P1, P2, P3, P4 | `--hmi-alarm-p1` to `--hmi-alarm-p4` | `#D50000`, `#FF7A00`, `#FFD600`, `#B400B4` |
+| Diagnostic alarm | `--hmi-alarm-diagnostic` | `#5DA9E9` |
+| Text on P1 and P4 | `--hmi-on-alarm-light` | `#FFFFFF` |
+| Text on P2, P3 and diagnostic | `--hmi-on-alarm-dark` | `#1D1D1D` |
+| Bypassed | `--hmi-badge-bypass` | `#B400B4` in light, `#F590F5` in dark |
+| Forced, maintenance | `--hmi-badge-forced`, `--hmi-mode-maintenance` | the bypassed colour |
+| Bad, stale, uncertain quality | `--hmi-quality-bad`, `--hmi-quality-stale`, `--hmi-quality-uncertain` | `--forge-text-muted` |
+
+The alarm colours do not follow `--error`, `--warning` or `--info`, because in the stock themes some of those are too hard to read as an alarm mark.
+
+### B. Palettes
+Put one of these in `style.classes` of a view or container. Everything inside follows, Side Nav and Breadcrumb included.
+
+| Class | What it sets |
+|---|---|
+| `fg-hmi-colour-safe` | Colours that hold up better with colour-vision deficiency: P1 `#C05400`, P2 `#E69F00`, P3 `#F0E442`, P4 `#0072B2`, diagnostic `#56B4E9`, bypassed `#0072B2` in light and `#56B4E9` in dark |
+| `fg-hmi-high-contrast` | Black on white for bright surroundings, whatever the Ignition theme. Alarm colours stay the same |
+
+P1 in `fg-hmi-colour-safe` is orange-brown, not red. Tell operators before you turn it on. Priority is also shown by shape and number in every palette.
+
+### C. Device Tile box sizes
+There is no size prop. The drawing scales to the component's box, and the tile is always in the centre of it. These boxes give the four usual tile sizes, in pixels:
+
+| `readout` | 40 px tile | 48 px tile | 56 px tile | 64 px tile |
+|---|---|---|---|---|
+| `below`, `above` | 134 × 107 | 160 × 128 | 187 × 150 | 214 × 171 |
+| `left`, `right` | 187 × 60 | 224 × 72 | 262 × 84 | 299 × 96 |
+| `none` | 134 × 60 | 160 × 72 | 187 × 84 | 214 × 96 |
+
+- **On pipes:** draw the pipe to the centre of the box. The box is larger than the tile, to keep room for chips, the alarm mark and the readout. That empty margin lets clicks through, so a box may lie over pipes and other boxes.
+- **In a flex container:** set `basis` and a height. Like every Forge component, a tile with neither fills its row, and in a wrapping row it comes out too large and cut off.
+
+### D. Alarm priority
+`priority` takes `p1` to `p4`, `critical`, `high`, `medium`, `low` and `diagnostic`. Empty means no alarm.
+
+A bare number shows as `?`, because Ignition counts up to 4 = Critical while P1 is the most important. Map Ignition's number in the binding:
+
+```
+if({view.custom.alarmActive},
+   case({view.custom.alarmPriority}, 4, "critical", 3, "high", 2, "medium", 1, "low", 0, "diagnostic", "?"),
+   "")
+```
+
+The last `"?"` keeps an alarm on screen when its priority cannot be read.
+
+### E. Quality
+`quality` takes `good`, `bad`, `stale` and `uncertain`, or Ignition's own quality text:
+
+| Text | Shows as |
+|---|---|
+| Not set, `Good`, `Good_*` | good |
+| `Bad_Stale` | stale |
+| Other `Bad*`, and `Error*` | bad |
+| `Uncertain*`, null, a number or anything else | uncertain |
+
+A diagnostic message after the name, as in `Bad_NotFound("...")`, is ignored.

@@ -4,14 +4,34 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Ignition](https://img.shields.io/badge/Ignition-8.3%2B-orange.svg)](https://inductiveautomation.com/)
 
-Open-source (MIT) industrial UI component suite (**29 components**) + auto-loaded zero-preflight **`fg-*` utility CSS & shadcn style kit** for **Ignition 8.3 Perspective**—featuring an upgraded virtualized Data Grid (Excel-style column filters with live counts, responsive `+N` column auto-collapse with key/value detail rows, zero-dependency Excel `.xlsx`/CSV/PDF exports, pinned columns, footer summaries & selection-gated row actions), workspace primitives (**User Profile** card/chip/drawer, **Stat Card**, **Segmented Control**, **Asset Breadcrumb**), a dual-mode **Side Navigation** bar (sticky collapsible rail + ISA-95/ISA-101 equipment hierarchy drilldown with ISA-18.2 alarm rollups, env switcher & built-in user profile popover), IEC 61131-3 / ISA-88 SFC monitoring, a full shadcn/Radix overlay pack, Apache ECharts 6, MapLibre GL, CodeMirror 6, Tailwind v4 / SCSS tooling, and idiomatic typed Python Gateway delegates.
+Open-source (MIT) industrial UI component suite (**36 components**) + auto-loaded zero-preflight **`fg-*` utility CSS & shadcn style kit** for **Ignition 8.3 Perspective**—featuring an upgraded virtualized Data Grid (Excel-style column filters with live counts, responsive `+N` column auto-collapse with key/value detail rows, zero-dependency Excel `.xlsx`/CSV/PDF exports, pinned columns, footer summaries & selection-gated row actions), workspace primitives (**User Profile** card/chip/drawer, **Stat Card**, **Segmented Control**, **Asset Breadcrumb**), a dual-mode **Side Navigation** bar (sticky collapsible rail + ISA-95/ISA-101 equipment hierarchy drilldown with ISA-18.2 alarm rollups, env switcher & built-in user profile popover), **HMI primitives** for P&ID-style screens (device tiles and symbols, mode and status chips, alarm marks, readouts, instrument bubbles), IEC 61131-3 / ISA-88 SFC monitoring, a full shadcn/Radix overlay pack, Apache ECharts 6, MapLibre GL, CodeMirror 6, Tailwind v4 / SCSS tooling, and idiomatic typed Python Gateway delegates.
 
 ## Quick Start
 
-1. Download the signed **`Forge-UI-Kit-Ignition83-0.6.0.modl`** from [GitHub Releases](https://github.com/Crucible-Software/forge-ui-kit/releases/latest) and install it via **Gateway → Config → Modules → Install or Upgrade a Module** (accept the **Crucible Software** self-signed module certificate on first install—no `ignition.conf` edits or `allowunsignedmodules` flag required).
+1. Download the signed **`Forge-UI-Kit-Ignition83-0.7.0.modl`** from [GitHub Releases](https://github.com/Crucible-Software/forge-ui-kit/releases/latest) and install it via **Gateway → Config → Modules → Install or Upgrade a Module** (accept the **Crucible Software** self-signed module certificate on first install—no `ignition.conf` edits or `allowunsignedmodules` flag required).
    - Signing certificate: `CN=Crucible Software, O=Crucible Software, C=US` (RSA-4096 / SHA-256)
    - SHA-256 fingerprint: `00:06:16:67:C9:B5:46:5F:EE:23:67:1E:4A:80:06:E1:39:A4:72:F6:FF:48:27:DE:38:1A:67:2C:69:85:84:E1`
-2. *(Optional)* Download **`forge-ui-showcase-project.zip`** from the same release and import it via **Gateway → Config → Projects → Import** to explore all 29 components + live `fg-*` utility CSS across `/`, `/v2`, `/v3`, `/sidenav`, and `/v6`.
+2. *(Optional)* Download **`forge-ui-showcase-project.zip`** from the same release and import it via **Gateway → Config → Projects → Import** to explore all 36 components + live `fg-*` utility CSS across `/`, `/v2`, `/v3`, `/sidenav`, `/v6`, and `/hmi`.
+
+---
+
+## What's New in v0.7
+
+Seven HMI primitives in their own **Forge HMI** palette category. They are the parts that go on a process screen: device symbols, chips, alarm marks and readouts. The screen itself, with its pipes and layout, stays in your Perspective views. See them all on `/hmi` in the showcase project, and read [HMI primitives](docs/theming-and-styles.md#4-hmi-primitives) for colours, palettes and box sizes.
+
+**Changed: the alarm colours in Side Nav and Breadcrumb.** P1, P3 and diagnostic marks used to take the Ignition theme's `--error`, `--warning` and `--info`. With the stock themes some of those were hard to read, and P3 turned brown. The marks now have fixed colours in every theme:
+
+| Priority | Variable | Before | Now |
+|---|---|---|---|
+| P1 | `--hmi-alarm-p1` | `--error`, then `#D50000` | `#D50000` |
+| P2 | `--hmi-alarm-p2` | `#FF7A00` | unchanged |
+| P3 | `--hmi-alarm-p3` | `--warning`, then `#FFD600` | `#FFD600` |
+| P4 | `--hmi-alarm-p4` | `#B400B4` | unchanged |
+| Diagnostic | `--hmi-alarm-diagnostic` | `--info`, then `#5DA9E9` | `#5DA9E9` |
+
+A project that sets `--hmi-alarm-*` sees no change. To keep the old colours, set them yourself, for example `--hmi-alarm-p1: var(--error)`.
+
+When the operating system asks for reduced motion, an unacknowledged mark now stands still with a ring around it, so it can still be told from an acknowledged one.
 
 ---
 
@@ -132,6 +152,18 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 | **ECharts 6** | `forge.ui.echarts` | Apache `echarts` v6 | Canvas/SVG rendering, `theme: "auto"` Perspective sync, flat event payloads, ResizeObserver |
 | **Map** | `forge.ui.map` | `maplibre-gl` | WebGL 2D/3D map, GeoJSON layers, interactive markers with **embedded Perspective View popups** |
 
+### HMI Primitives (palette category **Forge HMI**)
+
+| Component | Type ID | Library | Highlights |
+|---|---|---|---|
+| **Device Tile** | `forge.ui.device-tile` | Custom React | Symbol, chips, alarm mark and readout in one drawing that scales to its box. The tile stays in the centre of the box whatever its live values, so pipes drawn to it stay connected. `readout` goes `below`, `above`, `left`, `right` or `none`, and `variant: "line"` drops the tile surface. `interactive` adds `onClick`, by mouse or keyboard |
+| **Device Symbol** | `forge.ui.device-symbol` | Custom React | 14 symbols. With a state: `pump`, `motor`, `valve`, `controlValve`, `rotaryValve`, `agitator`, `conveyor`, `hammerMill`. Static: `reliefValve`, `agitatedVessel`, `column`, `condenser`, `scale`, `silo`. Quarter-turn `rotation`. A state it cannot read shows as unknown, never as stopped |
+| **Status Chip** | `forge.ui.status-chip` | Custom React | Command source (`program`, `operator`, `maintenance`, `override`, `hand`), mode (`auto`, `manual`, `cascade`) and condition (`interlocked`, `bypassed`, `forced`, `outOfService`, `faulted`), as a `short` tag or a `long` pill |
+| **Alarm Mark** | `forge.ui.alarm-mark` | Custom React | Shape, number and colour for each priority, with `unackActive`, `ackActive`, `unackCleared`, `shelved` and `suppressed` states and an optional note. A priority it cannot read shows as `?`, never as nothing |
+| **Value Readout** | `forge.ui.value-readout` | Custom React | Label, value and unit, with `good`, `bad`, `stale` and `uncertain` quality, and a fill in the alarm colour for a limit |
+| **Status Indicator** | `forge.ui.status-indicator` | Custom React | Small state dot that differs by shape, not only by colour, with a label |
+| **Instrument Bubble** | `forge.ui.instrument-bubble` | Custom React | Instrument circle with letters and number, with the shared-display square as an option. `interactive` adds `onClick` |
+
 ### shadcn / Radix Overlays, Menus, Containers & Inputs (Zero-Preflight)
 
 | Component | Type ID | Library | Highlights |
@@ -163,11 +195,11 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 
 ## Ignition Themes, Style Classes & `stylesheet.css`
 
-All 29 components and all `fg-*` utilities are built to plug directly into Ignition Perspective's native styling architecture with **zero CSS reset (no Tailwind Preflight)**—full details in [docs/theming-and-styles.md](docs/theming-and-styles.md):
+All 36 components and all `fg-*` utilities are built to plug directly into Ignition Perspective's native styling architecture with **zero CSS reset (no Tailwind Preflight)**—full details in [docs/theming-and-styles.md](docs/theming-and-styles.md):
 
-- **Ignition Themes (`light`, `dark`, `light-cool`, `dark-warm`, or custom Gateway themes):** Every `--forge-*` token and `.psc-fg-*` utility maps directly onto Perspective's native CSS variables (`--containerRoot`, `--neutral-10..90`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`) plus `color-mix()` tints—so toggling `session.props.theme` flips all 29 components, badges, alerts, and cards seamlessly in both light and dark modes. `forge.ui.side-nav`, `forge.ui.breadcrumb`, and `forge.ui.user-profile` also cascade from ISA-101 `--hmi-*` custom properties when present. Canvas/editor components (**ECharts 6**, **CodeMirror 6**) watch `<html data-theme>` via `MutationObserver` when `theme: "auto"` to flip palettes automatically.
+- **Ignition Themes (`light`, `dark`, `light-cool`, `dark-warm`, or custom Gateway themes):** Every `--forge-*` token and `.psc-fg-*` utility maps directly onto Perspective's native CSS variables (`--containerRoot`, `--neutral-10..90`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`) plus `color-mix()` tints—so toggling `session.props.theme` flips all 36 components, badges, alerts, and cards seamlessly in both light and dark modes. `forge.ui.side-nav`, `forge.ui.breadcrumb`, and `forge.ui.user-profile` also cascade from ISA-101 `--hmi-*` custom properties when present. Canvas/editor components (**ECharts 6**, **CodeMirror 6**) follow the Ignition theme when `theme: "auto"`, including a theme change during a session.
 - **Designer Style Classes & Inline `props.style`:** Every Forge component applies Perspective's `emit(...)` to its root element, so built-in Designer Style Classes (`Styles/`), inline `props.style`, and `fg-*` utility classes mix freely (e.g. `style.classes: "Plant/HeaderPanel fg-p-4 fg-gap-3"`). Native `.ia_*` components are never modified.
-- **Perspective Advanced Stylesheet (`stylesheet.css`):** Because `stylesheet.css` loads *after* module CSS in the cascade, you can globally re-skin all 29 components in a few lines by overriding `--forge-*` tokens on `:root` or `[data-theme="dark"]`:
+- **Perspective Advanced Stylesheet (`stylesheet.css`):** Because `stylesheet.css` loads *after* module CSS in the cascade, you can globally re-skin all 36 components in a few lines by overriding `--forge-*` tokens on `:root` or `[data-theme="dark"]`:
   ```css
   :root {
     --forge-radius: 4px;
@@ -183,6 +215,7 @@ Forge styles never emit a global CSS reset (no Tailwind Preflight), so native Ig
 The module automatically serves `/res/forge-ui/forge-ui-utilities.css` (deduplicated once per session) targeting **both `.psc-fg-*` (Perspective's automatic `style.classes` prefix) and `.fg-*`**. Drop classes straight into any native Perspective component's `style.classes`:
 - **Layout & Spacing:** `fg-flex`, `fg-flex-col`, `fg-grid-cols-3`, `fg-items-center`, `fg-justify-between`, `fg-gap-1..6`, `fg-p-0..6`, `fg-px-2..4`, `fg-py-1..3`
 - **shadcn Kit for Native Perspective Components:** `fg-card`, `fg-card-hover`, `fg-badge`, `fg-badge-primary/success/warning/danger`, `fg-btn`, `fg-btn-primary/destructive/ghost`, `fg-alert`, `fg-alert-info/success/warning/danger`, `fg-divider`, `fg-skeleton`
+- **HMI Cards & Palettes:** `fg-hmi-card`, `fg-hmi-card-raised`, `fg-hmi-card-alarm-p1..p4` (used together with one of the two cards), `fg-hmi-colour-safe`, `fg-hmi-high-contrast`
 - **Typography:** `fg-text-xs..2xl`, `fg-font-medium/semibold/bold/mono`, `fg-tabular-nums`, `fg-uppercase`, `fg-text-muted/accent/success/warning/danger`
 
 To also use `fg-*` classes on Views that contain *zero* Forge components, add one line to your project's `stylesheet.css`:
@@ -296,13 +329,13 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (45 Vitest specs)
+# 1. Web typecheck + unit tests (230 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip
 cd .. && ./gradlew test zipModule && make showcase-zip
 
-# 3. Live Ignition 8.3 Docker gateway + Playwright E2E showcase (all 29 components + fg-* CSS)
+# 3. Live Ignition 8.3 Docker gateway + Playwright E2E showcase (all 36 components + fg-* CSS)
 make e2e
 ```
 
