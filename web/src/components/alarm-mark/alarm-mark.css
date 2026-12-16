@@ -13,3 +13,7 @@
   white-space: nowrap;
   color: var(--forge-hmi-text);
 }
+
+.forge-hmi-alarm > span:first-child {
+  display: flex;
+}

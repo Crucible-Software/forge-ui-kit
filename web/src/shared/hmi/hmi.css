@@ -28,8 +28,8 @@
   justify-content: center;
   flex: 0 0 auto;
   box-sizing: border-box;
-  height: 1.334em;
-  padding: 0 0.34em;
+  height: 1.4em;
+  padding: 0 0.26em;
   border: 1px solid var(--chip-ink);
   border-radius: 0.2em;
   background: var(--forge-hmi-paper);
@@ -56,7 +56,7 @@
 
 .forge-hmi-chip[data-look="band"] {
   --chip-ink: var(--forge-hmi-maintenance);
-  padding-left: 0.64em;
+  padding-left: 0.56em;
   box-shadow: inset 0.3em 0 0 var(--chip-ink);
 }
 

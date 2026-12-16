@@ -502,4 +502,64 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
+
+  test('renders HMI primitives on /hmi', async ({ page }) => {
+    const pageErrors: string[] = []
+    const consoleErrors: string[] = []
+
+    page.on('pageerror', (err) => pageErrors.push(err.message))
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !msg.text().includes('favicon.ico')) {
+        consoleErrors.push(msg.text())
+      }
+    })
+
+    await page.goto('/data/perspective/client/forge-ui-showcase/hmi', { waitUntil: 'domcontentloaded' })
+
+    const tiles = page.getByTestId('forge-device-tile')
+    await expect(tiles.first()).toBeVisible({ timeout: 30_000 })
+
+    // the tile is centred in its box whatever its live data, and never collapses in a flex container
+    for (const g of await tiles.evaluateAll((els) => els.map((el) => {
+      const b = el.getBoundingClientRect(), t = el.querySelector('[data-part="tile"]')!.getBoundingClientRect()
+      const row = el.parentElement!.getBoundingClientRect()
+      return { dx: b.x + b.width / 2 - t.x - t.width / 2, dy: b.y + b.height / 2 - t.y - t.height / 2, edge: t.width, over: b.bottom - row.bottom }
+    }))) {
+      expect(Math.abs(g.dx)).toBeLessThan(0.6); expect(Math.abs(g.dy)).toBeLessThan(0.6); expect(g.edge).toBeGreaterThan(20)
+      expect(g.over, 'a tile runs out of its container').toBeLessThan(0.6)
+    }
+    // the widest three chips stay inside the box
+    const wide = tiles.filter({ hasText: 'P-109' })   // chips: maintenance, override, program
+    const [box, chips] = [(await wide.boundingBox())!, (await wide.locator('[data-part="chips"]').boundingBox())!]
+    expect(chips.x + chips.width).toBeLessThanOrEqual(box.x + box.width + 0.5)
+
+    // a readout beside the tile has room for an ordinary value and unit
+    for (const tag of ['P-111', 'P-112']) {
+      const cut = await tiles.filter({ hasText: tag }).locator('.forge-hmi-tile-value').evaluate((e) => e.scrollWidth > e.clientWidth)
+      expect(cut, `${tag} value is cut off`).toBe(false)
+    }
+    // the alarm mark lines up with its note
+    const [mark, note] = await Promise.all(
+      ['.forge-sidenav-alarm-svg', '.forge-hmi-alarm-note'].map((s) => page.getByTestId('forge-alarm-mark').first().locator(s).boundingBox()),
+    )
+    expect(Math.abs(mark!.y + mark!.height / 2 - note!.y - note!.height / 2)).toBeLessThan(1)
+
+    // clicking the tile reports it, clicking the empty margin does not
+    const pump = tiles.filter({ hasText: 'P-101' })
+    await pump.locator('[data-part="tile"]').click()
+    await expect(page.getByText('Last click: P-101 running')).toBeVisible()
+    const pb = (await pump.boundingBox())!
+    expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-testid="forge-device-tile"]'), [pb.x + 3, pb.y + 3] as const)).toBe(false)
+
+    // palettes apply by scope, and a live theme change reaches the bypass colour
+    const fill = (scope: string) => page.locator(`${scope} .forge-sidenav-alarm-wrap[data-priority="p1"] polygon`).first().evaluate((e) => getComputedStyle(e).fill)
+    expect(await fill('.psc-fg-hmi-colour-safe')).toBe('rgb(192, 84, 0)')
+    expect(await fill('.psc-fg-hmi-high-contrast')).toBe('rgb(213, 0, 0)')
+    const bypass = page.getByTestId('forge-status-chip').filter({ hasText: /^BYP$/ }).first().locator('.forge-hmi-chip')
+    await expect(bypass).toHaveCSS('background-color', 'rgb(180, 0, 180)')
+    await page.getByTestId('forge-seg-dark').click()
+    await expect(bypass).toHaveCSS('background-color', 'rgb(245, 144, 245)')
+
+    expect(pageErrors).toEqual([]); expect(consoleErrors).toEqual([])
+  })
 })

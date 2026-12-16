@@ -12,7 +12,7 @@
 
 .forge-hmi-tile[data-readout="left"],
 .forge-hmi-tile[data-readout="right"] {
-  contain-intrinsic-size: 192px 72px;
+  contain-intrinsic-size: 224px 72px;
 }
 
 .forge-hmi-tile[data-readout="none"] {
@@ -28,8 +28,8 @@
 
 .forge-hmi-stage[data-readout="left"],
 .forge-hmi-stage[data-readout="right"] {
-  --u: min(100cqw / 192, 100cqh / 72);
-  width: calc(var(--u) * 192);
+  --u: min(100cqw / 224, 100cqh / 72);
+  width: calc(var(--u) * 224);
   height: calc(var(--u) * 72);
 }
 
@@ -125,7 +125,7 @@
   left: calc(50% - var(--u) * 28);
   display: flex;
   gap: calc(var(--u) * 2);
-  font-size: calc(var(--u) * 9);
+  font-size: calc(var(--u) * 8.5);
 }
 
 .forge-hmi-tile-readout {
@@ -157,7 +157,7 @@
 .forge-hmi-stage[data-readout="right"] .forge-hmi-tile-readout {
   top: 0;
   bottom: 0;
-  width: calc(var(--u) * 58);
+  width: calc(var(--u) * 74);
   align-items: center;
 }
 

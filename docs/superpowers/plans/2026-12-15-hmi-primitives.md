@@ -536,10 +536,10 @@ it('marks shared display and selection, and shortens long text but not its label
 | `readout` | Stage (u) | Box for 40 px | 48 px | 56 px | 64 px |
 |---|---|---|---|---|---|
 | `below`, `above` | 160 × 128 | 134 × 107 | 160 × 128 | 187 × 150 | 214 × 171 |
-| `left`, `right` | 192 × 72 | 160 × 60 | 192 × 72 | 224 × 84 | 256 × 96 |
+| `left`, `right` | 224 × 72 | 187 × 60 | 224 × 72 | 262 × 84 | 299 × 96 |
 | `none` | 160 × 72 | 134 × 60 | 160 × 72 | 187 × 84 | 214 × 96 |
 
-The tile is 48u at the stage centre and the symbol 33.6u at the tile centre. The mark is 18u, centred on the top-right corner. Chips are 12u high with a 9u font and 2u gaps, centred on the bottom edge and starting 4u left of the tile. The alarm frame is 3u. The readout plate is at most 30u high, starts 8u below or above the tile or 12u beside it, and is at most 160u or 58u wide.
+The tile is 48u at the stage centre and the symbol 33.6u at the tile centre. The mark is 18u, centred on the top-right corner. Chips are 12u high with an 8.5u font and 2u gaps, centred on the bottom edge and starting 4u left of the tile. The alarm frame is 3u. The readout plate is at most 30u high, starts 8u below or above the tile or 12u beside it, and is at most 160u or 74u wide.
 
 - [ ] **Step 1: Write the failing tests**
 

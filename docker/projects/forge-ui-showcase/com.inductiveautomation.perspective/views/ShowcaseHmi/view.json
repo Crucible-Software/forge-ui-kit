@@ -1,0 +1,4911 @@
+{
+  "custom": {
+    "lastClick": ""
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 2400,
+      "width": 1280
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "20px",
+        "gap": "16px",
+        "overflow": "auto"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "TopBar"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "gap": "16px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Header"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Forge UI Kit — HMI Primitives",
+              "style": {
+                "fontSize": "20px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "forge.ui.segmented",
+            "meta": {
+              "name": "ThemeSwitch"
+            },
+            "position": {
+              "basis": "180px",
+              "shrink": 0
+            },
+            "props": {
+              "value": "light",
+              "size": "sm",
+              "options": [
+                {
+                  "value": "light",
+                  "label": "Light"
+                },
+                {
+                  "value": "dark",
+                  "label": "Dark"
+                }
+              ]
+            },
+            "events": {
+              "component": {
+                "onChange": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.session.props.theme = event['value']"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "LastClick"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "fontSize": "12px"
+              }
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.lastClick"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Tiles"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label31"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Device Tile: states, chips, alarms and readouts",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex16"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile5"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-101",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "interactive": true,
+                  "style": {
+                    "height": "128px"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onClick": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tself.view.custom.lastClick = 'Last click: %s %s' % (event['tag'], event['state'])"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile6"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "stopped",
+                  "tag": "P-102",
+                  "value": 0,
+                  "unit": "rpm",
+                  "chips": [
+                    "operator",
+                    "manual"
+                  ],
+                  "interactive": true,
+                  "selected": true,
+                  "style": {
+                    "height": "128px"
+                  }
+                },
+                "events": {
+                  "component": {
+                    "onClick": {
+                      "type": "script",
+                      "scope": "G",
+                      "config": {
+                        "script": "\tself.view.custom.lastClick = 'Last click: %s %s' % (event['tag'], event['state'])"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile7"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": null,
+                  "tag": "P-103",
+                  "value": null,
+                  "chips": [
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile8"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "open",
+                  "tag": "XV-201",
+                  "value": "Open",
+                  "chips": [
+                    "operator",
+                    "interlocked",
+                    "auto",
+                    "forced"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile9"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "open",
+                  "tag": "XV-202",
+                  "value": "Open",
+                  "rotation": 90,
+                  "alarm": {
+                    "priority": 4,
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile10"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-109",
+                  "value": 12,
+                  "unit": "rpm",
+                  "chips": [
+                    "maintenance",
+                    "override",
+                    "program"
+                  ],
+                  "alarm": {
+                    "priority": "p1",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile11"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "closed",
+                  "tag": "XV-203 with a long name",
+                  "value": "Closed",
+                  "alarm": {
+                    "priority": "p3",
+                    "state": "unackCleared"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile12"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "tag": "FV-204",
+                  "value": 63,
+                  "unit": "%",
+                  "quality": "Bad_Stale",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile13"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "tag": "FV-205",
+                  "value": 63,
+                  "unit": "%",
+                  "quality": "bad",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile14"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "tag": "FV-206",
+                  "value": 63,
+                  "unit": "%",
+                  "quality": "uncertain",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile15"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "notASymbol",
+                  "state": "running",
+                  "tag": "XX-207",
+                  "value": "?",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex23"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile17"
+                },
+                "position": {
+                  "basis": "224px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-111",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "readout": "right",
+                  "chips": [
+                    "operator"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "72px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile18"
+                },
+                "position": {
+                  "basis": "224px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-112",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "readout": "left",
+                  "chips": [
+                    "operator"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "72px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile19"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-113",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "readout": "above",
+                  "chips": [
+                    "operator"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile20"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-114",
+                  "readout": "none",
+                  "chips": [
+                    "operator"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "72px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile21"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-115",
+                  "variant": "line",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "operator"
+                  ],
+                  "alarm": {
+                    "priority": "p1",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile22"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "closed",
+                  "tag": "XV-116",
+                  "variant": "line",
+                  "value": "Closed",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex28"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile24"
+                },
+                "position": {
+                  "basis": "134px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "running",
+                  "tag": "40 px",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "107px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile25"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "running",
+                  "tag": "48 px",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile26"
+                },
+                "position": {
+                  "basis": "187px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "running",
+                  "tag": "56 px",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "150px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile27"
+                },
+                "position": {
+                  "basis": "214px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "running",
+                  "tag": "64 px",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "171px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "AutoSizedRow"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "center"
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "AutoSized"
+                },
+                "position": {
+                  "basis": "auto",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "Auto size",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "PaletteDefault"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label40"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "The same tiles in the theme's own colours",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex39"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile33"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-301",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile34"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "closed",
+                  "tag": "XV-302",
+                  "value": "Closed",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p1",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile35"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "tag": "FV-303",
+                  "value": 63,
+                  "unit": "%",
+                  "chips": [
+                    "bypassed"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile36"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "transitioning",
+                  "tag": "M-304",
+                  "value": "Starting",
+                  "chips": [
+                    "maintenance",
+                    "forced"
+                  ],
+                  "alarm": {
+                    "priority": "p3",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile37"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "agitator",
+                  "state": "outOfService",
+                  "tag": "AG-305",
+                  "value": "Off",
+                  "chips": [
+                    "outOfService"
+                  ],
+                  "alarm": {
+                    "priority": "p4",
+                    "state": "shelved"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile38"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "conveyor",
+                  "state": "stopped",
+                  "tag": "CV-306",
+                  "value": 0,
+                  "unit": "rpm",
+                  "chips": [
+                    "faulted"
+                  ],
+                  "alarm": {
+                    "priority": "diagnostic",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "PaletteColourSafe"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-colour-safe fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label49"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "fg-hmi-colour-safe",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex48"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile42"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-401",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile43"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "closed",
+                  "tag": "XV-402",
+                  "value": "Closed",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p1",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile44"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "tag": "FV-403",
+                  "value": 63,
+                  "unit": "%",
+                  "chips": [
+                    "bypassed"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile45"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "transitioning",
+                  "tag": "M-404",
+                  "value": "Starting",
+                  "chips": [
+                    "maintenance",
+                    "forced"
+                  ],
+                  "alarm": {
+                    "priority": "p3",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile46"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "agitator",
+                  "state": "outOfService",
+                  "tag": "AG-405",
+                  "value": "Off",
+                  "chips": [
+                    "outOfService"
+                  ],
+                  "alarm": {
+                    "priority": "p4",
+                    "state": "shelved"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile47"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "conveyor",
+                  "state": "stopped",
+                  "tag": "CV-406",
+                  "value": 0,
+                  "unit": "rpm",
+                  "chips": [
+                    "faulted"
+                  ],
+                  "alarm": {
+                    "priority": "diagnostic",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "PaletteHighContrast"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-high-contrast fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label58"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "fg-hmi-high-contrast",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex57"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile51"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "pump",
+                  "state": "running",
+                  "tag": "P-501",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile52"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "valve",
+                  "state": "closed",
+                  "tag": "XV-502",
+                  "value": "Closed",
+                  "chips": [
+                    "operator",
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p1",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile53"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "tag": "FV-503",
+                  "value": 63,
+                  "unit": "%",
+                  "chips": [
+                    "bypassed"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile54"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "motor",
+                  "state": "transitioning",
+                  "tag": "M-504",
+                  "value": "Starting",
+                  "chips": [
+                    "maintenance",
+                    "forced"
+                  ],
+                  "alarm": {
+                    "priority": "p3",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile55"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "agitator",
+                  "state": "outOfService",
+                  "tag": "AG-505",
+                  "value": "Off",
+                  "chips": [
+                    "outOfService"
+                  ],
+                  "alarm": {
+                    "priority": "p4",
+                    "state": "shelved"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "DeviceTile56"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "conveyor",
+                  "state": "stopped",
+                  "tag": "CV-506",
+                  "value": 0,
+                  "unit": "rpm",
+                  "chips": [
+                    "faulted"
+                  ],
+                  "alarm": {
+                    "priority": "diagnostic",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Symbols"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label144"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Device Symbol: running, stopped, transitioning, out of service, unknown. Static equipment has one fill.",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex143"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "flex-start",
+              "style": {
+                "gap": "48px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Flex116"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "alignItems": "flex-start",
+                  "style": {
+                    "gap": "8px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex66"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label60"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "pump",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol61"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol62"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol63"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol64"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol65"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "pump",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex73"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label67"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "motor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol68"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol69"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol70"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol71"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol72"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "motor",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex80"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label74"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "valve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol75"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol76"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol77"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol78"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol79"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "valve",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex87"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label81"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "controlValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol82"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol83"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol84"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol85"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol86"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex94"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label88"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "rotaryValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol89"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol90"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol91"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol92"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol93"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rotaryValve",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex101"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label95"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "agitator",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol96"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol97"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol98"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol99"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol100"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitator",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex108"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label102"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "conveyor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol103"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol104"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol105"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol106"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol107"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "conveyor",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex115"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label109"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "hammerMill",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol110"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "hammerMill",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol111"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "hammerMill",
+                          "state": "stopped",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol112"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "hammerMill",
+                          "state": "transitioning",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol113"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "hammerMill",
+                          "state": "outOfService",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol114"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "hammerMill",
+                          "state": "unknown",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Flex135"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "alignItems": "flex-start",
+                  "style": {
+                    "gap": "8px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex119"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label117"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "reliefValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol118"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "reliefValve",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex122"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label120"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "agitatedVessel",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol121"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "agitatedVessel",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex125"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label123"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "column",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol124"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "column",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex128"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label126"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "condenser",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol127"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "condenser",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex131"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label129"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "scale",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol130"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "scale",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex134"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label132"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "silo",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol133"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "silo",
+                          "state": "running",
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Flex142"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "alignItems": "flex-start",
+                  "style": {
+                    "gap": "12px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Flex141"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "wrap": "wrap",
+                      "alignContent": "flex-start",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "18px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Label136"
+                        },
+                        "position": {
+                          "basis": "110px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "rotation",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol137"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "open",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol138"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "open",
+                          "rotation": 90,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol139"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "open",
+                          "rotation": 180,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "DeviceSymbol140"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "controlValve",
+                          "state": "open",
+                          "rotation": 270,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Chips"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label174"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Status Chip: short and long",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex159"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "8px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip146"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "program",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip147"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "operator",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip148"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "maintenance",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip149"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "override",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip150"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "hand",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip151"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "auto",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip152"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "manual",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip153"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "cascade",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip154"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "interlocked",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip155"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "bypassed",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip156"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "forced",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip157"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "outOfService",
+                  "format": "short",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip158"
+                },
+                "position": {
+                  "basis": "52px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "faulted",
+                  "format": "short",
+                  "priority": "p2",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex173"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "8px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip160"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "program",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip161"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "operator",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip162"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "maintenance",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip163"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "override",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip164"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "hand",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip165"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "auto",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip166"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "manual",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip167"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "cascade",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip168"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "interlocked",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip169"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "bypassed",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip170"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "forced",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip171"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "outOfService",
+                  "format": "long",
+                  "priority": "",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-chip",
+                "meta": {
+                  "name": "StatusChip172"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "kind": "faulted",
+                  "format": "long",
+                  "priority": "p2",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Alarms"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label212"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Alarm Mark: active, acknowledged, cleared, shelved, suppressed. The last row has an unreadable priority.",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex181"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark176"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p1",
+                  "state": "unackActive",
+                  "note": "unackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark177"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p1",
+                  "state": "ackActive",
+                  "note": "ackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark178"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p1",
+                  "state": "unackCleared",
+                  "note": "unackCleared",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark179"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p1",
+                  "state": "shelved",
+                  "note": "shelved",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark180"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p1",
+                  "state": "suppressed",
+                  "note": "suppressed",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex187"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark182"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p2",
+                  "state": "unackActive",
+                  "note": "unackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark183"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p2",
+                  "state": "ackActive",
+                  "note": "ackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark184"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p2",
+                  "state": "unackCleared",
+                  "note": "unackCleared",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark185"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p2",
+                  "state": "shelved",
+                  "note": "shelved",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark186"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p2",
+                  "state": "suppressed",
+                  "note": "suppressed",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex193"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark188"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p3",
+                  "state": "unackActive",
+                  "note": "unackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark189"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p3",
+                  "state": "ackActive",
+                  "note": "ackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark190"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p3",
+                  "state": "unackCleared",
+                  "note": "unackCleared",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark191"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p3",
+                  "state": "shelved",
+                  "note": "shelved",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark192"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p3",
+                  "state": "suppressed",
+                  "note": "suppressed",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex199"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark194"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p4",
+                  "state": "unackActive",
+                  "note": "unackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark195"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p4",
+                  "state": "ackActive",
+                  "note": "ackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark196"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p4",
+                  "state": "unackCleared",
+                  "note": "unackCleared",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark197"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p4",
+                  "state": "shelved",
+                  "note": "shelved",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark198"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "p4",
+                  "state": "suppressed",
+                  "note": "suppressed",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex205"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark200"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "diagnostic",
+                  "state": "unackActive",
+                  "note": "unackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark201"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "diagnostic",
+                  "state": "ackActive",
+                  "note": "ackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark202"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "diagnostic",
+                  "state": "unackCleared",
+                  "note": "unackCleared",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark203"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "diagnostic",
+                  "state": "shelved",
+                  "note": "shelved",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark204"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": "diagnostic",
+                  "state": "suppressed",
+                  "note": "suppressed",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex211"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark206"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": 4,
+                  "state": "unackActive",
+                  "note": "unackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark207"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": 4,
+                  "state": "ackActive",
+                  "note": "ackActive",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark208"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": 4,
+                  "state": "unackCleared",
+                  "note": "unackCleared",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark209"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": 4,
+                  "state": "shelved",
+                  "note": "shelved",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.alarm-mark",
+                "meta": {
+                  "name": "AlarmMark210"
+                },
+                "position": {
+                  "basis": "150px",
+                  "shrink": 0
+                },
+                "props": {
+                  "priority": 4,
+                  "state": "suppressed",
+                  "note": "suppressed",
+                  "style": {
+                    "height": "28px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Values"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "Label238"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Value Readout, Status Indicator and Instrument Bubble",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex225"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout214"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "good",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "quality": "good",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout215"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "bad",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "quality": "bad",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout216"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "stale",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "quality": "stale",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout217"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "uncertain",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "quality": "uncertain",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout218"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "limit p1",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "limitPriority": "p1",
+                  "quality": "good",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout219"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "limit p2",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "limitPriority": "p2",
+                  "quality": "good",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout220"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "limit p3",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "limitPriority": "p3",
+                  "quality": "good",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout221"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "limit p4",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "limitPriority": "p4",
+                  "quality": "stale",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout222"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "limit diagnostic",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "limitPriority": "diagnostic",
+                  "quality": "good",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout223"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "limit 4",
+                  "value": 42.5,
+                  "unit": "rpm",
+                  "limitPriority": 4,
+                  "quality": "good",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.value-readout",
+                "meta": {
+                  "name": "ValueReadout224"
+                },
+                "position": {
+                  "basis": "110px",
+                  "shrink": 0
+                },
+                "props": {
+                  "label": "null",
+                  "value": null,
+                  "unit": "rpm",
+                  "style": {
+                    "height": "52px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex232"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.status-indicator",
+                "meta": {
+                  "name": "StatusIndicator226"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "state": "running",
+                  "label": "running",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-indicator",
+                "meta": {
+                  "name": "StatusIndicator227"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "state": "stopped",
+                  "label": "stopped",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-indicator",
+                "meta": {
+                  "name": "StatusIndicator228"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "state": "transitioning",
+                  "label": "transitioning",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-indicator",
+                "meta": {
+                  "name": "StatusIndicator229"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "state": "outOfService",
+                  "label": "outOfService",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-indicator",
+                "meta": {
+                  "name": "StatusIndicator230"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "state": "interlocked",
+                  "label": "interlocked",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.status-indicator",
+                "meta": {
+                  "name": "StatusIndicator231"
+                },
+                "position": {
+                  "basis": "130px",
+                  "shrink": 0
+                },
+                "props": {
+                  "state": "unknown",
+                  "label": "unknown",
+                  "style": {
+                    "height": "24px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Flex237"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "18px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.instrument-bubble",
+                "meta": {
+                  "name": "InstrumentBubble233"
+                },
+                "position": {
+                  "basis": "56px",
+                  "shrink": 0
+                },
+                "props": {
+                  "letters": "TI",
+                  "number": "101",
+                  "style": {
+                    "height": "56px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.instrument-bubble",
+                "meta": {
+                  "name": "InstrumentBubble234"
+                },
+                "position": {
+                  "basis": "56px",
+                  "shrink": 0
+                },
+                "props": {
+                  "letters": "FIC",
+                  "number": "102",
+                  "sharedDisplay": true,
+                  "style": {
+                    "height": "56px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.instrument-bubble",
+                "meta": {
+                  "name": "InstrumentBubble235"
+                },
+                "position": {
+                  "basis": "56px",
+                  "shrink": 0
+                },
+                "props": {
+                  "letters": "PDIT",
+                  "number": "103",
+                  "selected": true,
+                  "style": {
+                    "height": "56px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.instrument-bubble",
+                "meta": {
+                  "name": "InstrumentBubble236"
+                },
+                "position": {
+                  "basis": "56px",
+                  "shrink": 0
+                },
+                "props": {
+                  "letters": "LSHH",
+                  "number": "10412",
+                  "style": {
+                    "height": "56px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
+          "name": "Cards"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "wrap": "wrap",
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "gap": "12px"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Card0"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px",
+                "padding": "12px",
+                "classes": "fg-hmi-card"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label240"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "fg-hmi-card",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Card1"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px",
+                "padding": "12px",
+                "classes": "fg-hmi-card-raised"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label242"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "fg-hmi-card-raised",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Card2"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px",
+                "padding": "12px",
+                "classes": "fg-hmi-card fg-hmi-card-alarm-p1"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label244"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "fg-hmi-card-alarm-p1",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Card3"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px",
+                "padding": "12px",
+                "classes": "fg-hmi-card fg-hmi-card-alarm-p2"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label246"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "fg-hmi-card-alarm-p2",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Card4"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px",
+                "padding": "12px",
+                "classes": "fg-hmi-card fg-hmi-card-alarm-p3"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label248"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "fg-hmi-card-alarm-p3",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Card5"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px",
+                "padding": "12px",
+                "classes": "fg-hmi-card fg-hmi-card-alarm-p4"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Label250"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "fg-hmi-card-alarm-p4",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

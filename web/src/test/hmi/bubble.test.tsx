@@ -1,5 +1,5 @@
 import React from 'react'
-import { fireEvent, render } from '@testing-library/react'
+import { cleanup, fireEvent, render } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { createMockPerspectiveProps } from '@/test/mockPerspective'
 import { InstrumentBubbleComponent, InstrumentBubbleProps } from '@/components/instrument-bubble/InstrumentBubble'
@@ -29,4 +29,14 @@ it('marks shared display and selection, and shortens long text but not its label
   expect(el).toHaveAttribute('data-selected', 'true')
   expect(el).toHaveTextContent('ABCDE…')
   expect(el).toHaveAttribute('aria-label', 'ABCDEFGH-101, shared display')
+})
+it('draws the selected ring inside the box without moving the bubble', () => {
+  const circle = (el: HTMLElement) => el.querySelector('circle:not([data-part])')!.outerHTML
+  const plain = bubble().el
+  expect(plain.querySelector('[data-part="ring"]')).toBeNull()
+  const before = circle(plain)
+  cleanup()
+  const selected = bubble({ selected: true }).el
+  expect(selected.querySelector('[data-part="ring"]')).not.toBeNull()
+  expect(circle(selected)).toBe(before)
 })

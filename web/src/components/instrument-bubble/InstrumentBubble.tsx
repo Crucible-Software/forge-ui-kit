@@ -29,7 +29,7 @@ const MAX_CHARS = 6
 /** Shrinks longer text to stay inside the circle, and cuts what still does not fit. */
 function BubbleText({ y, text }: { y: number; text: string }) {
   return (
-    <text x="24" y={y} fontSize={text.length > 4 ? 9 : 13}>
+    <text x="24" y={y} fontSize={text.length > 4 ? 7.5 : text.length > 3 ? 10 : 12}>
       {text.length > MAX_CHARS ? `${text.slice(0, MAX_CHARS - 1)}…` : text}
     </text>
   )
@@ -48,9 +48,10 @@ export function InstrumentBubbleComponent({ props, emit, componentEvents }: Comp
       data-testid="forge-instrument-bubble"
     >
       <svg viewBox="0 0 48 48" className="forge-hmi-bubble-mark" aria-hidden="true">
-        {sharedDisplay && <rect data-part="shared" x="3" y="3" width="42" height="42" />}
-        <circle cx="24" cy="24" r="21" />
-        {sharedDisplay && <path data-part="shared" d="M3 24H45" />}
+        {selected && <rect data-part="ring" x="1.5" y="1.5" width="45" height="45" rx="4" />}
+        {sharedDisplay && <rect data-part="shared" x="5" y="5" width="38" height="38" />}
+        <circle cx="24" cy="24" r="19" />
+        {sharedDisplay && <path data-part="shared" d="M5 24H43" />}
         <BubbleText y={20} text={letters} />
         <BubbleText y={37} text={number} />
       </svg>
