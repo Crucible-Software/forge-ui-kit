@@ -49,7 +49,7 @@ const scrollTo = (page, title, ms) =>
 
 try {
   // Screenshots, one per section
-  const stills = await open({ deviceScaleFactor: 2 })
+  const stills = await open({ deviceScaleFactor: 2, viewport: { width: 1280, height: 1400 } })
   const shoot = async (title, name) =>
     card(stills.page, title).screenshot({ path: resolve(mediaDir, `showcase-hmi-${name}.png`), animations: 'disabled' })
   await shoot('Device Tile: states', 'tiles')
