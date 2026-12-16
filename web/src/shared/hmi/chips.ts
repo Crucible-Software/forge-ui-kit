@@ -3,10 +3,10 @@ import { oneOf } from './oneOf'
 /** An outline is normal automatic control. A filled chip has taken over or is blocking. */
 export type ChipLook = 'outline' | 'filled' | 'band' | 'reservedFilled' | 'reservedOutline' | 'dashed' | 'alarm'
 
-/** Short tags have at most three letters, so that three of them fit on a tile. */
+/** Short tags have at most three letters, so that three of them fit on a tile, and no two are one letter apart. */
 const TABLE = {
   program: { short: 'PRG', long: 'PROGRAM', name: 'Program', look: 'outline' },
-  operator: { short: 'OPR', long: 'OPERATOR', name: 'Operator', look: 'filled' },
+  operator: { short: 'OP', long: 'OPERATOR', name: 'Operator', look: 'filled' },
   maintenance: { short: 'MNT', long: 'MAINTENANCE', name: 'Maintenance', look: 'band' },
   override: { short: 'OVR', long: 'OVERRIDE', name: 'Override', look: 'filled' },
   hand: { short: 'HND', long: 'HAND', name: 'Hand', look: 'filled' },

@@ -72,12 +72,12 @@ Any value a component does not recognise, including null, draws as `unknown`. It
 
 ### Chips
 
-One rule: **an outline means normal automatic control; a filled chip means something has taken over or is blocking (call).** The reserved colour marks conditions where the normal protections or values are not in force, plus maintenance. Short text has at most three letters, so that three chips fit on a tile.
+One rule: **an outline means normal automatic control; a filled chip means something has taken over or is blocking (call).** The reserved colour marks conditions where the normal protections or values are not in force, plus maintenance. Short text has at most three letters, so that three chips fit on a tile, and no two are one letter apart.
 
 | Group | `kind` | Short | Long | Look |
 |---|---|---|---|---|
 | Command source | `program` | PRG | PROGRAM | Outline |
-| | `operator` | OPR | OPERATOR | Filled |
+| | `operator` | OP | OPERATOR | Filled |
 | | `maintenance` | MNT | MAINTENANCE | Reserved colour: left band and text |
 | | `override` | OVR | OVERRIDE | Filled |
 | | `hand` | HND | HAND | Filled |
@@ -106,7 +106,7 @@ Command source and mode are separate groups and can appear together. `short` is 
    ┌───────────┐◆2   alarm mark on the top-right corner
    │   ▶─◀     │     symbol at 70% of the tile edge
    │           │
-[OPR][ILK]─────┘     chips from the bottom-left corner, centred when wider than the tile
+[OP][ILK]──────┘     chips from the bottom-left corner, centred when wider than the tile
     XV-201           readout: tag over value
      Open
 ```

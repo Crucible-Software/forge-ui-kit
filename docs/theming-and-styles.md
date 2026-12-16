@@ -257,7 +257,7 @@ Device Tile shows short chips. Status Chip shows either, by `format`. Every kind
 | Command source | Mode | Condition |
 |---|---|---|
 | `program` PRG | `auto` A | `interlocked` ILK |
-| `operator` OPR | `manual` M | `bypassed` BYP |
+| `operator` OP | `manual` M | `bypassed` BYP |
 | `maintenance` MNT | `cascade` C | `forced` FRC |
 | `override` OVR | | `outOfService` OOS |
 | `hand` HND | | `faulted` FLT |
