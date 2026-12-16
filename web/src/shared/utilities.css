@@ -259,3 +259,110 @@
   background-size: 200% 100%;
   animation: forge-shimmer 1.5s infinite linear;
 }
+
+/* ===== HMI Primitives: colour roles, palettes and cards =====
+ * Public `--hmi-*` variables win, then Ignition theme variables, then a literal.
+ * The roles are declared on each component root, never on :root, so that a palette
+ * class on any container above a component takes effect.
+ */
+.forge-hmi,
+.forge-sidenav-alarm-wrap,
+.psc-fg-hmi-card, .fg-hmi-card,
+.psc-fg-hmi-card-raised, .fg-hmi-card-raised,
+.psc-fg-hmi-card-alarm-p1, .fg-hmi-card-alarm-p1,
+.psc-fg-hmi-card-alarm-p2, .fg-hmi-card-alarm-p2,
+.psc-fg-hmi-card-alarm-p3, .fg-hmi-card-alarm-p3,
+.psc-fg-hmi-card-alarm-p4, .fg-hmi-card-alarm-p4 {
+  --forge-hmi-text: var(--hmi-graphic-text, var(--forge-text, var(--neutral-90, #0f172a)));
+  --forge-hmi-text2: var(--hmi-graphic-lineProcess, var(--neutral-70, var(--forge-text-muted, #475569)));
+  --forge-hmi-paper: var(--hmi-surface-raised, var(--forge-surface-elevated, var(--neutral-10, #ffffff)));
+  --forge-hmi-panel: var(--hmi-surface-panel, var(--forge-surface, var(--neutral-20, #f8fafc)));
+  --forge-hmi-border: var(--hmi-border-subtle, var(--forge-border, var(--border, var(--neutral-40, #cbd5e1))));
+
+  --forge-hmi-running: var(--hmi-device-running, var(--neutral-80, #3B3B39));
+  --forge-hmi-stopped: var(--hmi-device-stopped, var(--neutral-10, #FFFFFF));
+  --forge-hmi-transitioning: var(--hmi-device-transitioning, var(--neutral-50, #9A9A9A));
+  --forge-hmi-out-of-service: var(--hmi-device-outOfService, var(--neutral-40, #B0B0B0));
+  --forge-hmi-static: var(--hmi-graphic-vesselFill, var(--neutral-30, #CFCFCF));
+
+  --forge-hmi-alarm-p1: var(--hmi-alarm-p1, #D50000);
+  --forge-hmi-alarm-p2: var(--hmi-alarm-p2, #FF7A00);
+  --forge-hmi-alarm-p3: var(--hmi-alarm-p3, #FFD600);
+  --forge-hmi-alarm-p4: var(--hmi-alarm-p4, #B400B4);
+  --forge-hmi-alarm-diagnostic: var(--hmi-alarm-diagnostic, #5DA9E9);
+  --forge-hmi-alarm-unknown: var(--forge-hmi-text);
+  --forge-hmi-alarm-inactive: #9A9A9A;
+  --forge-hmi-on-alarm-light: var(--hmi-on-alarm-light, var(--kit-on-alarm-light, #FFFFFF));
+  --forge-hmi-on-alarm-dark: var(--hmi-on-alarm-dark, var(--kit-on-alarm-dark, #1D1D1D));
+
+  --forge-hmi-bypass: var(--hmi-badge-bypass, var(--forge-hmi-bypass-light, #B400B4));
+  --forge-hmi-forced: var(--hmi-badge-forced, var(--forge-hmi-bypass));
+  --forge-hmi-maintenance: var(--hmi-mode-maintenance, var(--forge-hmi-bypass));
+
+  --forge-hmi-quality-bad: var(--hmi-quality-bad, var(--forge-text-muted, var(--neutral-60, #64748b)));
+  --forge-hmi-quality-stale: var(--hmi-quality-stale, var(--forge-text-muted, var(--neutral-60, #64748b)));
+  --forge-hmi-quality-uncertain: var(--hmi-quality-uncertain, var(--forge-text-muted, var(--neutral-60, #64748b)));
+  --forge-hmi-hatch-line: color-mix(in srgb, var(--forge-hmi-quality-stale) 20%, var(--forge-hmi-paper));
+}
+
+/* Component roots carry the Ignition theme mode, for the colours that need a lighter step on dark paper. */
+.forge-hmi[data-mode="dark"] {
+  --forge-hmi-bypass: var(--hmi-badge-bypass, var(--forge-hmi-bypass-dark, #F590F5));
+}
+
+/* Opt-in palettes. Put one on any view or container. `initial` clears a project's own
+ * bypass colour, so that the light and dark pair below applies. */
+.psc-fg-hmi-colour-safe, .fg-hmi-colour-safe {
+  --hmi-alarm-p1: #C05400;
+  --hmi-alarm-p2: #E69F00;
+  --hmi-alarm-p3: #F0E442;
+  --hmi-alarm-p4: #0072B2;
+  --hmi-alarm-diagnostic: #56B4E9;
+  --hmi-badge-bypass: initial;
+  --forge-hmi-bypass-light: #0072B2;
+  --forge-hmi-bypass-dark: #56B4E9;
+}
+
+/* A light palette for bright surroundings, whatever the Ignition theme. */
+.psc-fg-hmi-high-contrast, .fg-hmi-high-contrast {
+  --hmi-graphic-text: #000000;
+  --hmi-graphic-lineProcess: #1A1A1A;
+  --hmi-graphic-vesselFill: #CFCFCF;
+  --hmi-surface-raised: #FFFFFF;
+  --hmi-surface-panel: #FFFFFF;
+  --hmi-surface-inset: #EAEAEA;
+  --hmi-border-subtle: #5A5A5A;
+  --hmi-border-panel: #5A5A5A;
+  --hmi-chrome-bg: #FFFFFF;
+  --hmi-chrome-fg: #000000;
+  --hmi-device-running: #1A1A1A;
+  --hmi-device-stopped: #FFFFFF;
+  --hmi-device-transitioning: #8C8C8C;
+  --hmi-device-outOfService: #C8C8C8;
+  --hmi-badge-bypass: #B400B4;
+  --hmi-quality-bad: #1A1A1A;
+  --hmi-quality-stale: #1A1A1A;
+  --hmi-quality-uncertain: #1A1A1A;
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.psc-fg-hmi-card, .fg-hmi-card,
+.psc-fg-hmi-card-raised, .fg-hmi-card-raised {
+  box-sizing: border-box;
+  border: 1px solid var(--forge-hmi-border);
+  border-radius: 8px;
+  background: var(--forge-hmi-panel);
+  color: var(--forge-hmi-text);
+}
+
+.psc-fg-hmi-card-raised, .fg-hmi-card-raised {
+  background: var(--forge-hmi-paper);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* Used together with one of the two cards above. */
+.psc-fg-hmi-card-alarm-p1, .fg-hmi-card-alarm-p1 { border: 3px solid var(--forge-hmi-alarm-p1); }
+.psc-fg-hmi-card-alarm-p2, .fg-hmi-card-alarm-p2 { border: 3px solid var(--forge-hmi-alarm-p2); }
+.psc-fg-hmi-card-alarm-p3, .fg-hmi-card-alarm-p3 { border: 3px solid var(--forge-hmi-alarm-p3); }
+.psc-fg-hmi-card-alarm-p4, .fg-hmi-card-alarm-p4 { border: 3px solid var(--forge-hmi-alarm-p4); }
