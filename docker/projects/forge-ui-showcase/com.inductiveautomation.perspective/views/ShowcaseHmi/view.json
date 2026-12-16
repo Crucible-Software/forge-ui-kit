@@ -860,6 +860,270 @@
       {
         "type": "ia.container.flex",
         "meta": {
+          "name": "BulkHandling"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "style": {
+            "gap": "10px",
+            "padding": "14px",
+            "classes": "fg-hmi-card"
+          }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": {
+              "name": "BulkTitle"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "Device Tile: bulk and grain handling",
+              "style": {
+                "fontSize": "15px",
+                "fontWeight": "700"
+              }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "BulkRow"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "wrap": "wrap",
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "style": {
+                "gap": "12px"
+              }
+            },
+            "children": [
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym234"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "bucketElevator",
+                  "state": "running",
+                  "tag": "BE-601",
+                  "value": 120,
+                  "unit": "t/h",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym235"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "screwConveyor",
+                  "state": "running",
+                  "tag": "SC-602",
+                  "value": 45,
+                  "unit": "t/h",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym236"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "dragConveyor",
+                  "state": "stopped",
+                  "tag": "DC-603",
+                  "value": 0,
+                  "unit": "t/h",
+                  "chips": [
+                    "interlocked"
+                  ],
+                  "alarm": {
+                    "priority": "p2",
+                    "state": "unackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym237"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "slideGate",
+                  "state": "open",
+                  "tag": "SG-604",
+                  "value": "Open",
+                  "chips": [
+                    "operator",
+                    "manual"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym238"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "diverter",
+                  "state": "transitioning",
+                  "tag": "DV-605",
+                  "value": "Moving",
+                  "chips": [
+                    "program"
+                  ],
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym239"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "dryer",
+                  "state": "running",
+                  "tag": "DR-606",
+                  "value": 82.5,
+                  "unit": "°C",
+                  "chips": [
+                    "program",
+                    "auto"
+                  ],
+                  "alarm": {
+                    "priority": "p3",
+                    "state": "ackActive"
+                  },
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym240"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "dustCollector",
+                  "state": "running",
+                  "tag": "DU-607",
+                  "value": 1.2,
+                  "unit": "kPa",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym241"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "grainBin",
+                  "state": "running",
+                  "tag": "GB-608",
+                  "value": 71,
+                  "unit": "%",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-tile",
+                "meta": {
+                  "name": "Sym242"
+                },
+                "position": {
+                  "basis": "160px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "truckScale",
+                  "state": "running",
+                  "tag": "TS-609",
+                  "value": 38.2,
+                  "unit": "t",
+                  "style": {
+                    "height": "128px"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": {
           "name": "PaletteDefault"
         },
         "position": {
@@ -1536,32 +1800,30 @@
           {
             "type": "ia.container.flex",
             "meta": {
-              "name": "Flex147"
+              "name": "Sym172"
             },
             "position": {
               "shrink": 0
             },
             "props": {
               "direction": "row",
-              "wrap": "wrap",
-              "alignContent": "flex-start",
               "alignItems": "flex-start",
               "style": {
-                "gap": "48px"
-              }
+                "gap": "36px"
+              },
+              "wrap": "wrap"
             },
             "children": [
               {
                 "type": "ia.container.flex",
                 "meta": {
-                  "name": "Flex120"
+                  "name": "Sym57"
                 },
                 "position": {
                   "shrink": 0
                 },
                 "props": {
                   "direction": "column",
-                  "alignItems": "flex-start",
                   "style": {
                     "gap": "8px"
                   }
@@ -1570,28 +1832,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex70"
+                      "name": "Sym7"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label64"
+                          "name": "Sym1"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -1604,7 +1864,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol65"
+                          "name": "Sym2"
                         },
                         "position": {
                           "basis": "40px",
@@ -1613,6 +1873,7 @@
                         "props": {
                           "symbol": "pump",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1621,7 +1882,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol66"
+                          "name": "Sym3"
                         },
                         "position": {
                           "basis": "40px",
@@ -1630,6 +1891,7 @@
                         "props": {
                           "symbol": "pump",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1638,7 +1900,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol67"
+                          "name": "Sym4"
                         },
                         "position": {
                           "basis": "40px",
@@ -1647,6 +1909,7 @@
                         "props": {
                           "symbol": "pump",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1655,7 +1918,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol68"
+                          "name": "Sym5"
                         },
                         "position": {
                           "basis": "40px",
@@ -1664,6 +1927,7 @@
                         "props": {
                           "symbol": "pump",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1672,7 +1936,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol69"
+                          "name": "Sym6"
                         },
                         "position": {
                           "basis": "40px",
@@ -1681,6 +1945,7 @@
                         "props": {
                           "symbol": "pump",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1691,28 +1956,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex77"
+                      "name": "Sym14"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label71"
+                          "name": "Sym8"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -1725,7 +1988,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol72"
+                          "name": "Sym9"
                         },
                         "position": {
                           "basis": "40px",
@@ -1734,6 +1997,7 @@
                         "props": {
                           "symbol": "motor",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1742,7 +2006,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol73"
+                          "name": "Sym10"
                         },
                         "position": {
                           "basis": "40px",
@@ -1751,6 +2015,7 @@
                         "props": {
                           "symbol": "motor",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1759,7 +2024,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol74"
+                          "name": "Sym11"
                         },
                         "position": {
                           "basis": "40px",
@@ -1768,6 +2033,7 @@
                         "props": {
                           "symbol": "motor",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1776,7 +2042,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol75"
+                          "name": "Sym12"
                         },
                         "position": {
                           "basis": "40px",
@@ -1785,6 +2051,7 @@
                         "props": {
                           "symbol": "motor",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1793,7 +2060,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol76"
+                          "name": "Sym13"
                         },
                         "position": {
                           "basis": "40px",
@@ -1802,6 +2069,7 @@
                         "props": {
                           "symbol": "motor",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1812,28 +2080,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex84"
+                      "name": "Sym21"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label78"
+                          "name": "Sym15"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -1846,7 +2112,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol79"
+                          "name": "Sym16"
                         },
                         "position": {
                           "basis": "40px",
@@ -1855,6 +2121,7 @@
                         "props": {
                           "symbol": "valve",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1863,7 +2130,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol80"
+                          "name": "Sym17"
                         },
                         "position": {
                           "basis": "40px",
@@ -1872,6 +2139,7 @@
                         "props": {
                           "symbol": "valve",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1880,7 +2148,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol81"
+                          "name": "Sym18"
                         },
                         "position": {
                           "basis": "40px",
@@ -1889,6 +2157,7 @@
                         "props": {
                           "symbol": "valve",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1897,7 +2166,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol82"
+                          "name": "Sym19"
                         },
                         "position": {
                           "basis": "40px",
@@ -1906,6 +2175,7 @@
                         "props": {
                           "symbol": "valve",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1914,7 +2184,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol83"
+                          "name": "Sym20"
                         },
                         "position": {
                           "basis": "40px",
@@ -1923,6 +2193,7 @@
                         "props": {
                           "symbol": "valve",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1933,28 +2204,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex91"
+                      "name": "Sym28"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label85"
+                          "name": "Sym22"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -1967,7 +2236,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol86"
+                          "name": "Sym23"
                         },
                         "position": {
                           "basis": "40px",
@@ -1976,6 +2245,7 @@
                         "props": {
                           "symbol": "controlValve",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -1984,7 +2254,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol87"
+                          "name": "Sym24"
                         },
                         "position": {
                           "basis": "40px",
@@ -1993,6 +2263,7 @@
                         "props": {
                           "symbol": "controlValve",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2001,7 +2272,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol88"
+                          "name": "Sym25"
                         },
                         "position": {
                           "basis": "40px",
@@ -2010,6 +2281,7 @@
                         "props": {
                           "symbol": "controlValve",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2018,7 +2290,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol89"
+                          "name": "Sym26"
                         },
                         "position": {
                           "basis": "40px",
@@ -2027,6 +2299,7 @@
                         "props": {
                           "symbol": "controlValve",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2035,7 +2308,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol90"
+                          "name": "Sym27"
                         },
                         "position": {
                           "basis": "40px",
@@ -2044,6 +2317,7 @@
                         "props": {
                           "symbol": "controlValve",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2054,28 +2328,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex98"
+                      "name": "Sym35"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label92"
+                          "name": "Sym29"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -2088,7 +2360,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol93"
+                          "name": "Sym30"
                         },
                         "position": {
                           "basis": "40px",
@@ -2097,6 +2369,7 @@
                         "props": {
                           "symbol": "rotaryValve",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2105,7 +2378,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol94"
+                          "name": "Sym31"
                         },
                         "position": {
                           "basis": "40px",
@@ -2114,6 +2387,7 @@
                         "props": {
                           "symbol": "rotaryValve",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2122,7 +2396,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol95"
+                          "name": "Sym32"
                         },
                         "position": {
                           "basis": "40px",
@@ -2131,6 +2405,7 @@
                         "props": {
                           "symbol": "rotaryValve",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2139,7 +2414,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol96"
+                          "name": "Sym33"
                         },
                         "position": {
                           "basis": "40px",
@@ -2148,6 +2423,7 @@
                         "props": {
                           "symbol": "rotaryValve",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2156,7 +2432,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol97"
+                          "name": "Sym34"
                         },
                         "position": {
                           "basis": "40px",
@@ -2165,6 +2441,7 @@
                         "props": {
                           "symbol": "rotaryValve",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2175,28 +2452,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex105"
+                      "name": "Sym42"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label99"
+                          "name": "Sym36"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -2209,7 +2484,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol100"
+                          "name": "Sym37"
                         },
                         "position": {
                           "basis": "40px",
@@ -2218,6 +2493,7 @@
                         "props": {
                           "symbol": "agitator",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2226,7 +2502,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol101"
+                          "name": "Sym38"
                         },
                         "position": {
                           "basis": "40px",
@@ -2235,6 +2511,7 @@
                         "props": {
                           "symbol": "agitator",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2243,7 +2520,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol102"
+                          "name": "Sym39"
                         },
                         "position": {
                           "basis": "40px",
@@ -2252,6 +2529,7 @@
                         "props": {
                           "symbol": "agitator",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2260,7 +2538,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol103"
+                          "name": "Sym40"
                         },
                         "position": {
                           "basis": "40px",
@@ -2269,6 +2547,7 @@
                         "props": {
                           "symbol": "agitator",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2277,7 +2556,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol104"
+                          "name": "Sym41"
                         },
                         "position": {
                           "basis": "40px",
@@ -2286,6 +2565,7 @@
                         "props": {
                           "symbol": "agitator",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2296,28 +2576,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex112"
+                      "name": "Sym49"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label106"
+                          "name": "Sym43"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -2330,7 +2608,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol107"
+                          "name": "Sym44"
                         },
                         "position": {
                           "basis": "40px",
@@ -2339,6 +2617,7 @@
                         "props": {
                           "symbol": "conveyor",
                           "state": "running",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2347,7 +2626,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol108"
+                          "name": "Sym45"
                         },
                         "position": {
                           "basis": "40px",
@@ -2356,6 +2635,7 @@
                         "props": {
                           "symbol": "conveyor",
                           "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2364,7 +2644,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol109"
+                          "name": "Sym46"
                         },
                         "position": {
                           "basis": "40px",
@@ -2373,6 +2653,7 @@
                         "props": {
                           "symbol": "conveyor",
                           "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2381,7 +2662,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol110"
+                          "name": "Sym47"
                         },
                         "position": {
                           "basis": "40px",
@@ -2390,6 +2671,7 @@
                         "props": {
                           "symbol": "conveyor",
                           "state": "outOfService",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2398,7 +2680,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol111"
+                          "name": "Sym48"
                         },
                         "position": {
                           "basis": "40px",
@@ -2407,6 +2689,7 @@
                         "props": {
                           "symbol": "conveyor",
                           "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2417,28 +2700,26 @@
                   {
                     "type": "ia.container.flex",
                     "meta": {
-                      "name": "Flex119"
+                      "name": "Sym56"
                     },
                     "position": {
                       "shrink": 0
                     },
                     "props": {
                       "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
                       "alignItems": "center",
                       "style": {
-                        "gap": "18px"
+                        "gap": "10px"
                       }
                     },
                     "children": [
                       {
                         "type": "ia.display.label",
                         "meta": {
-                          "name": "Label113"
+                          "name": "Sym50"
                         },
                         "position": {
-                          "basis": "110px",
+                          "basis": "96px",
                           "shrink": 0
                         },
                         "props": {
@@ -2451,7 +2732,7 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol114"
+                          "name": "Sym51"
                         },
                         "position": {
                           "basis": "40px",
@@ -2460,481 +2741,6 @@
                         "props": {
                           "symbol": "hammerMill",
                           "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol115"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "hammerMill",
-                          "state": "stopped",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol116"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "hammerMill",
-                          "state": "transitioning",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol117"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "hammerMill",
-                          "state": "outOfService",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol118"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "hammerMill",
-                          "state": "unknown",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "ia.container.flex",
-                "meta": {
-                  "name": "Flex139"
-                },
-                "position": {
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "column",
-                  "alignItems": "flex-start",
-                  "style": {
-                    "gap": "8px"
-                  }
-                },
-                "children": [
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex123"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label121"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "reliefValve",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol122"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "reliefValve",
-                          "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex126"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label124"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "agitatedVessel",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol125"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "agitatedVessel",
-                          "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex129"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label127"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "column",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol128"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "column",
-                          "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex132"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label130"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "condenser",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol131"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "condenser",
-                          "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex135"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label133"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "scale",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol134"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "scale",
-                          "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex138"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label136"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "silo",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol137"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "silo",
-                          "state": "running",
-                          "style": {
-                            "height": "40px"
-                          }
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "ia.container.flex",
-                "meta": {
-                  "name": "Flex146"
-                },
-                "position": {
-                  "shrink": 0
-                },
-                "props": {
-                  "direction": "column",
-                  "alignItems": "flex-start",
-                  "style": {
-                    "gap": "12px"
-                  }
-                },
-                "children": [
-                  {
-                    "type": "ia.container.flex",
-                    "meta": {
-                      "name": "Flex145"
-                    },
-                    "position": {
-                      "shrink": 0
-                    },
-                    "props": {
-                      "direction": "row",
-                      "wrap": "wrap",
-                      "alignContent": "flex-start",
-                      "alignItems": "center",
-                      "style": {
-                        "gap": "18px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "type": "ia.display.label",
-                        "meta": {
-                          "name": "Label140"
-                        },
-                        "position": {
-                          "basis": "110px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "text": "rotation",
-                          "style": {
-                            "fontSize": "12px"
-                          }
-                        }
-                      },
-                      {
-                        "type": "forge.ui.device-symbol",
-                        "meta": {
-                          "name": "DeviceSymbol141"
-                        },
-                        "position": {
-                          "basis": "40px",
-                          "shrink": 0
-                        },
-                        "props": {
-                          "symbol": "controlValve",
-                          "state": "open",
                           "rotation": 0,
                           "style": {
                             "height": "40px"
@@ -2944,16 +2750,16 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol142"
+                          "name": "Sym52"
                         },
                         "position": {
                           "basis": "40px",
                           "shrink": 0
                         },
                         "props": {
-                          "symbol": "controlValve",
-                          "state": "open",
-                          "rotation": 90,
+                          "symbol": "hammerMill",
+                          "state": "stopped",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2962,16 +2768,16 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol143"
+                          "name": "Sym53"
                         },
                         "position": {
                           "basis": "40px",
                           "shrink": 0
                         },
                         "props": {
-                          "symbol": "controlValve",
-                          "state": "open",
-                          "rotation": 180,
+                          "symbol": "hammerMill",
+                          "state": "transitioning",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2980,16 +2786,34 @@
                       {
                         "type": "forge.ui.device-symbol",
                         "meta": {
-                          "name": "DeviceSymbol144"
+                          "name": "Sym54"
                         },
                         "position": {
                           "basis": "40px",
                           "shrink": 0
                         },
                         "props": {
-                          "symbol": "controlValve",
-                          "state": "open",
-                          "rotation": 270,
+                          "symbol": "hammerMill",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym55"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "hammerMill",
+                          "state": "unknown",
+                          "rotation": 0,
                           "style": {
                             "height": "40px"
                           }
@@ -2998,6 +2822,3086 @@
                     ]
                   }
                 ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym114"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "gap": "8px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym64"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym58"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "fan",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym59"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym60"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym61"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym62"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym63"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "fan",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym71"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym65"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "compressor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym66"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym67"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym68"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym69"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym70"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "compressor",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym78"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym72"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "heater",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym73"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym74"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym75"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym76"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym77"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "heater",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym85"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym79"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "ballValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym80"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym81"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym82"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym83"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym84"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "ballValve",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym92"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym86"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "butterflyValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym87"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym88"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym89"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym90"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym91"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "butterflyValve",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym99"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym93"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "threeWayValve",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym94"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym95"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym96"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym97"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym98"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "threeWayValve",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym106"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym100"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "bucketElevator",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym101"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym102"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym103"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym104"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym105"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "bucketElevator",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym113"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym107"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "screwConveyor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym108"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym109"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym110"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym111"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym112"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screwConveyor",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym171"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "gap": "8px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym121"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym115"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "dragConveyor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym116"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym117"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym118"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym119"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym120"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dragConveyor",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym128"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym122"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "slideGate",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym123"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym124"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym125"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym126"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym127"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "slideGate",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym135"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym129"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "diverter",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym130"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym131"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym132"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym133"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym134"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "diverter",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym142"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym136"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "distributor",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym137"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym138"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym139"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym140"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym141"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "distributor",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym149"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym143"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "dryer",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym144"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dryer",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym145"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dryer",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym146"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dryer",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym147"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dryer",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym148"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dryer",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym156"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym150"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "screener",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym151"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym152"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym153"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym154"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym155"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "screener",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym163"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym157"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "rollerMill",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym158"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rollerMill",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym159"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rollerMill",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym160"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rollerMill",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym161"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rollerMill",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym162"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "rollerMill",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": {
+                      "name": "Sym170"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "direction": "row",
+                      "alignItems": "center",
+                      "style": {
+                        "gap": "10px"
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "ia.display.label",
+                        "meta": {
+                          "name": "Sym164"
+                        },
+                        "position": {
+                          "basis": "96px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "dustCollector",
+                          "style": {
+                            "fontSize": "12px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym165"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dustCollector",
+                          "state": "running",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym166"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dustCollector",
+                          "state": "stopped",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym167"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dustCollector",
+                          "state": "transitioning",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym168"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dustCollector",
+                          "state": "outOfService",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      },
+                      {
+                        "type": "forge.ui.device-symbol",
+                        "meta": {
+                          "name": "Sym169"
+                        },
+                        "position": {
+                          "basis": "40px",
+                          "shrink": 0
+                        },
+                        "props": {
+                          "symbol": "dustCollector",
+                          "state": "unknown",
+                          "rotation": 0,
+                          "style": {
+                            "height": "40px"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Sym227"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "alignItems": "center",
+              "style": {
+                "gap": "16px 36px"
+              },
+              "wrap": "wrap",
+              "alignContent": "flex-start"
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym175"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym173"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "reliefValve",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym174"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "reliefValve",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym178"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym176"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "agitatedVessel",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym177"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "agitatedVessel",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym181"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym179"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "column",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym180"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "column",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym184"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym182"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "condenser",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym183"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "condenser",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym187"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym185"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "scale",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym186"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "scale",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym190"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym188"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "silo",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym189"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "silo",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym193"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym191"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "checkValve",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym192"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "checkValve",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym196"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym194"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "tank",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym195"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "tank",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym199"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym197"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "vessel",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym198"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "vessel",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym202"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym200"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "heatExchanger",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym201"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "heatExchanger",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym205"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym203"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "filter",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym204"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "filter",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym208"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym206"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "cyclone",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym207"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "cyclone",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym211"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym209"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "grainBin",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym210"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "grainBin",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym214"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym212"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "hopper",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym213"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "hopper",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym217"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym215"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "receivingPit",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym216"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "receivingPit",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym220"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym218"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "truckScale",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym219"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "truckScale",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym223"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym221"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "truck",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym222"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "truck",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": {
+                  "name": "Sym226"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "row",
+                  "alignItems": "center",
+                  "style": {
+                    "gap": "10px"
+                  }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": {
+                      "name": "Sym224"
+                    },
+                    "position": {
+                      "basis": "96px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "railcar",
+                      "style": {
+                        "fontSize": "12px"
+                      }
+                    }
+                  },
+                  {
+                    "type": "forge.ui.device-symbol",
+                    "meta": {
+                      "name": "Sym225"
+                    },
+                    "position": {
+                      "basis": "40px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "symbol": "railcar",
+                      "state": "running",
+                      "rotation": 0,
+                      "style": {
+                        "height": "40px"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": {
+              "name": "Sym233"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "direction": "row",
+              "alignItems": "center",
+              "style": {
+                "gap": "10px"
+              }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": {
+                  "name": "Sym228"
+                },
+                "position": {
+                  "basis": "96px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "rotation",
+                  "style": {
+                    "fontSize": "12px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-symbol",
+                "meta": {
+                  "name": "Sym229"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "rotation": 0,
+                  "style": {
+                    "height": "40px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-symbol",
+                "meta": {
+                  "name": "Sym230"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "rotation": 90,
+                  "style": {
+                    "height": "40px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-symbol",
+                "meta": {
+                  "name": "Sym231"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "rotation": 180,
+                  "style": {
+                    "height": "40px"
+                  }
+                }
+              },
+              {
+                "type": "forge.ui.device-symbol",
+                "meta": {
+                  "name": "Sym232"
+                },
+                "position": {
+                  "basis": "40px",
+                  "shrink": 0
+                },
+                "props": {
+                  "symbol": "controlValve",
+                  "state": "open",
+                  "rotation": 270,
+                  "style": {
+                    "height": "40px"
+                  }
+                }
               }
             ]
           }

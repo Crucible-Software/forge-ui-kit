@@ -538,6 +538,14 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
       const cut = await tiles.filter({ hasText: tag }).locator('.forge-hmi-tile-value').evaluate((e) => e.scrollWidth > e.clientWidth)
       expect(cut, `${tag} value is cut off`).toBe(false)
     }
+    // every symbol is on the page and stays inside its 24 x 24 drawing
+    const drawings = await page.getByTestId('forge-device-symbol').evaluateAll((els) => els.map((el) => {
+      const b = el.querySelector<SVGGElement>('svg g')!.getBBox()
+      return { name: el.getAttribute('aria-label')!.split(',')[0], inside: b.x >= 0 && b.y >= 0 && b.x + b.width <= 24 && b.y + b.height <= 24 }
+    }))
+    expect(new Set(drawings.map((d) => d.name)).size).toBe(42)
+    expect(drawings.filter((d) => !d.inside)).toEqual([])
+
     // bad quality shows on the plate, also where there is no number to strike through
     const plate = (tag: string) => tiles.filter({ hasText: tag }).locator('.forge-hmi-plate').evaluate((e) => {
       const s = getComputedStyle(e)

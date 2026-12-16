@@ -1,7 +1,7 @@
 {
   "type": "object",
   "properties": {
-    "symbol": { "type": ["string", "null"], "enum": ["pump", "motor", "valve", "controlValve", "rotaryValve", "agitator", "conveyor", "hammerMill", "reliefValve", "agitatedVessel", "column", "condenser", "scale", "silo", null], "default": "pump" },
+    "symbol": { "type": ["string", "null"], "enum": ["pump", "motor", "valve", "controlValve", "rotaryValve", "agitator", "conveyor", "hammerMill", "reliefValve", "agitatedVessel", "column", "condenser", "scale", "silo", "fan", "compressor", "heater", "ballValve", "butterflyValve", "threeWayValve", "bucketElevator", "screwConveyor", "dragConveyor", "slideGate", "diverter", "distributor", "dryer", "screener", "rollerMill", "dustCollector", "checkValve", "tank", "vessel", "heatExchanger", "filter", "cyclone", "grainBin", "hopper", "receivingPit", "truckScale", "truck", "railcar", null], "default": "pump" },
     "state": { "type": ["string", "null"], "description": "Null or unrecognised shows as unknown.", "enum": ["running", "open", "stopped", "closed", "transitioning", "outOfService", "unknown", null], "default": "unknown" },
     "rotation": { "type": ["number", "null"], "enum": [0, 90, 180, 270, null], "default": 0 },
     "variant": { "type": "string", "enum": ["tile", "line"], "default": "tile" },

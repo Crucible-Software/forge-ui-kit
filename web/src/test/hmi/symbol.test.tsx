@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs'
+import { resolve } from 'path'
 import React from 'react'
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
@@ -15,9 +17,25 @@ import {
 } from '@/shared/hmi/symbols'
 import { DeviceSymbolComponent, DeviceSymbolProps } from '@/components/device-symbol/DeviceSymbol'
 
-it('has the 14 symbols, 8 of them devices', () => {
-  expect(Object.keys(SYMBOLS)).toHaveLength(14)
-  expect(Object.values(SYMBOLS).filter((s) => s.kind === 'device')).toHaveLength(8)
+const DEVICES = [
+  'pump', 'motor', 'valve', 'controlValve', 'rotaryValve', 'agitator', 'conveyor', 'hammerMill',
+  'fan', 'compressor', 'heater', 'ballValve', 'butterflyValve', 'threeWayValve',
+  'bucketElevator', 'screwConveyor', 'dragConveyor', 'slideGate', 'diverter', 'distributor',
+  'dryer', 'screener', 'rollerMill', 'dustCollector',
+]
+const STATIC = [
+  'reliefValve', 'agitatedVessel', 'column', 'condenser', 'scale', 'silo',
+  'checkValve', 'tank', 'vessel', 'heatExchanger', 'filter', 'cyclone',
+  'grainBin', 'hopper', 'receivingPit', 'truckScale', 'truck', 'railcar',
+]
+const keys = (kind: string) => Object.entries(SYMBOLS).filter(([, s]) => s.kind === kind).map(([key]) => key)
+it('has 24 symbols with a state and 18 static ones', () => {
+  expect(keys('device').sort()).toEqual([...DEVICES].sort())
+  expect(keys('static').sort()).toEqual([...STATIC].sort())
+})
+it.each(['device-symbol', 'device-tile'])('the %s schema offers every symbol in the Designer', (key) => {
+  const path = resolve(__dirname, `../../../../common/src/main/resources/schemas/components/forge.ui.${key}/props.json`)
+  expect(JSON.parse(readFileSync(path, 'utf8')).properties.symbol.enum).toEqual([...Object.keys(SYMBOLS), null])
 })
 it.each([['RUNNING ', 'running'], ['outofservice', 'outOfService'], ['Closed', 'closed'],
   [null, 'unknown'], [undefined, 'unknown'], ['', 'unknown'], [true, 'unknown'], [1, 'unknown'], [{}, 'unknown'], ['tripped', 'unknown']])(

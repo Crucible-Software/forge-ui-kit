@@ -17,7 +17,7 @@ Open-source (MIT) industrial UI component suite (**36 components**) + auto-loade
 
 ## What's New in v0.7
 
-Seven HMI primitives in their own **Forge HMI** palette category. They are the parts that go on a process screen: device symbols, chips, alarm marks and readouts. The screen itself, with its pipes and layout, stays in your Perspective views. See them all on `/hmi` in the showcase project, and read [HMI primitives](docs/theming-and-styles.md#4-hmi-primitives) for colours, palettes and box sizes.
+Seven HMI primitives in their own **Forge HMI** palette category. They are the parts that go on a process screen: device symbols (42, from pumps and valves to bucket elevators and grain bins), chips, alarm marks and readouts. The screen itself, with its pipes and layout, stays in your Perspective views. See them all on `/hmi` in the showcase project, and read [HMI primitives](docs/theming-and-styles.md#4-hmi-primitives) for colours, palettes and box sizes.
 
 **Changed: the alarm colours in Side Nav and Breadcrumb.** P1, P3 and diagnostic marks used to take the Ignition theme's `--error`, `--warning` and `--info`. With the stock themes some of those were hard to read, and P3 turned brown. The marks now have fixed colours in every theme:
 
@@ -159,7 +159,7 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 | Component | Type ID | Library | Highlights |
 |---|---|---|---|
 | **Device Tile** | `forge.ui.device-tile` | Custom React | Symbol, chips, alarm mark and readout in one drawing that scales to its box. The tile stays in the centre of the box whatever its live values, so pipes drawn to it stay connected. `readout` goes `below`, `above`, `left`, `right` or `none`, and `variant: "line"` drops the tile surface. `interactive` adds `onClick`, by mouse or keyboard |
-| **Device Symbol** | `forge.ui.device-symbol` | Custom React | 14 symbols. With a state: `pump`, `motor`, `valve`, `controlValve`, `rotaryValve`, `agitator`, `conveyor`, `hammerMill`. Static: `reliefValve`, `agitatedVessel`, `column`, `condenser`, `scale`, `silo`. Quarter-turn `rotation`. A state it cannot read shows as unknown, never as stopped |
+| **Device Symbol** | `forge.ui.device-symbol` | Custom React | 42 symbols for process and bulk or grain handling equipment, 24 of them with a state. [Full list](docs/theming-and-styles.md#f-symbols). Quarter-turn `rotation`. A state it cannot read shows as unknown, never as stopped |
 | **Status Chip** | `forge.ui.status-chip` | Custom React | Command source (`program`, `operator`, `maintenance`, `override`, `hand`), mode (`auto`, `manual`, `cascade`) and condition (`interlocked`, `bypassed`, `forced`, `outOfService`, `faulted`), as a `short` tag or a `long` pill |
 | **Alarm Mark** | `forge.ui.alarm-mark` | Custom React | Shape, number and colour for each priority, with `unackActive`, `ackActive`, `unackCleared`, `shelved` and `suppressed` states and an optional note. A priority it cannot read shows as `?`, never as nothing |
 | **Value Readout** | `forge.ui.value-readout` | Custom React | Label, value and unit, with `good`, `bad`, `stale` and `uncertain` quality, and a fill in the alarm colour for a limit |

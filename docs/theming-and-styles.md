@@ -202,3 +202,14 @@ The last `"?"` keeps an alarm on screen when its priority cannot be read.
 A diagnostic message after the name, as in `Bad_NotFound("...")`, is ignored.
 
 On a Device Tile, quality shows on the readout, so a tile with `readout: "none"` does not show it. There, bind `state` so that it is null when the signal is bad. The symbol then draws as unknown.
+
+### F. Symbols
+Device Tile and Device Symbol take these in `symbol`.
+
+| Group | With a state | Static |
+|---|---|---|
+| Rotating and process equipment | `pump`, `motor`, `fan`, `compressor`, `agitator`, `heater` | `tank`, `vessel`, `agitatedVessel`, `column`, `condenser`, `heatExchanger`, `filter`, `cyclone` |
+| Valves | `valve`, `controlValve`, `ballValve`, `butterflyValve`, `threeWayValve`, `rotaryValve` | `checkValve`, `reliefValve` |
+| Bulk and grain handling | `conveyor`, `dragConveyor`, `screwConveyor`, `bucketElevator`, `slideGate`, `diverter`, `distributor`, `hammerMill`, `rollerMill`, `screener`, `dryer`, `dustCollector` | `silo`, `grainBin`, `hopper`, `receivingPit`, `scale`, `truckScale`, `truck`, `railcar` |
+
+A static symbol has one neutral fill and ignores `state`. A `symbol` that is not in the table draws as a square with `?`.
