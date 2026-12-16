@@ -3,12 +3,13 @@ import { oneOf } from './oneOf'
 /** An outline is normal automatic control. A filled chip has taken over or is blocking. */
 export type ChipLook = 'outline' | 'filled' | 'band' | 'reservedFilled' | 'reservedOutline' | 'dashed' | 'alarm'
 
+/** Short tags have at most three letters, so that three of them fit on a tile. */
 const TABLE = {
-  program: { short: 'PROG', long: 'PROGRAM', name: 'Program', look: 'outline' },
-  operator: { short: 'OPER', long: 'OPERATOR', name: 'Operator', look: 'filled' },
-  maintenance: { short: 'MAINT', long: 'MAINTENANCE', name: 'Maintenance', look: 'band' },
-  override: { short: 'OVRD', long: 'OVERRIDE', name: 'Override', look: 'filled' },
-  hand: { short: 'HAND', long: 'HAND', name: 'Hand', look: 'filled' },
+  program: { short: 'PRG', long: 'PROGRAM', name: 'Program', look: 'outline' },
+  operator: { short: 'OPR', long: 'OPERATOR', name: 'Operator', look: 'filled' },
+  maintenance: { short: 'MNT', long: 'MAINTENANCE', name: 'Maintenance', look: 'band' },
+  override: { short: 'OVR', long: 'OVERRIDE', name: 'Override', look: 'filled' },
+  hand: { short: 'HND', long: 'HAND', name: 'Hand', look: 'filled' },
   auto: { short: 'A', long: 'AUTO', name: 'Auto', look: 'outline' },
   manual: { short: 'M', long: 'MANUAL', name: 'Manual', look: 'filled' },
   cascade: { short: 'C', long: 'CASCADE', name: 'Cascade', look: 'outline' },

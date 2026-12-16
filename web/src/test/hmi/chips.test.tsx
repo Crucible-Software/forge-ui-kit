@@ -7,11 +7,16 @@ import { StatusChipComponent, StatusChipProps } from '@/components/status-chip/S
 
 it('has the 13 kinds with the agreed text', () => {
   expect(Object.fromEntries(Object.entries(CHIPS).map(([k, c]) => [k, [c.short, c.long]]))).toEqual({
-    program: ['PROG', 'PROGRAM'], operator: ['OPER', 'OPERATOR'], maintenance: ['MAINT', 'MAINTENANCE'],
-    override: ['OVRD', 'OVERRIDE'], hand: ['HAND', 'HAND'], auto: ['A', 'AUTO'], manual: ['M', 'MANUAL'],
+    program: ['PRG', 'PROGRAM'], operator: ['OPR', 'OPERATOR'], maintenance: ['MNT', 'MAINTENANCE'],
+    override: ['OVR', 'OVERRIDE'], hand: ['HND', 'HAND'], auto: ['A', 'AUTO'], manual: ['M', 'MANUAL'],
     cascade: ['C', 'CASCADE'], interlocked: ['ILK', 'INTERLOCKED'], bypassed: ['BYP', 'BYPASSED'],
     forced: ['FRC', 'FORCED'], outOfService: ['OOS', 'OUT OF SERVICE'], faulted: ['FLT', 'FAULTED'],
   })
+})
+it('keeps every short tag to three letters, and no two the same, so three fit on a tile', () => {
+  const tags = Object.values(CHIPS).map((c) => c.short)
+  expect(tags.filter((tag) => tag.length > 3)).toEqual([])
+  expect(new Set(tags).size).toBe(tags.length)
 })
 it.each([
   [['operator', 'interlocked'], ['operator', 'interlocked'], 0],
@@ -31,7 +36,7 @@ const chip = (p: Partial<StatusChipProps>) => {
   return render(<StatusChipComponent {...componentProps} />).getByTestId('forge-status-chip')
 }
 it('shows short, long and replaced text', () => {
-  expect(chip({ kind: 'operator' })).toHaveTextContent(/^OPER$/); cleanup()
+  expect(chip({ kind: 'operator' })).toHaveTextContent(/^OPR$/); cleanup()
   expect(chip({ kind: 'operator', format: 'long' })).toHaveTextContent(/^OPERATOR$/); cleanup()
   expect(chip({ kind: 'operator', label: 'BEDIENER' })).toHaveTextContent(/^BEDIENER$/)
 })

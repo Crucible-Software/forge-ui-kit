@@ -492,7 +492,7 @@ object ForgeComponents {
         bundleKey = "status-chip",
         name = "Status Chip",
         defaultMetaName = "StatusChip",
-        description = "Command source, mode or condition chip such as OPER, AUTO, ILK or BYP, as a short rectangle or a long pill.",
+        description = "Command source, mode or condition chip such as OPR, AUTO, ILK or BYP, as a short rectangle or a long pill.",
         events = emptyList(),
         paletteCategory = ForgeMeta.HMI_PALETTE_CATEGORY,
     )

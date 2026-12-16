@@ -542,6 +542,7 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     }
     const row = await overhang('P-109')
     expect(Math.abs(row.left - row.right)).toBeLessThan(1)
+    expect(row.left, 'three chips stick out too far from a 48 px tile').toBeLessThan(20)
     expect((await overhang('P-115')).left).toBeCloseTo(4, 0)
 
     // a readout beside the tile has room for an ordinary value and unit

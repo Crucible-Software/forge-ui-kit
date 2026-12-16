@@ -250,3 +250,16 @@ A pump or fan has eight discharge positions. The pump starts up and the fan star
 | `pump`, mirrored or not | 0 | 90 | 180 | 270 |
 | `fan` | 270 | 0 | 90 | 180 |
 | `fan` with `mirror` | 90 | 180 | 270 | 0 |
+
+### G. Chips
+Device Tile shows short chips. Status Chip shows either, by `format`. Every kind in `chips` or `kind`, with its short text:
+
+| Command source | Mode | Condition |
+|---|---|---|
+| `program` PRG | `auto` A | `interlocked` ILK |
+| `operator` OPR | `manual` M | `bypassed` BYP |
+| `maintenance` MNT | `cascade` C | `forced` FRC |
+| `override` OVR | | `outOfService` OOS |
+| `hand` HND | | `faulted` FLT |
+
+A tile shows up to three. With more, the two most important show, followed by a count such as `+2`.
