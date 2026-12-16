@@ -39,6 +39,14 @@ When the operating system asks for reduced motion, an unacknowledged mark now st
 
 ## UI Walkthroughs
 
+### v0.7 — HMI Primitives (`/hmi`)
+
+Recorded live against **Ignition 8.3.3**: clicking a tile by mouse and by keyboard, the bulk and grain handling tiles, both palettes, all 42 symbols, chips, alarm marks and readouts, then the same page after a live switch to the dark theme:
+
+![Forge UI Kit v0.7 HMI Primitives Walkthrough](docs/media/walkthrough-hmi.gif)
+
+> Full-resolution recording: [docs/media/walkthrough-hmi.mp4](docs/media/walkthrough-hmi.mp4)
+
 ### v0.6 — Operations & Inventory Workspace (`forge.ui.data-grid` v2, `forge.ui.user-profile`, `forge.ui.stat-card`, `forge.ui.segmented`, `forge.ui.breadcrumb` & `forge.ui.side-nav` Workspace Slots)
 
 Interactive recording captured live against **Ignition 8.3.3** exercising the upgraded **Data Grid v2** (responsive `+N` hidden-column pill + auto-generated detail drawer, Excel-style per-column filter popover with operator dropdown & live distinct counts, quick-filter status bar, selection-gated row actions, pinned columns, sticky footer `Total`, and zero-dependency Excel `.xlsx` / CSV / PDF exports) alongside the **Ignition User Profile** chip & slide-over drawer (auth status, IdP, roles, collapsible Security Levels, live `session.props.theme` switcher, live `session.props.id` diagnostics & Switch User / Sign Out), **Stat Card** KPIs with sparklines, **Segmented** tab selectors, **Asset Breadcrumb** with sibling switcher & ISA-18.2 alarm marks, and **Side Nav** environment switcher + user profile popover in both Light and Dark themes:
@@ -76,6 +84,12 @@ Interactive recording captured live against **Ignition 8.3.3** exercising all 6 
 > Full-resolution recording: [docs/media/walkthrough.mp4](docs/media/walkthrough.mp4)
 
 ## Screenshots
+
+### HMI Primitives (`/hmi`) — Device Tiles with Mode and Status Chips, Alarm Marks and Readouts
+![Device tiles with chips, alarm marks, quality and the four tile sizes](docs/media/showcase-hmi-tiles.png)
+
+### HMI Primitives — All 42 Device Symbols
+![Device symbols in each state, and static equipment](docs/media/showcase-hmi-symbols.png)
 
 ### Operations & Inventory Workspace (`/v6`) — Side Nav Slots, Asset Breadcrumb, KPI Stat Cards, Segmented Control & Data Grid v2 (`+4` Responsive Detail Row)
 ![Operations Workspace with Side Nav env switcher, Asset Breadcrumb, Stat Cards with sparklines, Segmented tabs, and Data Grid v2](docs/media/showcase-v6-workspace.png)
@@ -331,7 +345,7 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (232 Vitest specs)
+# 1. Web typecheck + unit tests (262 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip
